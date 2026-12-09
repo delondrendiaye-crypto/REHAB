@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Logo Delondre Ndiaye</title>
+  <desc id="desc">Monogramme DN entouré de feuilles vertes et symbolisant la renaissance écologique</desc>
+  <rect width="512" height="512" rx="112" fill="#183b31"/>
+  <circle cx="256" cy="256" r="178" fill="none" stroke="#dce9b9" stroke-width="12" opacity="0.95"/>
+  <path d="M256 78c-10 54-41 83-93 109 49 22 79 56 93 103 14-47 44-81 93-103-52-26-83-55-93-109z" fill="#78966b"/>
+  <path d="M256 134c-7 41-28 68-63 88 38 17 56 46 63 82 8-36 27-65 64-82-36-20-56-47-64-88z" fill="#dce9b9"/>
+  <path d="M180 316c28-7 51 2 68 27 17-25 40-34 68-27-5 43-28 69-68 79-40-10-63-36-68-79z" fill="#aabf87"/>
+  <text x="256" y="254" text-anchor="middle" font-family="Georgia,serif" font-size="126" font-weight="700" fill="#ffffff">DN</text>
+  <path d="M112 411h288" stroke="#dce9b9" stroke-width="8" stroke-linecap="round" opacity="0.9"/>
+  <text x="256" y="448" text-anchor="middle" font-family="Arial,sans-serif" font-size="31" font-weight="700" letter-spacing="5" fill="#ffffff">DELONDRE NDIAYE</text>
+</svg>
