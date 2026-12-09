@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="REHAB — bien-être, réadaptation et accompagnement personnalisé." />
+    <title>REHAB | Réadaptation & bien-être</title>
+    <style>
+      :root {
+        --ink: #18312d;
+        --sage: #738d83;
+        --cream: #f6f1e7;
+        --white: #fff;
+        --accent: #b9d7c9;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: Inter, Arial, sans-serif;
+        color: var(--ink);
+        background: var(--cream);
+      }
+
+      a { color: inherit; }
+
+      .nav {
+        min-height: 76px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        max-width: 1180px;
+        margin: auto;
+        padding: 16px 24px;
+      }
+
+      .brand {
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        text-decoration: none;
+      }
+
+      .nav-links { display: flex; gap: 24px; }
+      .nav-links a { text-decoration: none; font-weight: 650; }
+
+      .hero {
+        min-height: 580px;
+        display: grid;
+        place-items: center;
+        padding: 80px 24px;
+        text-align: center;
+        background:
+          linear-gradient(135deg, rgba(24,49,45,.84), rgba(115,141,131,.72)),
+          linear-gradient(45deg, #78978b, #d9e4dc);
+        color: var(--white);
+      }
+
+      .hero-inner { max-width: 760px; }
+
+      h1 {
+        margin: 0 0 20px;
+        font-size: clamp(42px, 8vw, 76px);
+        line-height: 1;
+      }
+
+      .hero p {
+        margin: 0 auto 32px;
+        max-width: 620px;
+        font-size: clamp(18px, 3vw, 22px);
+        line-height: 1.6;
+      }
+
+      .button {
+        display: inline-block;
+        border-radius: 999px;
+        padding: 15px 26px;
+        background: var(--white);
+        color: var(--ink);
+        font-weight: 800;
+        text-decoration: none;
+      }
+
+      .section {
+        max-width: 1180px;
+        margin: auto;
+        padding: 72px 24px;
+      }
+
+      .section h2 { margin-top: 0; font-size: clamp(30px, 5vw, 48px); }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      .card {
+        min-height: 210px;
+        padding: 28px;
+        border-radius: 18px;
+        background: var(--white);
+        box-shadow: 0 10px 35px rgba(24,49,45,.08);
+      }
+
+      .card h3 { margin-top: 0; font-size: 24px; }
+      .card p { line-height: 1.65; }
+
+      footer {
+        padding: 28px 24px;
+        text-align: center;
+        background: var(--ink);
+        color: var(--white);
+      }
+
+      @media (max-width: 760px) {
+        .nav { align-items: flex-start; gap: 16px; }
+        .nav-links { display: none; }
+        .cards { grid-template-columns: 1fr; }
+        .hero { min-height: 500px; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * { scroll-behavior: auto !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="brand" href="#accueil">REHAB</a>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#apropos">À propos</a>
+        <a href="mailto:contact@rehab.example">Contact</a>
+      </div>
+    </nav>
+
+    <main>
+      <section class="hero" id="accueil">
+        <div class="hero-inner">
+          <h1>Retrouvez votre équilibre</h1>
+          <p>Un accompagnement personnalisé pour avancer à votre rythme, retrouver vos capacités et reprendre confiance.</p>
+          <a class="button" href="mailto:contact@rehab.example">Prendre rendez-vous</a>
+        </div>
+      </section>
+
+      <section class="section" id="services">
+        <h2>Nos accompagnements</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>Réadaptation</h3>
+            <p>Des programmes adaptés à vos objectifs, vos capacités et votre progression.</p>
+          </article>
+          <article class="card">
+            <h3>Suivi personnalisé</h3>
+            <p>Un suivi attentif pour ajuster chaque étape de votre parcours.</p>
+          </article>
+          <article class="card">
+            <h3>Bien-être</h3>
+            <p>Des solutions globales pour améliorer votre confort au quotidien.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="apropos">
+        <h2>Une approche centrée sur vous</h2>
+        <p>REHAB propose une expérience claire, humaine et accessible. Le contenu présente ici est prêt à être personnalisé avec vos informations, vos services et vos coordonnées réelles.</p>
+      </section>
+    </main>
+
+    <footer>
+      <small>© 2026 REHAB. Tous droits réservés.</small>
+    </footer>
+  </body>
+</html>
