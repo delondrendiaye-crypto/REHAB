@@ -1,12 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
-  <title id="title">Logo Delondre Ndiaye</title>
-  <desc id="desc">Monogramme DN entouré de feuilles vertes et symbolisant la renaissance écologique</desc>
-  <rect width="512" height="512" rx="112" fill="#183b31"/>
-  <circle cx="256" cy="256" r="178" fill="none" stroke="#dce9b9" stroke-width="12" opacity="0.95"/>
-  <path d="M256 78c-10 54-41 83-93 109 49 22 79 56 93 103 14-47 44-81 93-103-52-26-83-55-93-109z" fill="#78966b"/>
-  <path d="M256 134c-7 41-28 68-63 88 38 17 56 46 63 82 8-36 27-65 64-82-36-20-56-47-64-88z" fill="#dce9b9"/>
-  <path d="M180 316c28-7 51 2 68 27 17-25 40-34 68-27-5 43-28 69-68 79-40-10-63-36-68-79z" fill="#aabf87"/>
-  <text x="256" y="254" text-anchor="middle" font-family="Georgia,serif" font-size="126" font-weight="700" fill="#ffffff">DN</text>
-  <path d="M112 411h288" stroke="#dce9b9" stroke-width="8" stroke-linecap="round" opacity="0.9"/>
-  <text x="256" y="448" text-anchor="middle" font-family="Arial,sans-serif" font-size="31" font-weight="700" letter-spacing="5" fill="#ffffff">DELONDRE NDIAYE</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title description">
+  <title id="title">Delondre Ndiaye — identité écologique</title>
+  <desc id="description">Monogramme DN premium, feuille stylisée et cercle de renaissance écologique</desc>
+  <defs>
+    <linearGradient id="forest" x1="54" y1="36" x2="458" y2="476" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#234f40"/>
+      <stop offset="0.58" stop-color="#183b31"/>
+      <stop offset="1" stop-color="#0d2a21"/>
+    </linearGradient>
+    <linearGradient id="goldLeaf" x1="170" y1="110" x2="350" y2="390" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#eef4cf"/>
+      <stop offset="0.48" stop-color="#b8ca90"/>
+      <stop offset="1" stop-color="#78966b"/>
+    </linearGradient>
+    <linearGradient id="dn" x1="190" y1="155" x2="324" y2="322" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#eef4cf"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#081c15" flood-opacity="0.38"/>
+    </filter>
+  </defs>
+
+  <rect x="16" y="16" width="480" height="480" rx="118" fill="url(#forest)"/>
+  <rect x="27" y="27" width="458" height="458" rx="107" fill="none" stroke="#dce9b9" stroke-opacity="0.13" stroke-width="2"/>
+
+  <g filter="url(#shadow)">
+    <circle cx="256" cy="232" r="158" fill="#183b31" fill-opacity="0.28" stroke="#dce9b9" stroke-width="7"/>
+    <circle cx="256" cy="232" r="145" fill="none" stroke="#dce9b9" stroke-opacity="0.30" stroke-width="2" stroke-dasharray="4 10"/>
+
+    <!-- Feuille centrale en forme de renaissance -->
+    <path d="M256 89C240 145 202 178 145 199c48 26 79 67 111 131 32-64 63-105 111-131-57-21-95-54-111-110z" fill="url(#goldLeaf)"/>
+    <path d="M256 122c-8 63-10 108-0 168" fill="none" stroke="#183b31" stroke-opacity="0.72" stroke-width="7" stroke-linecap="round"/>
+    <path d="M254 189c-28-8-50-21-68-40M258 222c31-10 55-25 75-46M254 249c-34-10-61-28-82-51M258 274c28-8 53-23 73-43" fill="none" stroke="#183b31" stroke-opacity="0.46" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- Monogramme intégré -->
+    <text x="256" y="253" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="112" font-weight="700" fill="#183b31" opacity="0.32" transform="translate(5 7)">DN</text>
+    <text x="256" y="253" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="112" font-weight="700" letter-spacing="-8" fill="url(#dn)">DN</text>
+  </g>
+
+  <path d="M134 405h244" fill="none" stroke="#dce9b9" stroke-width="3" stroke-linecap="round" opacity="0.92"/>
+  <circle cx="256" cy="405" r="6" fill="#dce9b9"/>
+  <text x="256" y="448" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="800" letter-spacing="4" fill="#ffffff">DELONDRE</text>
+  <text x="256" y="476" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="9" fill="#dce9b9">NDIAYE</text>
 </svg>
