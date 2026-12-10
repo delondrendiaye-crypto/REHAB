@@ -1,0 +1,29 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --ink:#17231b;
+  --surface:#faf6ec;
+  --surface-2:#f1ead8;
+  --green:#12261a;
+  --green-2:#1c3a28;
+  --gold:#c9a227;
+  --gold-2:#e8c95a;
+  --gold-soft:#f4e7b8;
+  --line:#d8cfae;
+  --muted:#647066;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--surface);color:var(--ink);font-family:'Manrope',system-ui,sans-serif}
+.font-serif-display{font-family:'Fraunces',Georgia,serif}
+::selection{background:var(--gold);color:#12261a}
+.chapter-anchor{scroll-margin-top:84px}
+.gold-rule{height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.toc-link:hover{background:var(--green);color:white}
+.toc-link:hover .toc-num{color:var(--gold-2)}
+.chip{border:1px solid var(--line)}
+input:focus{outline:2px solid var(--gold);outline-offset:2px}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 5px var(--gold)}
