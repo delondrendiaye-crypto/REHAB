@@ -118,149 +118,119 @@ Enregistrer
 
 <script>
 
-function loadIncidents(){
-
-const list =
-JSON.parse(
-localStorage.getItem("incidents")
-|| "[]"
-);
-
-const ul =
-document.getElementById("incidentList");
-
-ul.innerHTML="";
-
-list.forEach((i,index)=>{
-
-const li =
-document.createElement("li");
-
-li.style.marginBottom="12px";
-
-li.innerHTML = `
-<b>${i.species}</b><br>
-📍 ${i.location}<br>
-⚠️ ${i.severity}<br>
-📅 ${i.date}<br>
-📝 ${i.comment}<br>
-<button onclick="deleteIncident(${index})">
-Supprimer
-</button>
-<hr>
-`;
-
-ul.appendChild(li);
-
-});
-
-}
-
-
-const list =
-JSON.parse(
-localStorage.getItem("incidents")
-|| "[]"
-);
-
-const ul =
-document.getElementById("incidentList");
-
-ul.innerHTML="";
-
-list.forEach(i=>{
-
-const li=document.createElement("li");
-
-li.innerHTML=
-i.species +
-" - " +
-i.location;
-
-ul.appendChild(li);
-
-});
-
-}
 let latitude = "";
 let longitude = "";
+
+function loadIncidents(){
+
+  const list = JSON.parse(
+    localStorage.getItem("incidents") || "[]"
+  );
+
+  const ul = document.getElementById("incidentList");
+
+  ul.innerHTML = "";
+
+  list.forEach((i,index)=>{
+
+    const li = document.createElement("li");
+
+    li.style.marginBottom = "12px";
+
+    li.innerHTML = `
+      <b>${i.species}</b><br>
+      📍 ${i.location}<br>
+      ⚠️ ${i.severity}<br>
+      📅 ${i.date}<br>
+      📝 ${i.comment}<br>
+      <button onclick="deleteIncident(${index})">
+        Supprimer
+      </button>
+      <hr>
+    `;
+
+    ul.appendChild(li);
+
+  });
+
+}
+
+function deleteIncident(index){
+
+  const list = JSON.parse(
+    localStorage.getItem("incidents") || "[]"
+  );
+
+  list.splice(index,1);
+
+  localStorage.setItem(
+    "incidents",
+    JSON.stringify(list)
+  );
+
+  loadIncidents();
+
+}
 
 function getLocation(){
 
   navigator.geolocation.getCurrentPosition(
     function(position){
 
-      latitude =
-        position.coords.latitude;
-
-      longitude =
-        position.coords.longitude;
+      latitude = position.coords.latitude;
+      longitude = position.coords.longitude;
 
       document.getElementById("gps").innerHTML =
         "GPS : " +
         latitude +
         ", " +
         longitude;
+
     }
   );
+
 }
+
 function saveIncident(){
 
-const species=
-document.getElementById("species").value;
+  const species =
+    document.getElementById("species").value;
 
-const location=
-document.getElementById("location").value;
+  const location =
+    document.getElementById("location").value;
 
-const data=
-JSON.parse(
-localStorage.getItem("incidents")
-|| "[]"
-);
+  const data = JSON.parse(
+    localStorage.getItem("incidents") || "[]"
+  );
 
-data.push({
-  species,
-  location,
-  severity:
-    document.getElementById("severity").value,
-  comment:
-    document.getElementById("comment").value,
-  latitude,
-  longitude,
-  date:
-    new Date().toLocaleString()
-});
+  data.push({
+    species,
+    location,
+    severity:
+      document.getElementById("severity").value,
+    comment:
+      document.getElementById("comment").value,
+    latitude,
+    longitude,
+    date:
+      new Date().toLocaleString()
+  });
 
-localStorage.setItem(
-"incidents",
-JSON.stringify(data)
-);
-function deleteIncident(index){
+  localStorage.setItem(
+    "incidents",
+    JSON.stringify(data)
+  );
 
-const list =
-JSON.parse(
-localStorage.getItem("incidents")
-|| "[]"
-);
+  document.getElementById("species").value = "";
+  document.getElementById("location").value = "";
+  document.getElementById("comment").value = "";
 
-list.splice(index,1);
-
-localStorage.setItem(
-"incidents",
-JSON.stringify(list)
-);
-
-loadIncidents();
-
-}
-loadIncidents();
+  loadIncidents();
 
 }
 
 loadIncidents();
-document.getElementById("species").value="";
-document.getElementById("location").value="";
-document.getElementById("comment").value="";
+
 </script>
 
 </body>
