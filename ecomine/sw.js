@@ -1,5 +1,5 @@
-const CACHE="ecomine-ai-v22-fix1";
-const FILES=["./","./index.html","./manifest.json","./icon.svg","./operations.html","./dashboard.html","./team.html","./documents.html","./reports.html","./intelligence.html","./cloud.html","./executive.css","./accueil.html","./landscape.svg","./tools.html","./gis.html","./data.html","./install.js","./compliance.html","./satellite.html","./nursery.html"];
+const CACHE="ecomine-ai-v25";
+const FILES=["./","./index.html","./manifest.json","./icon.svg","./operations.html","./dashboard.html","./team.html","./documents.html","./reports.html","./intelligence.html","./cloud.html","./executive.css","./accueil.html","./landscape.svg","./tools.html","./gis.html","./data.html","./install.js","./compliance.html","./satellite.html","./nursery.html","./hub.html"];
 const allowed=new Set(FILES.map(f=>new URL(f,self.registration.scope).href));
 self.addEventListener("install",e=>{e.waitUntil((async()=>{const c=await caches.open(CACHE);await Promise.allSettled(FILES.map(f=>c.add(new Request(new URL(f,self.registration.scope),{cache:"reload"}))));await self.skipWaiting()})())});
 self.addEventListener("activate",e=>{e.waitUntil((async()=>{await self.clients.claim()})())});
