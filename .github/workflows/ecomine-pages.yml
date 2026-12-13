@@ -1,0 +1,73 @@
+name: EcoMine static Pages
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: ecomine-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate EcoMine files
+        run: |
+          python3 - <<'PY'
+          import pathlib, json, re
+          from html.parser import HTMLParser
+          root = pathlib.Path('ecomine')
+          for name in ['accueil.html','index.html','dashboard.html','executive.css','sw.js','manifest.json','hub.html','install.js']:
+              assert (root/name).is_file(), name
+          assert 'V26' in (root/'accueil.html').read_text()
+          json.loads((root/'manifest.json').read_text())
+          class Links(HTMLParser):
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if tag == 'a' and 'module' in a.get('class','').split():
+                      href = a.get('href','').split('?')[0].split('#')[0]
+                      assert href.startswith('./') and (root/href).is_file(), href
+          Links().feed((root/'accueil.html').read_text())
+          print('EcoMine entry files and module links OK')
+          PY
+          node --check ecomine/sw.js
+          node --check ecomine/install.js
+      - name: Prepare static site
+        run: |
+          mkdir -p _site
+          git archive HEAD | tar -x -C _site
+          rm -rf _site/.github
+          touch _site/.nojekyll
+          du -sh _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish static files
+        id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          timeout: 1800000
+      - name: Verify public V26
+        run: |
+          for attempt in $(seq 1 12); do
+            if curl -fsSL --max-time 30 "https://delondrendiaye-crypto.github.io/REHAB/ecomine/accueil.html?verify=$GITHUB_RUN_ID-$attempt" -o /tmp/ecomine.html && grep -q 'ULTRA PREMIUM · V26' /tmp/ecomine.html && curl -fsSL --max-time 30 "https://delondrendiaye-crypto.github.io/REHAB/ecomine/executive.css?verify=$GITHUB_RUN_ID-$attempt" -o /tmp/ecomine.css && grep -q 'V26 professional visual layer' /tmp/ecomine.css; then
+              echo "Public V26 verified"
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "Public V26 not verified"
+          exit 1
