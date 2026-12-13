@@ -1,5 +1,8 @@
 <!DOCTYPE html>
 <html lang="fr">
+  <link
+rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
@@ -58,7 +61,7 @@ margin-bottom:10px;
 </style>
 
 </head>
-
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <body>
 
 <header>
@@ -115,7 +118,13 @@ Enregistrer
 </div>
 
 <div class="card">
-
+<div id="map"
+style="
+height:400px;
+margin-bottom:20px;
+border-radius:10px;
+">
+</div>
 <h2>Incidents enregistrés</h2>
 
 <ul id="incidentList"></ul>
@@ -128,7 +137,24 @@ Enregistrer
 
 let latitude = "";
 let longitude = "";
+let map = null;
 
+function initializeMap(){
+
+  if(map){
+    return;
+  }
+
+  map = L.map("map").setView(
+    [14.4974,-12.4682],
+    10
+  );
+
+  L.tileLayer(
+    "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+  ).addTo(map);
+
+}
 function loadIncidents(){
 
   const list = JSON.parse(
@@ -320,7 +346,61 @@ if(file){
   document.getElementById("location").value = "";
   document.getElementById("comment").value = "";
 
-  loadIncidents();
+  function loadIncidents(){
+
+ const list =
+ JSON.parse(
+ localStorage.getItem("incidents")
+ || "[]"
+ );
+
+ document.getElementById(
+ "totalIncidents"
+ ).innerText=list.length;
+
+ const ul=
+ document.getElementById(
+ "incidentList"
+ );
+
+ ul.innerHTML="";
+
+ initializeMap();
+
+ list.forEach((i,index)=>{
+
+   const li =
+   document.createElement("li");
+
+   li.innerHTML=`
+   <b>${i.species}</b><br>
+   📍 ${i.location}<br>
+   ⚠️ ${i.severity}<br>
+   📅 ${i.date}<br>
+   <button onclick="deleteIncident(${index})">
+     Supprimer
+   </button>
+   <hr>
+   `;
+
+   ul.appendChild(li);
+
+   if(i.latitude && i.longitude){
+
+      L.marker([
+        i.latitude,
+        i.longitude
+      ])
+      .addTo(map)
+      .bindPopup(
+        i.species
+      );
+
+   }
+
+ });
+
+}
 
 }
 
