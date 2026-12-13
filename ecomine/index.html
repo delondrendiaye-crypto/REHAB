@@ -1,20 +1,14 @@
 <!DOCTYPE html>
 <html lang="fr">
-  <link
-rel="stylesheet"
-href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 
 <title>EcoMine AI</title>
 
-<link rel="manifest" href="ecomine/manifest.json">
-
 <meta name="theme-color" content="#0f5132">
 
 <style>
-
 body{
 margin:0;
 font-family:Arial,sans-serif;
@@ -49,40 +43,35 @@ border:none;
 padding:10px 15px;
 cursor:pointer;
 border-radius:5px;
+margin-top:10px;
 }
 
-input{
+input,select,textarea{
 width:100%;
 padding:10px;
 margin-top:10px;
 margin-bottom:10px;
+box-sizing:border-box;
 }
-
 </style>
-
 </head>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
 <body>
 
 <header>
-
 <h1>EcoMine AI</h1>
-
-<p>
-Suivi Faunique - Biodiversité - REHAB
-</p>
-
+<p>Suivi Faunique - Biodiversité - REHAB</p>
 </header>
 
 <div class="container">
 
 <div class="card">
-<div id="stats">
-  <b>Total incidents :</b>
-  <span id="totalIncidents">0</span>
-</div>
 
-<hr>
+<p>
+<b>Total incidents :</b>
+<span id="totalIncidents">0</span>
+</p>
+
 <h2>Nouvel Incident</h2>
 
 <input id="species" placeholder="Espèce observée">
@@ -90,21 +79,17 @@ Suivi Faunique - Biodiversité - REHAB
 <input id="location" placeholder="Localisation">
 
 <select id="severity">
-  <option>Faible</option>
-  <option>Moyenne</option>
-  <option>Élevée</option>
-  <option>Critique</option>
+<option>Faible</option>
+<option>Moyenne</option>
+<option>Élevée</option>
+<option>Critique</option>
 </select>
 
 <textarea
 id="comment"
-placeholder="Commentaires"
-style="width:100%;height:120px;margin-top:10px;">
+placeholder="Commentaires">
 </textarea>
-<input
-type="file"
-id="photo"
-accept="image/*">
+
 <button onclick="getLocation()">
 Obtenir GPS
 </button>
@@ -118,148 +103,7 @@ Enregistrer
 </div>
 
 <div class="card">
-<div id="map"
-style="
-height:400px;
-margin-bottom:20px;
-border-radius:10px;
-">
-</div>
-<h2>Incidents enregistrés</h2>
 
-<ul id="incidentList"></ul>
-
-</div>
-
-</div>
-
-<!DOCTYPE html>
-<html lang="fr">
-  <link
-rel="stylesheet"
-href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-
-<title>EcoMine AI</title>
-
-<link rel="manifest" href="ecomine/manifest.json">
-
-<meta name="theme-color" content="#0f5132">
-
-<style>
-
-body{
-margin:0;
-font-family:Arial,sans-serif;
-background:#f4f6f4;
-}
-
-header{
-background:#0f5132;
-color:white;
-padding:20px;
-text-align:center;
-}
-
-.container{
-max-width:1000px;
-margin:auto;
-padding:20px;
-}
-
-.card{
-background:white;
-padding:20px;
-margin-bottom:20px;
-border-radius:10px;
-box-shadow:0 2px 10px rgba(0,0,0,.15);
-}
-
-button{
-background:#0f5132;
-color:white;
-border:none;
-padding:10px 15px;
-cursor:pointer;
-border-radius:5px;
-}
-
-input{
-width:100%;
-padding:10px;
-margin-top:10px;
-margin-bottom:10px;
-}
-
-</style>
-
-</head>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<body>
-
-<header>
-
-<h1>EcoMine AI</h1>
-
-<p>
-Suivi Faunique - Biodiversité - REHAB
-</p>
-
-</header>
-
-<div class="container">
-
-<div class="card">
-<div id="stats">
-  <b>Total incidents :</b>
-  <span id="totalIncidents">0</span>
-</div>
-
-<hr>
-<h2>Nouvel Incident</h2>
-
-<input id="species" placeholder="Espèce observée">
-
-<input id="location" placeholder="Localisation">
-
-<select id="severity">
-  <option>Faible</option>
-  <option>Moyenne</option>
-  <option>Élevée</option>
-  <option>Critique</option>
-</select>
-
-<textarea
-id="comment"
-placeholder="Commentaires"
-style="width:100%;height:120px;margin-top:10px;">
-</textarea>
-<input
-type="file"
-id="photo"
-accept="image/*">
-<button onclick="getLocation()">
-Obtenir GPS
-</button>
-
-<p id="gps"></p>
-
-<button onclick="saveIncident()">
-Enregistrer
-</button>
-
-</div>
-
-<div class="card">
-<div id="map"
-style="
-height:400px;
-margin-bottom:20px;
-border-radius:10px;
-">
-</div>
 <h2>Incidents enregistrés</h2>
 
 <ul id="incidentList"></ul>
@@ -272,280 +116,143 @@ border-radius:10px;
 
 let latitude = "";
 let longitude = "";
-let map = null;
 
-function initializeMap(){
-
-  if(map){
-    return;
-  }
-
-  map = L.map("map").setView(
-    [14.4974,-12.4682],
-    10
-  );
-
-  L.tileLayer(
-    "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-  ).addTo(map);
-
-}
 function loadIncidents(){
 
-  const list = JSON.parse(
-    localStorage.getItem("incidents") || "[]"
-  );
+const list =
+JSON.parse(
+localStorage.getItem("incidents")
+|| "[]"
+);
 
-  const ul = document.getElementById("incidentList");
+document.getElementById(
+"totalIncidents"
+).innerText = list.length;
 
-  ul.innerHTML = "";
+const ul =
+document.getElementById(
+"incidentList"
+);
 
-  list.forEach((i,index)=>{
+ul.innerHTML = "";
 
-    const li = document.createElement("li");
+list.forEach((i,index)=>{
 
-    li.style.marginBottom = "12px";
+const li =
+document.createElement("li");
 
-    li.innerHTML = `
-      <b>${i.species}</b><br>
-      📍 ${i.location}<br>
-      ⚠️ ${i.severity}<br>
-      📅 ${i.date}<br>
-      📝 ${i.comment}<br>
-      <button onclick="deleteIncident(${index})">
-        Supprimer
-      </button>
-      <hr>
-    `;
+li.innerHTML = `
+<b>${i.species}</b><br>
+📍 ${i.location}<br>
+⚠️ ${i.severity}<br>
+📅 ${i.date}<br>
+📝 ${i.comment}<br>
 
-    ul.appendChild(li);
+<button onclick="deleteIncident(${index})">
+Supprimer
+</button>
 
-  });
+<hr>
+`;
+
+ul.appendChild(li);
+
+});
 
 }
 
 function deleteIncident(index){
 
-  const list = JSON.parse(
-    localStorage.getItem("incidents") || "[]"
-  );
+const list =
+JSON.parse(
+localStorage.getItem("incidents")
+|| "[]"
+);
 
-  list.splice(index,1);
+list.splice(index,1);
 
-  localStorage.setItem(
-    "incidents",
-    JSON.stringify(list)
-  );
+localStorage.setItem(
+"incidents",
+JSON.stringify(list)
+);
 
- function loadIncidents(){
-
-  const list =
-  JSON.parse(
-    localStorage.getItem("incidents") || "[]"
-  );
-
-  document.getElementById(
-    "totalIncidents"
-  ).innerText = list.length;
-
-  const ul =
-  document.getElementById("incidentList");
-
-  ul.innerHTML="";
-
-  list.forEach((i,index)=>{
-
-    const li =
-    document.createElement("li");
-
-    li.style.marginBottom="15px";
-
-    li.innerHTML=`
-      <b>${i.species}</b><br>
-      📍 ${i.location}<br>
-      ⚠️ ${i.severity}<br>
-      📅 ${i.date}<br>
-      📝 ${i.comment}<br>
-
-      ${
-        i.photo
-        ? `<img src="${i.photo}"
-             width="150">`
-        : ""
-      }
-
-      <br>
-
-      <button
-        onclick="deleteIncident(${index})">
-        Supprimer
-      </button>
-
-      <hr>
-    `;
-
-    ul.appendChild(li);
-
-  });
-
-}
+loadIncidents();
 
 }
 
 function getLocation(){
 
-  navigator.geolocation.getCurrentPosition(
-    function(position){
+navigator.geolocation.getCurrentPosition(
+function(position){
 
-      latitude = position.coords.latitude;
-      longitude = position.coords.longitude;
+latitude =
+position.coords.latitude;
 
-      document.getElementById("gps").innerHTML =
-        "GPS : " +
-        latitude +
-        ", " +
-        longitude;
+longitude =
+position.coords.longitude;
 
-    }
-  );
+document.getElementById("gps").innerHTML =
+"GPS : " +
+latitude +
+", " +
+longitude;
+
+}
+);
 
 }
 
 function saveIncident(){
 
-  const species =
-    document.getElementById("species").value;
+const species =
+document.getElementById("species").value;
 
-  const location =
-    document.getElementById("location").value;
+const location =
+document.getElementById("location").value;
 
-  const data = JSON.parse(
-    localStorage.getItem("incidents") || "[]"
-  );
-const file =
-document.getElementById("photo")
-.files[0];
+const data =
+JSON.parse(
+localStorage.getItem("incidents")
+|| "[]"
+);
 
-let photo = "";
+data.push({
 
-if(file){
+species,
 
-  photo =
-  URL.createObjectURL(file);
+location,
 
-}
-  data.push({
+severity:
+document.getElementById("severity").value,
 
-  species,
+comment:
+document.getElementById("comment").value,
 
-  location,
+latitude,
 
-  severity:
-  document.getElementById(
-    "severity"
-  ).value,
+longitude,
 
-  comment:
-  document.getElementById(
-    "comment"
-  ).value,
-
-  photo,
-
-  latitude,
-
-  longitude,
-
-  date:
-  new Date().toLocaleString()
+date:
+new Date().toLocaleString()
 
 });
-    species,
-    location,
-    severity:
-      document.getElementById("severity").value,
-    comment:
-      document.getElementById("comment").value,
-    latitude,
-    longitude,
-    date:
-      new Date().toLocaleString()
-  });
 
-  localStorage.setItem(
-    "incidents",
-    JSON.stringify(data)
-  );
+localStorage.setItem(
+"incidents",
+JSON.stringify(data)
+);
 
-  document.getElementById("species").value = "";
-  document.getElementById("location").value = "";
-  document.getElementById("comment").value = "";
+document.getElementById("species").value="";
+document.getElementById("location").value="";
+document.getElementById("comment").value="";
 
-  function loadIncidents(){
-
- const list =
- JSON.parse(
- localStorage.getItem("incidents")
- || "[]"
- );
-
- document.getElementById(
- "totalIncidents"
- ).innerText=list.length;
-
- const ul=
- document.getElementById(
- "incidentList"
- );
-
- ul.innerHTML="";
-
- initializeMap();
-
- list.forEach((i,index)=>{
-
-   const li =
-   document.createElement("li");
-
-   li.innerHTML=`
-   <b>${i.species}</b><br>
-   📍 ${i.location}<br>
-   ⚠️ ${i.severity}<br>
-   📅 ${i.date}<br>
-   <button onclick="deleteIncident(${index})">
-     Supprimer
-   </button>
-   <hr>
-   `;
-
-   ul.appendChild(li);
-
-   if(i.latitude && i.longitude){
-
-      L.marker([
-        i.latitude,
-        i.longitude
-      ])
-      .addTo(map)
-      .bindPopup(
-        i.species
-      );
-
-   }
-
- });
-
-}
+loadIncidents();
 
 }
 
 loadIncidents();
 
 </script>
-
-</body>
-</html>
-
 
 </body>
 </html>
