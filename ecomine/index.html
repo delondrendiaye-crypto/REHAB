@@ -94,12 +94,37 @@ type="file"
 id="photo"
 accept="image/*"
 capture="environment">
-<button onclick="getLocation()">
+<img id="preview" style="max-width:200px;display:none;">
+  <button onclick="getLocation()">
 Obtenir GPS
 </button>
 
 <p id="gps"></p>
+document.getElementById("photo")
+.addEventListener("change", function(){
 
+  const file = this.files[0];
+
+  if(file){
+
+    const reader = new FileReader();
+
+    reader.onload = function(e){
+
+      const preview =
+      document.getElementById("preview");
+
+      preview.src = e.target.result;
+
+      preview.style.display = "block";
+
+    };
+
+    reader.readAsDataURL(file);
+
+  }
+
+});
 <button onclick="saveIncident()">
 Enregistrer
 </button>
