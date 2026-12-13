@@ -77,9 +77,28 @@ Suivi Faunique - Biodiversité - REHAB
 
 <h2>Nouvel Incident</h2>
 
-<input id="species" placeholder="Espèce">
+<input id="species" placeholder="Espèce observée">
 
 <input id="location" placeholder="Localisation">
+
+<select id="severity">
+  <option>Faible</option>
+  <option>Moyenne</option>
+  <option>Élevée</option>
+  <option>Critique</option>
+</select>
+
+<textarea
+id="comment"
+placeholder="Commentaires"
+style="width:100%;height:120px;margin-top:10px;">
+</textarea>
+
+<button onclick="getLocation()">
+Obtenir GPS
+</button>
+
+<p id="gps"></p>
 
 <button onclick="saveIncident()">
 Enregistrer
@@ -126,7 +145,28 @@ ul.appendChild(li);
 });
 
 }
+let latitude = "";
+let longitude = "";
 
+function getLocation(){
+
+  navigator.geolocation.getCurrentPosition(
+    function(position){
+
+      latitude =
+        position.coords.latitude;
+
+      longitude =
+        position.coords.longitude;
+
+      document.getElementById("gps").innerHTML =
+        "GPS : " +
+        latitude +
+        ", " +
+        longitude;
+    }
+  );
+}
 function saveIncident(){
 
 const species=
@@ -142,8 +182,16 @@ localStorage.getItem("incidents")
 );
 
 data.push({
-species,
-location
+  species,
+  location,
+  severity:
+    document.getElementById("severity").value,
+  comment:
+    document.getElementById("comment").value,
+  latitude,
+  longitude,
+  date:
+    new Date().toLocaleString()
 });
 
 localStorage.setItem(
