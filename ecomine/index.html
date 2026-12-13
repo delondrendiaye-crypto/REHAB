@@ -1,410 +1,51 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-
-<header>
-  <h1>🌿 EcoMine AI</h1>
-  <p>Suivi Faunique - Biodiversité - REHAB</p>
-</header>
-
-<meta name="theme-color" content="#0f5132">
-<link rel="manifest" href="ecomine/manifest.json">
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f5132"><meta name="description" content="EcoMine AI — suivi faunique, biodiversité et réhabilitation écologique">
+<link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>EcoMine AI | Biodiversité & Réhabilitation</title>
 <style>
-body{
-margin:0;
-font-family:Arial,sans-serif;
-background:#f4f6f4;
-}
-
-header{
-background:#0f5132;
-color:white;
-padding:20px;
-text-align:center;
-}
-
-.container{
-max-width:1000px;
-margin:auto;
-padding:20px;
-}
-
-.card{
-background:white;
-padding:20px;
-margin-bottom:20px;
-border-radius:10px;
-box-shadow:0 2px 10px rgba(0,0,0,.15);
-}
-
-button{
-background:#0f5132;
-color:white;
-border:none;
-padding:10px 15px;
-cursor:pointer;
-border-radius:5px;
-margin-top:10px;
-}
-
-input,select,textarea{
-width:100%;
-padding:10px;
-margin-top:10px;
-margin-bottom:10px;
-box-sizing:border-box;
-}
-</style>
-</head>
-
-body{
-    margin:0;
-    font-family:'Segoe UI', Arial, sans-serif;
-    background:linear-gradient(
-        135deg,
-        #f5f7f5,
-        #e8efe8
-    );
-    color:#1a1a1a;
-}
-
-header{
-    background:linear-gradient(
-        135deg,
-        #0f5132,
-        #1d7a53
-    );
-    color:white;
-    text-align:center;
-    padding:35px 20px;
-    box-shadow:0 4px 15px rgba(0,0,0,.2);
-}
-
-header h1{
-    margin:0;
-    font-size:2.2rem;
-}
-
-header p{
-    opacity:.9;
-}
-
-.container{
-    max-width:1100px;
-    margin:auto;
-    padding:25px;
-}
-
-.card{
-    background:white;
-    border-radius:18px;
-    padding:25px;
-    margin-bottom:25px;
-    box-shadow:0 10px 25px rgba(0,0,0,.08);
-    transition:0.3s;
-}
-
-.card:hover{
-    transform:translateY(-3px);
-}
-
-h2{
-    color:#0f5132;
-    margin-top:0;
-}
-
-input,
-select,
-textarea{
-    width:100%;
-    padding:14px;
-    border:1px solid #d9e2d9;
-    border-radius:10px;
-    margin-top:10px;
-    margin-bottom:15px;
-    font-size:15px;
-    box-sizing:border-box;
-}
-
-input:focus,
-select:focus,
-textarea:focus{
-    outline:none;
-    border-color:#1d7a53;
-    box-shadow:0 0 0 3px rgba(29,122,83,.15);
-}
-
-button{
-    background:#0f5132;
-    color:white;
-    border:none;
-    border-radius:10px;
-    padding:12px 18px;
-    cursor:pointer;
-    font-weight:600;
-    transition:0.3s;
-}
-
-button:hover{
-    background:#1d7a53;
-}
-
-#gps{
-    background:#eef7f0;
-    padding:10px;
-    border-radius:10px;
-    margin-top:10px;
-}
-
-#preview{
-    max-width:250px;
-    border-radius:12px;
-    margin-top:15px;
-    box-shadow:0 5px 15px rgba(0,0,0,.15);
-}
-
-#incidentList{
-    list-style:none;
-    padding:0;
-}
-
-#incidentList li{
-    background:#f8faf8;
-    border-left:5px solid #0f5132;
-    padding:15px;
-    margin-bottom:15px;
-    border-radius:10px;
-}
-
-#totalIncidents{
-    color:#0f5132;
-    font-size:24px;
-    font-weight:bold;
-}
-
-<h2>📋 Nouvel Incident Faunique</h2>
-
-<input id="species" placeholder="Espèce observée">
-
-<input id="location" placeholder="Localisation">
-
-<select id="severity">
-<option>Faible</option>
-<option>Moyenne</option>
-<option>Élevée</option>
-<option>Critique</option>
-</select>
-
-<textarea
-id="comment"
-placeholder="Commentaires">
-</textarea>
-<input
-type="file"
-id="photo"
-accept="image/*"
-capture="environment">
-<img id="preview" style="max-width:200px;display:none;">
-  <button onclick="getLocation()">
-Obtenir GPS
-</button>
-
-<p id="gps"></p>
-
-
-<button onclick="saveIncident()">
-Enregistrer
-</button>
-
-</div>
-
-<div class="card">
-
-<h2>📊 Incidents enregistrés</h2>
-
-<ul id="incidentList"></ul>
-
-</div>
-
-</div>
-
+:root{--g:#0f5132;--g2:#176b45;--bg:#f2f7f3;--ink:#173329;--muted:#64756d;--line:#dce7df;--red:#a52620}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Arial,sans-serif}
+header{background:linear-gradient(120deg,#0b3825,#1b7950);color:white;padding:27px 18px}.head,main{max-width:1120px;margin:auto}.head{display:flex;align-items:center;gap:15px}.logo{font-size:30px;padding:12px;border:1px solid #ffffff55;border-radius:14px;background:#ffffff15}h1{margin:0 0 6px;font-size:clamp(25px,4vw,34px)}header p{margin:0;color:#d9eee1}
+main{padding:22px 16px 45px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:17px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:0 5px 18px #173c2910}.stat{padding:17px}.stat small{display:block;color:var(--muted);margin-bottom:7px}.stat strong{font-size:27px;color:var(--g)}
+.layout{display:grid;grid-template-columns:1fr 1.12fr;gap:17px;align-items:start}.panel{padding:21px}.panel h2{margin:0 0 16px;color:var(--g);font-size:20px}
+label{display:block;font-weight:bold;font-size:13px;margin:12px 0 6px}input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cbd9cf;border-radius:9px;background:#fff;color:var(--ink);font:inherit}textarea{min-height:90px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid #91c9a7;border-color:var(--g)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}button{border:0;border-radius:9px;padding:11px 14px;font:inherit;font-weight:bold;cursor:pointer}.primary{background:var(--g);color:#fff}.secondary{background:#eaf4ee;color:var(--g)}.danger{background:#fff0ef;color:var(--red);padding:8px 10px;font-size:13px}button:disabled{opacity:.6;cursor:wait}
+#preview{display:none;max-width:100%;max-height:200px;margin-top:10px;border-radius:9px;object-fit:contain}#gps,#message,.notice{font-size:13px;color:var(--muted);line-height:1.5;overflow-wrap:anywhere}.toolbar{display:flex;gap:8px;margin-bottom:12px}.toolbar input{flex:1}.incident{border:1px solid var(--line);border-radius:11px;padding:13px;margin:10px 0;background:#fff}.incident h3{margin:0 0 7px;font-size:16px}.meta{font-size:13px;color:var(--muted);line-height:1.7}.incident img{max-width:150px;max-height:120px;object-fit:cover;border-radius:8px;margin-top:8px}.empty{padding:25px 10px;text-align:center;color:var(--muted);background:#f8fbf9;border-radius:9px}.notice{margin-top:13px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}}@media(max-width:430px){.grid2{grid-template-columns:1fr}.toolbar{flex-direction:column}.panel{padding:16px}}
+</style></head><body>
+<header><div class="head"><div class="logo">🌿</div><div><h1>EcoMine AI</h1><p>Suivi faunique · Biodiversité · Réhabilitation écologique</p></div></div></header>
+<main>
+<section class="stats"><div class="stat"><small>Total des incidents</small><strong id="total">0</strong></div><div class="stat"><small>Incidents élevés / critiques</small><strong id="high">0</strong></div><div class="stat"><small>Avec coordonnées GPS</small><strong id="gpsTotal">0</strong></div></section>
+<div class="layout"><section class="panel"><h2>Enregistrer un incident</h2>
+<form id="form"><label for="species">Espèce observée *</label><input id="species" required maxlength="120" placeholder="Ex. : céphalophe, lion, phacochère">
+<label for="location">Localisation / secteur *</label><input id="location" required maxlength="160" placeholder="Ex. : Sabodala, Massawa, Sofia">
+<div class="grid2"><div><label for="severity">Gravité</label><select id="severity"><option>Faible</option><option>Moyenne</option><option>Élevée</option><option>Critique</option></select></div><div><label for="date">Date et heure</label><input id="date" type="datetime-local"></div></div>
+<label for="comment">Observations / commentaires</label><textarea id="comment" maxlength="1500" placeholder="Circonstances, observations et mesures prises…"></textarea>
+<label for="photo">Photographie (facultatif, max. 12 Mo)</label><input id="photo" type="file" accept="image/*" capture="environment"><img id="preview" alt="Aperçu photo">
+<div class="actions"><button class="secondary" type="button" id="gpsBtn">Obtenir les coordonnées GPS</button></div><p id="gps">Aucune coordonnée GPS enregistrée.</p>
+<div class="actions"><button class="primary" id="save" type="submit">Enregistrer l’incident</button><button class="secondary" type="reset">Réinitialiser</button></div><p id="message" role="status"></p></form>
+<p class="notice">Les données et photos sont conservées dans le navigateur de cet appareil. Elles ne sont pas automatiquement synchronisées entre plusieurs appareils ou utilisateurs. Exportez régulièrement vos données.</p>
+</section><section class="panel"><h2>Incidents enregistrés</h2><div class="toolbar"><input id="search" type="search" placeholder="Rechercher une espèce ou un secteur…"><button class="secondary" id="export" type="button">Exporter CSV</button></div><div id="list"><div class="empty">Chargement…</div></div></section></div>
+</main>
 <script>
-
-let latitude = "";
-let longitude = "";
-
-function loadIncidents(){
-
-const list =
-JSON.parse(
-localStorage.getItem("incidents")
-|| "[]"
-);
-
-document.getElementById(
-"totalIncidents"
-).innerText = list.length;
-
-const ul =
-document.getElementById(
-"incidentList"
-);
-
-ul.innerHTML = "";
-
-list.forEach((i,index)=>{
-
-const li =
-document.createElement("li");
-
-li.innerHTML = `
-<b>${i.species}</b><br>
-📍 ${i.location}<br>
-⚠️ ${i.severity}<br>
-📅 ${i.date}<br>
-📝 📝 ${i.comment}<br>
-📡 ${i.latitude || "-"} , ${i.longitude || "-"}<br>
-
-
-<button onclick="deleteIncident(${index})">
-Supprimer
-</button>
-
-<hr>
-`;
-
-ul.appendChild(li);
-
-});
-
-}
-
-function deleteIncident(index){
-
-const list =
-JSON.parse(
-localStorage.getItem("incidents")
-|| "[]"
-);
-
-list.splice(index,1);
-
-localStorage.setItem(
-"incidents",
-JSON.stringify(list)
-);
-
-loadIncidents();
-
-}
-
-function getLocation(){
-
-navigator.geolocation.getCurrentPosition(
-function(position){
-
-latitude =
-position.coords.latitude;
-
-longitude =
-position.coords.longitude;
-
-document.getElementById("gps").innerHTML =
-"GPS : " +
-latitude +
-", " +
-longitude;
-
-}
-);
-
-}
-document.getElementById("photo")
-.addEventListener("change", function(){
-
-  const file = this.files[0];
-
-  if(file){
-
-    const reader = new FileReader();
-
-    reader.onload = function(e){
-
-      const preview =
-      document.getElementById("preview");
-
-      preview.src = e.target.result;
-
-      preview.style.display = "block";
-
-    };
-
-    reader.readAsDataURL(file);
-
-  }
-
-});
-function saveIncident(){
-
-const species =
-document.getElementById("species").value;
-
-const location =
-document.getElementById("location").value;
-
-const data =
-JSON.parse(
-localStorage.getItem("incidents")
-|| "[]"
-);
-  const file =
-document.getElementById("photo").files[0];
-
-let photo = "";
-
-if(file){
-  photo = file.name;
-}
-
-data.push({
-
-species,
-
-location,
-
-severity:
-document.getElementById("severity").value,
-
-comment:
-document.getElementById("comment").value,
-photo,
-latitude,
-
-longitude,
-
-date:
-new Date().toLocaleString()
-
-});
-
-localStorage.setItem(
-"incidents",
-JSON.stringify(data)
-);
-
-document.getElementById("species").value="";
-document.getElementById("location").value="";
-document.getElementById("comment").value="";
-
-loadIncidents();
-
-}
-
-loadIncidents();
-
-</script>
-
-</body>
-</html>
+if("serviceWorker"in navigator) addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.warn));
+(()=>{"use strict";
+const $=id=>document.getElementById(id),DB="ecomine_ai_db",STORE="incidents";let db,lat=null,lng=null,photo="";
+const say=(s,bad=false)=>{$("message").textContent=s;$("message").style.color=bad?"#a52620":"#176b45"};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function openDB(){return new Promise((ok,no)=>{let r=indexedDB.open(DB,1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains(STORE))r.result.createObjectStore(STORE,{keyPath:"id",autoIncrement:true})};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+function all(){return new Promise((ok,no)=>{let r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>ok(r.result||[]);r.onerror=()=>no(r.error)})}
+function write(mode,fn){return new Promise((ok,no)=>{let t=db.transaction(STORE,mode),r=fn(t.objectStore(STORE));t.oncomplete=()=>ok(r?.result);t.onerror=()=>no(t.error);t.onabort=()=>no(t.error)})}
+async function render(){let a=await all();$("total").textContent=a.length;$("high").textContent=a.filter(x=>["Élevée","Critique"].includes(x.severity)).length;$("gpsTotal").textContent=a.filter(x=>x.lat!==null&&x.lng!==null).length;let q=$("search").value.trim().toLocaleLowerCase("fr");a=a.filter(x=>(x.species+" "+x.location+" "+x.comment).toLocaleLowerCase("fr").includes(q)).sort((x,y)=>y.created-x.created);$("list").innerHTML=a.length?a.map(x=>'<article class="incident"><h3>'+esc(x.species)+' <span class="meta">— '+esc(x.severity)+'</span></h3><div class="meta">📍 '+esc(x.location)+'<br>📅 '+esc(x.dateLabel)+'<br>🌐 '+(x.lat!==null?x.lat.toFixed(6)+", "+x.lng.toFixed(6):"GPS non renseigné")+'<br>📝 '+esc(x.comment||"Aucun commentaire")+'</div>'+(x.photo?'<img src="'+x.photo+'" alt="Photo incident">':"")+'<div class="actions"><button class="danger" data-del="'+x.id+'">Supprimer</button></div></article>').join(""):'<div class="empty">'+(q?"Aucun résultat.":"Aucun incident enregistré.")+'</div>'}
+$("photo").addEventListener("change",()=>{let f=$("photo").files[0];photo="";$("preview").style.display="none";if(!f)return;if(!f.type.startsWith("image/")||f.size>12*1024*1024){say("Fichier invalide ou supérieur à 12 Mo.",true);$("photo").value="";return}let r=new FileReader();r.onload=e=>{photo=e.target.result;$("preview").src=photo;$("preview").style.display="block"};r.onerror=()=>say("Lecture de la photo impossible.",true);r.readAsDataURL(f)});
+$("gpsBtn").onclick=()=>{if(!navigator.geolocation){$("gps").textContent="GPS non pris en charge.";return}$("gps").textContent="Recherche GPS…";navigator.geolocation.getCurrentPosition(p=>{lat=p.coords.latitude;lng=p.coords.longitude;$("gps").textContent="GPS : "+lat.toFixed(6)+", "+lng.toFixed(6)+" (±"+Math.round(p.coords.accuracy)+" m)"},e=>$("gps").textContent=e.code===1?"Autorisation GPS refusée.":e.code===3?"Délai dépassé. Réessayez.":"Position GPS indisponible.",{enableHighAccuracy:true,timeout:15000,maximumAge:60000})};
+$("form").onsubmit=async e=>{e.preventDefault();$("save").disabled=true;say("Enregistrement…");try{let d=$("date").value?new Date($("date").value):new Date();await write("readwrite",s=>s.add({species:$("species").value.trim(),location:$("location").value.trim(),severity:$("severity").value,comment:$("comment").value.trim(),photo,lat,lng,dateLabel:d.toLocaleString("fr-FR"),created:Date.now()}));$("form").reset();photo="";lat=lng=null;$("preview").style.display="none";$("gps").textContent="Aucune coordonnée GPS enregistrée.";$("date").value=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16);say("Incident enregistré.");await render()}catch(err){say("Erreur : "+err.message,true)}finally{$("save").disabled=false}};
+$("list").onclick=async e=>{let b=e.target.closest("[data-del]");if(!b||!confirm("Supprimer cet incident ?"))return;try{await write("readwrite",s=>s.delete(Number(b.dataset.del)));await render();say("Incident supprimé.")}catch(err){say(err.message,true)}};
+$("search").oninput=()=>render().catch(e=>say(e.message,true));
+$("export").onclick=async()=>{let a=await all();if(!a.length){say("Aucune donnée à exporter.",true);return}let cols=["id","species","location","severity","dateLabel","comment","lat","lng","photo"],cell=v=>'"'+String(v??"").replace(/"/g,'""')+'"',csv="\uFEFF"+[cols.join(";"),...a.map(x=>cols.map(k=>cell(k==="photo"?(x.photo?"Photo jointe":""):x[k])).join(";"))].join("\r\n"),url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),a1=document.createElement("a");a1.href=url;a1.download="ecomine-incidents-"+new Date().toISOString().slice(0,10)+".csv";a1.click();URL.revokeObjectURL(url);say("Export CSV téléchargé. Les images ne sont pas incluses dans le CSV.")};
+$("form").onreset=()=>{photo="";lat=lng=null;$("preview").style.display="none";$("gps").textContent="Aucune coordonnée GPS enregistrée.";say("")};
+(async()=>{try{db=await openDB();$("date").value=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16);await render()}catch(e){$("list").innerHTML='<div class="empty">Stockage local indisponible : '+esc(e.message)+'</div>';say("Vérifiez les autorisations de stockage du navigateur.",true)}})();
+})();
+</script></body></html>
