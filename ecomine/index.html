@@ -131,6 +131,43 @@ document.getElementById("incidentList");
 
 ul.innerHTML="";
 
+list.forEach((i,index)=>{
+
+const li =
+document.createElement("li");
+
+li.style.marginBottom="12px";
+
+li.innerHTML = `
+<b>${i.species}</b><br>
+📍 ${i.location}<br>
+⚠️ ${i.severity}<br>
+📅 ${i.date}<br>
+📝 ${i.comment}<br>
+<button onclick="deleteIncident(${index})">
+Supprimer
+</button>
+<hr>
+`;
+
+ul.appendChild(li);
+
+});
+
+}
+
+
+const list =
+JSON.parse(
+localStorage.getItem("incidents")
+|| "[]"
+);
+
+const ul =
+document.getElementById("incidentList");
+
+ul.innerHTML="";
+
 list.forEach(i=>{
 
 const li=document.createElement("li");
@@ -198,13 +235,32 @@ localStorage.setItem(
 "incidents",
 JSON.stringify(data)
 );
+function deleteIncident(index){
 
+const list =
+JSON.parse(
+localStorage.getItem("incidents")
+|| "[]"
+);
+
+list.splice(index,1);
+
+localStorage.setItem(
+"incidents",
+JSON.stringify(list)
+);
+
+loadIncidents();
+
+}
 loadIncidents();
 
 }
 
 loadIncidents();
-
+document.getElementById("species").value="";
+document.getElementById("location").value="";
+document.getElementById("comment").value="";
 </script>
 
 </body>
