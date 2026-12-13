@@ -1,0 +1,9 @@
+{
+  "name": "EcoMine AI",
+  "short_name": "EcoMine",
+  "description": "Application de suivi de la biodiversité et des incidents fauniques",
+  "start_url": "/REHAB/ecomine/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0f5132"
+}
