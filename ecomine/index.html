@@ -133,6 +133,141 @@ border-radius:10px;
 
 </div>
 
+<!DOCTYPE html>
+<html lang="fr">
+  <link
+rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>EcoMine AI</title>
+
+<link rel="manifest" href="ecomine/manifest.json">
+
+<meta name="theme-color" content="#0f5132">
+
+<style>
+
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#f4f6f4;
+}
+
+header{
+background:#0f5132;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+.container{
+max-width:1000px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+margin-bottom:20px;
+border-radius:10px;
+box-shadow:0 2px 10px rgba(0,0,0,.15);
+}
+
+button{
+background:#0f5132;
+color:white;
+border:none;
+padding:10px 15px;
+cursor:pointer;
+border-radius:5px;
+}
+
+input{
+width:100%;
+padding:10px;
+margin-top:10px;
+margin-bottom:10px;
+}
+
+</style>
+
+</head>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<body>
+
+<header>
+
+<h1>EcoMine AI</h1>
+
+<p>
+Suivi Faunique - Biodiversité - REHAB
+</p>
+
+</header>
+
+<div class="container">
+
+<div class="card">
+<div id="stats">
+  <b>Total incidents :</b>
+  <span id="totalIncidents">0</span>
+</div>
+
+<hr>
+<h2>Nouvel Incident</h2>
+
+<input id="species" placeholder="Espèce observée">
+
+<input id="location" placeholder="Localisation">
+
+<select id="severity">
+  <option>Faible</option>
+  <option>Moyenne</option>
+  <option>Élevée</option>
+  <option>Critique</option>
+</select>
+
+<textarea
+id="comment"
+placeholder="Commentaires"
+style="width:100%;height:120px;margin-top:10px;">
+</textarea>
+<input
+type="file"
+id="photo"
+accept="image/*">
+<button onclick="getLocation()">
+Obtenir GPS
+</button>
+
+<p id="gps"></p>
+
+<button onclick="saveIncident()">
+Enregistrer
+</button>
+
+</div>
+
+<div class="card">
+<div id="map"
+style="
+height:400px;
+margin-bottom:20px;
+border-radius:10px;
+">
+</div>
+<h2>Incidents enregistrés</h2>
+
+<ul id="incidentList"></ul>
+
+</div>
+
+</div>
+
 <script>
 
 let latitude = "";
@@ -407,6 +542,10 @@ if(file){
 loadIncidents();
 
 </script>
+
+</body>
+</html>
+
 
 </body>
 </html>
