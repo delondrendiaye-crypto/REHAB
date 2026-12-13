@@ -3,44 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
+
 <title>EcoMine AI</title>
+
+<link rel="manifest" href="ecomine/manifest.json">
+
+<meta name="theme-color" content="#0f5132">
 
 <style>
 
 body{
-    margin:0;
-    font-family:Arial,sans-serif;
-    background:#f4f6f4;
+margin:0;
+font-family:Arial,sans-serif;
+background:#f4f6f4;
 }
 
 header{
-    background:#0f5132;
-    color:white;
-    text-align:center;
-    padding:25px;
+background:#0f5132;
+color:white;
+padding:20px;
+text-align:center;
 }
 
 .container{
-    max-width:1000px;
-    margin:auto;
-    padding:20px;
+max-width:1000px;
+margin:auto;
+padding:20px;
 }
 
 .card{
-    background:white;
-    padding:20px;
-    border-radius:10px;
-    margin-bottom:20px;
-    box-shadow:0 2px 10px rgba(0,0,0,.1);
+background:white;
+padding:20px;
+margin-bottom:20px;
+border-radius:10px;
+box-shadow:0 2px 10px rgba(0,0,0,.15);
 }
 
-.btn{
-    display:inline-block;
-    background:#0f5132;
-    color:white;
-    padding:10px 20px;
-    text-decoration:none;
-    border-radius:5px;
+button{
+background:#0f5132;
+color:white;
+border:none;
+padding:10px 15px;
+cursor:pointer;
+border-radius:5px;
+}
+
+input{
+width:100%;
+padding:10px;
+margin-top:10px;
+margin-bottom:10px;
 }
 
 </style>
@@ -50,30 +62,102 @@ header{
 <body>
 
 <header>
-    <h1>EcoMine AI</h1>
-    <p>Suivi Faunique - Biodiversité - REHAB</p>
+
+<h1>EcoMine AI</h1>
+
+<p>
+Suivi Faunique - Biodiversité - REHAB
+</p>
+
 </header>
 
 <div class="container">
 
-    <div class="card">
-        <h2>Tableau de bord</h2>
-        <p>Bienvenue dans EcoMine AI.</p>
-    </div>
+<div class="card">
 
-    <div class="card">
-        <h2>Gestion des incidents fauniques</h2>
+<h2>Nouvel Incident</h2>
 
-        <p>
-            Première version opérationnelle.
-        </p>
+<input id="species" placeholder="Espèce">
 
-        <a href="#" class="btn">
-            Nouvel incident
-        </a>
-    </div>
+<input id="location" placeholder="Localisation">
+
+<button onclick="saveIncident()">
+Enregistrer
+</button>
 
 </div>
+
+<div class="card">
+
+<h2>Incidents enregistrés</h2>
+
+<ul id="incidentList"></ul>
+
+</div>
+
+</div>
+
+<script>
+
+function loadIncidents(){
+
+const list =
+JSON.parse(
+localStorage.getItem("incidents")
+|| "[]"
+);
+
+const ul =
+document.getElementById("incidentList");
+
+ul.innerHTML="";
+
+list.forEach(i=>{
+
+const li=document.createElement("li");
+
+li.innerHTML=
+i.species +
+" - " +
+i.location;
+
+ul.appendChild(li);
+
+});
+
+}
+
+function saveIncident(){
+
+const species=
+document.getElementById("species").value;
+
+const location=
+document.getElementById("location").value;
+
+const data=
+JSON.parse(
+localStorage.getItem("incidents")
+|| "[]"
+);
+
+data.push({
+species,
+location
+});
+
+localStorage.setItem(
+"incidents",
+JSON.stringify(data)
+);
+
+loadIncidents();
+
+}
+
+loadIncidents();
+
+</script>
 
 </body>
 </html>
