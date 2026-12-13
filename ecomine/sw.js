@@ -1,5 +1,5 @@
-const CACHE="ecomine-ai-v19";
-const FILES=["./","./index.html","./manifest.json","./icon.svg","./operations.html","./dashboard.html","./team.html","./documents.html","./reports.html","./intelligence.html","./cloud.html","./executive.css","./accueil.html","./landscape.svg","./tools.html","./gis.html","./data.html","./install.js"];
+const CACHE="ecomine-ai-v20";
+const FILES=["./","./index.html","./manifest.json","./icon.svg","./operations.html","./dashboard.html","./team.html","./documents.html","./reports.html","./intelligence.html","./cloud.html","./executive.css","./accueil.html","./landscape.svg","./tools.html","./gis.html","./data.html","./install.js","./compliance.html"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('ecomine-ai-')&&k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim()});
 self.addEventListener("fetch",e=>{if(e.request.method!=="GET")return;const u=new URL(e.request.url),allowed=FILES.map(f=>new URL(f,self.registration.scope).href);if(!allowed.includes(u.href))return;e.respondWith(fetch(e.request).then(async r=>{if(r.ok){const cache=await caches.open(CACHE);await cache.put(e.request,r.clone())}return r}).catch(async()=>await caches.match(e.request)||(e.request.mode==="navigate"?await caches.match("./accueil.html"):null)||Response.error()))});
