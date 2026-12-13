@@ -59,7 +59,7 @@ box-sizing:border-box;
 <body>
 
 <header>
-]<h1>EcoMine AI</h1>
+<h1>EcoMine AI</h1>
 <p>Suivi Faunique - Biodiversité - REHAB</p>
 </header>
 
@@ -219,7 +219,14 @@ JSON.parse(
 localStorage.getItem("incidents")
 || "[]"
 );
+const file =
+document.getElementById("photo").files[0];
 
+let photo = "";
+
+if(file){
+  photo = file.name;
+}
 data.push({
 
 species,
@@ -231,7 +238,7 @@ document.getElementById("severity").value,
 
 comment:
 document.getElementById("comment").value,
-
+photo,
 latitude,
 
 longitude,
