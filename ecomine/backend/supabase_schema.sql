@@ -129,9 +129,11 @@ set search_path = public
 as $
 begin
   if tg_op = 'INSERT' then
-    if new.created_by is null then new.created_by := auth.uid(); end if;
+    new.created_by := auth.uid();
     new.updated_by := auth.uid();
   elsif tg_op = 'UPDATE' then
+    if new.org_id is distinct from old.org_id then raise exception 'Organization cannot be changed'; end if;
+    new.created_by := old.created_by;
     new.updated_by := auth.uid();
   end if;
   return new;
@@ -246,3 +248,23 @@ for select to authenticated using (public.has_org_role(org_id, array['admin','su
 -- Deliberately no client-side INSERT/UPDATE/DELETE policy on org_memberships.
 -- Create the first organization and its initial admin membership via the
 -- trusted Supabase SQL editor or a protected server-side administrative task.
+
+-- Enforce site ownership even when a user belongs to multiple organizations.
+create or replace function public.check_record_site_org() returns trigger language plpgsql security definer set search_path = public as $$
+begin
+ if new.site_id is not null and not exists(select 1 from public.sites where id=new.site_id and org_id=new.org_id) then raise exception 'Site organization mismatch'; end if;
+ return new;
+end;
+$$;
+drop trigger if exists records_check_site_org on public.operational_records;
+create trigger records_check_site_org before insert or update on public.operational_records for each row execute function public.check_record_site_org();
+create or replace function public.prevent_site_org_change() returns trigger language plpgsql set search_path = public as $$
+begin
+ if new.org_id is distinct from old.org_id then raise exception 'Organization cannot be changed'; end if;
+ return new;
+end;
+$$;
+drop trigger if exists sites_prevent_org_change on public.sites;
+create trigger sites_prevent_org_change before update on public.sites for each row execute function public.prevent_site_org_change();
+revoke all on public.organizations, public.profiles, public.org_memberships, public.sites, public.operational_records, public.audit_logs from anon;
+revoke insert, update, delete on public.org_memberships, public.organizations, public.audit_logs from authenticated;
