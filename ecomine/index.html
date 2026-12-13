@@ -100,29 +100,7 @@ Obtenir GPS
 </button>
 
 <p id="gps"></p>
-document.getElementById("photo")
-.addEventListener("change", function(){
 
-  const file = this.files[0];
-
-  if(file){
-
-    const reader = new FileReader();
-
-    reader.onload = function(e){
-
-      const preview =
-      document.getElementById("preview");
-
-      preview.src = e.target.result;
-
-      preview.style.display = "block";
-
-    };
-
-    reader.readAsDataURL(file);
-
-  }
 
 });
 <button onclick="saveIncident()">
@@ -140,7 +118,7 @@ Enregistrer
 </div>
 
 </div>
-
+g
 <script>
 
 let latitude = "";
@@ -155,7 +133,7 @@ localStorage.getItem("incidents")
 );
 
 document.getElementById(
-"totalIncidents"]
+"totalIncidents"
 ).innerText = list.length;
 
 const ul =
@@ -230,7 +208,31 @@ longitude;
 );
 
 }
+document.getElementById("photo")
+.addEventListener("change", function(){
 
+  const file = this.files[0];
+
+  if(file){
+
+    const reader = new FileReader();
+
+    reader.onload = function(e){
+
+      const preview =
+      document.getElementById("preview");
+
+      preview.src = e.target.result;
+
+      preview.style.display = "block";
+
+    };
+
+    reader.readAsDataURL(file);
+
+  }
+
+});
 function saveIncident(){
 
 const species =
