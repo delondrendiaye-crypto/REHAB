@@ -152,7 +152,9 @@ li.innerHTML = `
 📍 ${i.location}<br>
 ⚠️ ${i.severity}<br>
 📅 ${i.date}<br>
-📝 ${i.comment}<br>
+📝 📝 ${i.comment}<br>
+📡 ${i.latitude || "-"} , ${i.longitude || "-"}<br>
+
 
 <button onclick="deleteIncident(${index})">
 Supprimer
@@ -291,6 +293,6 @@ loadIncidents();
 loadIncidents();
 
 </script>
-
+g
 </body>
 </html>
