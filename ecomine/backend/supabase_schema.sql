@@ -122,6 +122,27 @@ drop trigger if exists records_set_updated_at on public.operational_records;
 create trigger records_set_updated_at before update on public.operational_records
 for each row execute function public.set_updated_at();
 
+create or replace function public.stamp_operational_record_actor()
+returns trigger
+language plpgsql
+set search_path = public
+as $
+begin
+  if tg_op = 'INSERT' then
+    if new.created_by is null then new.created_by := auth.uid(); end if;
+    new.updated_by := auth.uid();
+  elsif tg_op = 'UPDATE' then
+    new.updated_by := auth.uid();
+  end if;
+  return new;
+end;
+$;
+
+drop trigger if exists operational_records_stamp_actor on public.operational_records;
+create trigger operational_records_stamp_actor
+before insert or update on public.operational_records
+for each row execute function public.stamp_operational_record_actor();
+
 create or replace function public.log_operational_record_change()
 returns trigger
 language plpgsql
@@ -141,7 +162,6 @@ begin
   elsif tg_op = 'UPDATE' then
     v_org := new.org_id;
     v_id := new.id;
-    new.updated_by := auth.uid();
     insert into public.audit_logs(org_id, table_name, record_id, action, changed_by, before_data, after_data)
     values (v_org, tg_table_name, v_id, tg_op, auth.uid(), to_jsonb(old), to_jsonb(new));
     return new;
@@ -177,7 +197,7 @@ for select to authenticated using (user_id = auth.uid());
 drop policy if exists "users update own profile" on public.profiles;
 create policy "users update own profile" on public.profiles
 for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
-drop policy if not exists "users insert own profile" on public.profiles;
+drop policy if exists "users insert own profile" on public.profiles;
 create policy "users insert own profile" on public.profiles
 for insert to authenticated with check (user_id = auth.uid());
 
