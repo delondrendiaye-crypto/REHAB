@@ -19,3 +19,6 @@ Ce dossier contient le schéma SQL de départ pour préparer une base centrale m
 5. Développer l'écran de connexion et la synchronisation; migrer ensuite les données locales après sauvegarde.
 
 **Sécurité :** ne jamais intégrer une clé `service_role` dans les fichiers HTML, JavaScript côté navigateur ou dans un dépôt public. La clé publique anon peut être utilisée côté client uniquement avec les politiques RLS correctement activées. Ce schéma est une fondation à auditer et tester avant des données opérationnelles réelles; il ne constitue pas à lui seul un service backend déployé.
+
+## Interface Cloud & Security
+La page `../cloud.html` accepte une URL officielle Supabase et une clé publique, authentifie un compte existant et affiche ses rattachements visibles. Les paramètres et le jeton restent en mémoire. Aucune migration ou synchronisation n'est implémentée. Tester le SQL et les politiques RLS sur un projet de test avant utilisation réelle.
