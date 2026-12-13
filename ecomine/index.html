@@ -219,6 +219,14 @@ JSON.parse(
 localStorage.getItem("incidents")
 || "[]"
 );
+  const file =
+document.getElementById("photo").files[0];
+
+let photo = "";
+
+if(file){
+  photo = file.name;
+}
 const file =
 document.getElementById("photo").files[0];
 
