@@ -1,0 +1,12 @@
+{
+  "name": "EcoMine AI - Biodiversité et Réhabilitation",
+  "short_name": "EcoMine AI",
+  "description": "Suivi des incidents fauniques, biodiversité et réhabilitation écologique.",
+  "lang": "fr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f7f3",
+  "theme_color": "#0f5132",
+  "icons": [{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
+}
