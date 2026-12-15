@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KORA V20 — Inventaire Flore & Faune Sabodala / Kédougou — GRAND FORMAT</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#F5F1E8;color:#1a1a1a;font-family:Calibri, Arial, sans-serif;font-size:19px;line-height:1.6}
+header{background:#1B4332;color:white;padding:28px 32px;position:sticky;top:0;z-index:10}
+header .dept{color:#C9A227;font-weight:bold;letter-spacing:1px;font-size:16px}
+header h1{margin:8px 0 4px;font-size:38px;line-height:1.1}
+header p{margin:0;opacity:.9;font-size:19px}
+.gold{height:6px;background:#C9A227}
+.wrap{max-width:1280px;margin:0 auto;padding:28px 24px 60px}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:24px 0}
+.kpi div{background:white;border:2px solid #E8D9A8;border-radius:12px;padding:18px;text-align:center}
+.kpi b{font-size:30px;color:#1B4332;display:block}
+.kpi span{font-size:17px}
+h2{font-size:32px;color:#1B4332;border-bottom:4px solid #C9A227;padding-bottom:8px;margin-top:48px}
+h3{font-size:26px;color:#1B4332;margin:28px 0 8px}
+.filtres{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}
+.filtres button, .filtres input{font-size:19px;padding:12px 18px;border-radius:999px;border:2px solid #1B4332;background:white;cursor:pointer}
+.filtres button.actif{background:#1B4332;color:white}
+.filtres input{flex:1;min-width:280px;border-radius:12px}
+table{width:100%;border-collapse:collapse;background:white;font-size:18px;margin:12px 0 32px}
+th{background:#1B4332;color:white;padding:14px 10px;text-align:left;font-size:18px}
+td{padding:12px 10px;border-bottom:1px solid #ddd;vertical-align:top}
+tr:nth-child(even) td{background:#FAF7EE}
+.statut-rose{background:#FCE4E4!important;font-weight:bold;color:#8B0000}
+.statut-orange{background:#FFF0D0!important;font-weight:bold;color:#8B5E00}
+.statut-vert{}
+.fiche{background:white;border:3px solid #C9A227;border-radius:16px;overflow:hidden;margin:28px 0;display:grid;grid-template-columns:360px 1fr}
+.fiche-photo{background:#E8F0E8;padding:18px}
+.photo-main{background:#1B4332;color:white;border-radius:12px;height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:16px}
+.photo-emoji{font-size:84px}
+.photo-label{font-size:18px;font-weight:bold}
+.photo-galerie{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+.photo-mini{background:white;border:2px dashed #C9A227;border-radius:10px;padding:12px;font-size:16px;text-align:center}
+.fiche-body{padding:26px 28px}
+.fiche-body h3{margin:0 0 4px;font-size:34px;color:#1B4332}
+.science{font-size:22px}
+.meta{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
+.meta span{background:#F5F1E8;border:1px solid #E8D9A8;padding:8px 12px;border-radius:999px;font-size:18px}
+.terrain{background:#FFF8DC;border:2px solid #C9A227;border-radius:10px;padding:14px;font-size:18px}
+.note{background:#FFF0D0;border-left:6px solid #C9A227;padding:16px;font-size:18px;border-radius:8px}
+.fiche-jour{background:white;border:3px solid #1B4332;border-radius:16px;padding:24px;margin-top:24px}
+.fiche-jour input{font-size:19px;padding:10px;border:2px solid #ccc;border-radius:8px;width:100%}
+table.jour td{height:44px}
+footer{background:#1B4332;color:white;text-align:center;padding:22px;font-size:17px}
+@media(max-width:800px){.kpi{grid-template-columns:1fr 1fr}.fiche{grid-template-columns:1fr} header h1{font-size:28px} body{font-size:18px}}
+@media print{header{position:static} .filtres{display:none} .fiche{break-inside:avoid}}
+</style></head>
+<body>
+<header><div class="dept">DÉPARTEMENT HSE — SECTION ENVIRONNEMENT</div><h1>Inventaire de terrain<br>Sabodala / Kédougou — KORA V20</h1><p>Flore & Faune • 84 fiches • GRAND FORMAT — Écriture agrandie pour le terrain • Même format HTML que REHAB</p></header>
+<div class="gold"></div>
+<div class="wrap">
+<div class="kpi"><div><b>103</b><span>espèces ligneuses<br>Sabodala même<br>75 genres • 32 familles</span></div><div><b>~ 1 500</b><span>espèces de plantes<br>Niokolo-Koba</span></div><div><b>80 / 330</b><span>mammifères / oiseaux<br>Niokolo-Koba</span></div><div><b>84</b><span>fiches KORA<br>36 Flore + 48 Faune</span></div></div>
+<p class="note"><b>COMMENT UTILISER :</b> 1) Ouvrez ce fichier <b>index.html</b> dans Edge ou Chrome — il marche hors-ligne, sans internet. 2) Pour le mettre sur le <b>Bureau</b> : Téléchargez le ZIP → Extraire tout → Copier le dossier → Coller sur le Bureau. 3) Pour le mettre sur GitHub Pages : envoyez tout le dossier tel quel, le fichier s'appelle déjà <b>index.html</b>. 4) Cochez chaque fiche : Présent / Absent / Traces / Entendu / Vu.</p>
+
+<h2>🔍 Rechercher une espèce</h2>
+<div class="filtres">
+<button class="actif" onclick="filtrer('tout',this)">Tous (84)</button>
+<button onclick="filtrer('flore',this)">Flore (36)</button>
+<button onclick="filtrer('faune',this)">Faune (48)</button>
+<input id="recherche" placeholder="🔍 Tapez Baobab, Chimpanzé, Combretum, Lion…" oninput="rechercher(this.value)">
+</div>
+
+<h2>📋 Inventaire — Tableaux à cocher (même données que l'Excel)</h2>
+<h3>FLORE — 36 taxons</h3><table><thead><tr><th>N°</th><th>Nom commun</th><th>Nom scientifique</th><th>Famille</th><th>Habitat</th><th>Statut</th><th>Observation</th><th>GPS / Photo</th></tr></thead><tbody><tr><td>1</td><td><b>Baobab</b></td><td><i>Adansonia digitata</i></td><td>Malvaceae</td><td>Savane et abords de villages</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>2</td><td><b>Karité</b></td><td><i>Vitellaria paradoxa</i></td><td>Sapotaceae</td><td>Parcs agroforestiers, savane arborée</td><td class='statut-orange'>VU</td><td></td><td></td></tr><tr><td>3</td><td><b>Néré</b></td><td><i>Parkia biglobosa</i></td><td>Fabaceae</td><td>Savane arborée, parc agroforestier</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>4</td><td><b>Vène / Palissandre africain</b></td><td><i>Pterocarpus erinaceus</i></td><td>Fabaceae</td><td>Forêt claire et savane boisée</td><td class='statut-rose'>EN • CITES II</td><td></td><td></td></tr><tr><td>5</td><td><b>Caïlcédrat</b></td><td><i>Khaya senegalensis</i></td><td>Meliaceae</td><td>Forêt galerie et savane boisée</td><td class='statut-orange'>VU</td><td></td><td></td></tr><tr><td>6</td><td><b>Tamarinier</b></td><td><i>Tamarindus indica</i></td><td>Fabaceae</td><td>Savane, abords de villages</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>7</td><td><b>Dimb / Prunier du Sahel</b></td><td><i>Sclerocarya birrea</i></td><td>Anacardiaceae</td><td>Savane</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>8</td><td><b>Dattier du désert</b></td><td><i>Balanites aegyptiaca</i></td><td>Zygophyllaceae</td><td>Savane sèche, zones rocheuses</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>9</td><td><b>Daniellia</b></td><td><i>Daniellia oliveri</i></td><td>Fabaceae</td><td>Savane boisée</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>10</td><td><b>Cordyla</b></td><td><i>Cordyla pinnata</i></td><td>Fabaceae</td><td>Savane boisée</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>11</td><td><b>Detarium</b></td><td><i>Detarium microcarpum</i></td><td>Fabaceae</td><td>Savane</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>12</td><td><b>Afzelia / Lingué</b></td><td><i>Afzelia africana</i></td><td>Fabaceae</td><td>Forêt claire</td><td class='statut-orange'>VU</td><td></td><td></td></tr><tr><td>13</td><td><b>Isoberlinia</b></td><td><i>Isoberlinia doka</i></td><td>Fabaceae</td><td>Forêt claire soudanienne</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>14</td><td><b>Faux kapokier</b></td><td><i>Bombax costatum</i></td><td>Malvaceae</td><td>Savane</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>15</td><td><b>Fromager / Kapokier</b></td><td><i>Ceiba pentandra</i></td><td>Malvaceae</td><td>Forêt galerie et abords de villages</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>16</td><td><b>Kinkéliba</b></td><td><i>Combretum micranthum</i></td><td>Combretaceae</td><td>Savane sèche et rocheuse, haies</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>17</td><td><b>Combretum</b></td><td><i>Combretum glutinosum</i></td><td>Combretaceae</td><td>Savane boisée</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>18</td><td><b>Combretum</b></td><td><i>Combretum nigricans</i></td><td>Combretaceae</td><td>Savane boisée, sols gravillonnaires</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>19</td><td><b>Combretum</b></td><td><i>Combretum collinum</i></td><td>Combretaceae</td><td>Savane</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>20</td><td><b>Anogeissus</b></td><td><i>Anogeissus leiocarpus</i></td><td>Combretaceae</td><td>Savane et forêt claire</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>21</td><td><b>Burkea</b></td><td><i>Burkea africana</i></td><td>Fabaceae</td><td>Savane boisée, sol sableux</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>22</td><td><b>Crossopteryx</b></td><td><i>Crossopteryx febrifuga</i></td><td>Rubiaceae</td><td>Savane</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>23</td><td><b>Piliostigma</b></td><td><i>Piliostigma thonningii</i></td><td>Fabaceae</td><td>Savane</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>24</td><td><b>Prosopis africain</b></td><td><i>Prosopis africana</i></td><td>Fabaceae</td><td>Savane</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>25</td><td><b>Gardenia</b></td><td><i>Gardenia ternifolia</i></td><td>Rubiaceae</td><td>Savane</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>26</td><td><b>Mimosa pigra</b></td><td><i>Mimosa pigra</i></td><td>Fabaceae</td><td>Milieux humides, bord de mare</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>27</td><td><b>Diospyros</b></td><td><i>Diospyros mespiliformis</i></td><td>Ebenaceae</td><td>Forêt galerie</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>28</td><td><b>Rônier</b></td><td><i>Borassus aethiopum</i></td><td>Arecaceae</td><td>Savane et vallées</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>29</td><td><b>Palmier à huile</b></td><td><i>Elaeis guineensis</i></td><td>Arecaceae</td><td>Forêt galerie et zones humides du sud</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>30</td><td><b>Palmier doum</b></td><td><i>Hyphaene thebaica</i></td><td>Arecaceae</td><td>Vallées, bord de fleuve</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>31</td><td><b>Bambou</b></td><td><i>Oxytenanthera abyssinica</i></td><td>Poaceae</td><td>Forêts galeries et vallons humides</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>32</td><td><b>Herbe à éléphant / Andropogon</b></td><td><i>Andropogon gayanus</i></td><td>Poaceae</td><td>Savane herbacée</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>33</td><td><b>Vétiver</b></td><td><i>Chrysopogon zizanioides</i></td><td>Poaceae</td><td>Berges et sols à stabiliser</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>34</td><td><b>Paspalum</b></td><td><i>Paspalum spp.</i></td><td>Poaceae</td><td>Prairies inondables</td><td class='statut-vert'>NE</td><td></td><td></td></tr><tr><td>35</td><td><b>Echinochloa</b></td><td><i>Echinochloa spp.</i></td><td>Poaceae</td><td>Prairies humides et mares temporaires</td><td class='statut-vert'>NE</td><td></td><td></td></tr><tr><td>36</td><td><b>Fonio</b></td><td><i>Digitaria exilis</i></td><td>Poaceae</td><td>Culture de sols pauvres</td><td class='statut-vert'>LC</td><td></td><td></td></tr></tbody></table>
+<h3>FAUNE — 48 taxons / groupes</h3><table><thead><tr><th>N°</th><th>Nom commun</th><th>Nom scientifique</th><th>Famille</th><th>Habitat</th><th>Statut</th><th>Observation</th><th>GPS / Photo</th></tr></thead><tbody><tr><td>1</td><td><b>Chimpanzé d’Afrique de l’Ouest</b></td><td><i>Pan troglodytes verus</i></td><td>Hominidae</td><td>Galeries, collines Kédougou, Dindéfélo, Massawa</td><td class='statut-rose'>EN • CITES I</td><td></td><td></td></tr><tr><td>2</td><td><b>Babouin de Guinée</b></td><td><i>Papio papio</i></td><td>Cercopithecidae</td><td>Savane, rochers, abords de villages</td><td class='statut-vert'>NT</td><td></td><td></td></tr><tr><td>3</td><td><b>Singe vert / Vervet</b></td><td><i>Chlorocebus sabaeus</i></td><td>Cercopithecidae</td><td>Galeries, bord de fleuve</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>4</td><td><b>Colobe bai</b></td><td><i>Piliocolobus badius</i></td><td>Cercopithecidae</td><td>Forêt galerie, canopée</td><td class='statut-rose'>EN</td><td></td><td></td></tr><tr><td>5</td><td><b>Lion</b></td><td><i>Panthera leo</i></td><td>Felidae</td><td>Savane Niokolo-Koba, mont Assirik</td><td class='statut-orange'>VU • CITES II</td><td></td><td></td></tr><tr><td>6</td><td><b>Léopard</b></td><td><i>Panthera pardus</i></td><td>Felidae</td><td>Forêt galerie et savane boisée</td><td class='statut-orange'>VU • CITES I</td><td></td><td></td></tr><tr><td>7</td><td><b>Lycaon / Chien sauvage</b></td><td><i>Lycaon pictus</i></td><td>Canidae</td><td>Savane</td><td class='statut-rose'>EN • CITES I</td><td></td><td></td></tr><tr><td>8</td><td><b>Hyène tachetée</b></td><td><i>Crocuta crocuta</i></td><td>Hyaenidae</td><td>Savane, zones de charogne</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>9</td><td><b>Éléphant d’Afrique</b></td><td><i>Loxodonta africana</i></td><td>Elephantidae</td><td>Mont Assirik, derniers individus</td><td class='statut-rose'>EN • CITES I</td><td></td><td></td></tr><tr><td>10</td><td><b>Hippopotame</b></td><td><i>Hippopotamus amphibius</i></td><td>Hippopotamidae</td><td>Fleuve Gambie, mares permanentes</td><td class='statut-orange'>VU • CITES II</td><td></td><td></td></tr><tr><td>11</td><td><b>Buffle d’Afrique</b></td><td><i>Syncerus caffer</i></td><td>Bovidae</td><td>Savane et prairies humides</td><td class='statut-vert'>NT</td><td></td><td></td></tr><tr><td>12</td><td><b>Éland de Derby</b></td><td><i>Taurotragus derbianus derbianus</i></td><td>Bovidae</td><td>Savane boisée, mont Assirik</td><td class='statut-rose'>CR • Protégé</td><td></td><td></td></tr><tr><td>13</td><td><b>Hippotrague / Antilope rouanne</b></td><td><i>Hippotragus equinus</i></td><td>Bovidae</td><td>Savane boisée</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>14</td><td><b>Cobe Defassa / Waterbuck</b></td><td><i>Kobus ellipsiprymnus defassa</i></td><td>Bovidae</td><td>Bord d’eau, prairies humides</td><td class='statut-vert'>NT</td><td></td><td></td></tr><tr><td>15</td><td><b>Cobe de Buffon</b></td><td><i>Kobus kob</i></td><td>Bovidae</td><td>Savane herbeuse</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>16</td><td><b>Céphalophe de Grimm</b></td><td><i>Sylvicapra grimmia</i></td><td>Bovidae</td><td>Fourrés, lisières</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>17</td><td><b>Phacochère</b></td><td><i>Phacochoerus africanus</i></td><td>Suidae</td><td>Savane, abords de villages</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>18</td><td><b>Lièvre</b></td><td><i>Lepus spp.</i></td><td>Leporidae</td><td>Savane herbeuse</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>19</td><td><b>Serval</b></td><td><i>Leptailurus serval</i></td><td>Felidae</td><td>Savane et lisières, nocturne</td><td class='statut-vert'>LC • CITES II</td><td></td><td></td></tr><tr><td>20</td><td><b>Caracal</b></td><td><i>Caracal caracal</i></td><td>Felidae</td><td>Savane et lisières, nocturne</td><td class='statut-vert'>LC • CITES I / II</td><td></td><td></td></tr><tr><td>21</td><td><b>Genette</b></td><td><i>Genetta spp.</i></td><td>Viverridae</td><td>Savane et lisières, nocturne</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>22</td><td><b>Grande outarde</b></td><td><i>Ardeotis arabs</i></td><td>Otididae</td><td>Savane ouverte</td><td class='statut-vert'>NT • Très sensible</td><td></td><td></td></tr><tr><td>23</td><td><b>Grue couronnée</b></td><td><i>Balearica pavonina</i></td><td>Gruidae</td><td>Prairies humides, mares</td><td class='statut-orange'>VU</td><td></td><td></td></tr><tr><td>24</td><td><b>Bucorve d’Abyssinie</b></td><td><i>Bucorvus abyssinicus</i></td><td>Bucorvidae</td><td>Savane arborée</td><td class='statut-orange'>VU</td><td></td><td></td></tr><tr><td>25</td><td><b>Aigle martial</b></td><td><i>Polemaetus bellicosus</i></td><td>Accipitridae</td><td>Savane</td><td class='statut-rose'>EN</td><td></td><td></td></tr><tr><td>26</td><td><b>Bateleur</b></td><td><i>Terathopius ecaudatus</i></td><td>Accipitridae</td><td>Savane</td><td class='statut-rose'>EN</td><td></td><td></td></tr><tr><td>27</td><td><b>Dendrocygne veuf</b></td><td><i>Dendrocygna viduata</i></td><td>Anatidae</td><td>Mares et bord de fleuve</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>28</td><td><b>Pintade commune</b></td><td><i>Numida meleagris</i></td><td>Numididae</td><td>Savane, fourrés</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>29</td><td><b>Francolins</b></td><td><i>Pternistis spp.</i></td><td>Phasianidae</td><td>Savane et lisières</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>30</td><td><b>Pélicans</b></td><td><i>Pelecanus spp.</i></td><td>Pelecanidae</td><td>Fleuve Gambie, mares de Simenti</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>31</td><td><b>Hérons, aigrettes</b></td><td><i>Ardea spp. / Egretta spp.</i></td><td>Ardeidae</td><td>Fleuve Gambie, mares</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>32</td><td><b>Guêpiers</b></td><td><i>Merops spp.</i></td><td>Meropidae</td><td>Galeries et savane boisée</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>33</td><td><b>Rolliers</b></td><td><i>Coracias abyssinicus</i></td><td>Coraciidae</td><td>Savane boisée</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>34</td><td><b>Calaos</b></td><td><i>Tockus spp.</i></td><td>Bucerotidae</td><td>Galeries et savane boisée</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>35</td><td><b>Touracos</b></td><td><i>Tauraco persa</i></td><td>Musophagidae</td><td>Galeries forestières</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>36</td><td><b>Crocodile d’Afrique de l’Ouest</b></td><td><i>Crocodylus suchus</i></td><td>Crocodylidae</td><td>Fleuve Gambie, mares permanentes</td><td class='statut-orange'>VU • CITES II</td><td></td><td></td></tr><tr><td>37</td><td><b>Varan du Nil</b></td><td><i>Varanus niloticus</i></td><td>Varanidae</td><td>Berges, zones humides</td><td class='statut-vert'>LC • CITES II</td><td></td><td></td></tr><tr><td>38</td><td><b>Python de Seba</b></td><td><i>Python sebae</i></td><td>Pythonidae</td><td>Galeries et savane</td><td class='statut-vert'>NT • CITES II</td><td></td><td></td></tr><tr><td>39</td><td><b>Tortues terrestres et aquatiques</b></td><td><i>Testudinidae spp.</i></td><td>Testudinidae</td><td>Savane, mares</td><td class='statut-orange'>VU à LC</td><td></td><td></td></tr><tr><td>40</td><td><b>Margouillats</b></td><td><i>Agama agama</i></td><td>Agamidae</td><td>Villages, rochers, troncs</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>41</td><td><b>Scinques</b></td><td><i>Scincidae spp.</i></td><td>Scincidae</td><td>Savane, litière, rochers</td><td class='statut-vert'>NE</td><td></td><td></td></tr><tr><td>42</td><td><b>Geckos</b></td><td><i>Gekkonidae spp.</i></td><td>Gekkonidae</td><td>Villages, rochers, troncs</td><td class='statut-vert'>NE</td><td></td><td></td></tr><tr><td>43</td><td><b>Grenouilles et crapauds</b></td><td><i>Anura spp.</i></td><td>Amphibiens</td><td>Mares, saison des pluies</td><td class='statut-vert'>LC à DD</td><td></td><td></td></tr><tr><td>44</td><td><b>Silures</b></td><td><i>Clarias spp.</i></td><td>Clariidae</td><td>Fleuve Gambie, mares</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>45</td><td><b>Capitaine</b></td><td><i>Lates niloticus</i></td><td>Latidae</td><td>Fleuve Gambie</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>46</td><td><b>Tilapias</b></td><td><i>Oreochromis niloticus</i></td><td>Cichlidae</td><td>Fleuve Gambie, mares</td><td class='statut-vert'>LC</td><td></td><td></td></tr><tr><td>47</td><td><b>Poissons — autres du Gambie</b></td><td><i>60 espèces recensées</i></td><td>—</td><td>Fleuve Gambie</td><td class='statut-vert'>—</td><td></td><td></td></tr></tbody></table>
+
+<h2>🌿 Fiches KORA V20 — FLORE (36)</h2>
+
+    <article class="fiche" data-groupe="flore" data-nom="baobab adansonia digitata">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🌳</span><span class="photo-label">PHOTO — Baobab</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Savane et abords de villages</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Baobab</h3>
+        <p class="sci"><i>Adansonia digitata</i></p>
+        <div class="meta"><span><b>Famille :</b> Malvaceae</span><span><b>Type :</b> Arbre</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Savane et abords de villages</p>
+        <p><b>À retenir terrain :</b> Fruit, feuilles et écorce utilisés. Repère villageois.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="flore" data-nom="karité vitellaria paradoxa">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🌳</span><span class="photo-label">PHOTO — Karité</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Parcs agroforestiers, savane arborée</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Karité</h3>
+        <p class="sci"><i>Vitellaria paradoxa</i></p>
+        <div class="meta"><span><b>Famille :</b> Sapotaceae</span><span><b>Type :</b> Arbre</span><span class="statut-orange"><b>Statut :</b> VU</span></div>
+        <p><b>Habitat / Milieu :</b> Parcs agroforestiers, savane arborée</p>
+        <p><b>À retenir terrain :</b> Noix à beurre de karité. Ne pas couper.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="flore" data-nom="néré parkia biglobosa">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🌳</span><span class="photo-label">PHOTO — Néré</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Savane arborée, parc agroforestier</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Néré</h3>
+        <p class="sci"><i>Parkia biglobosa</i></p>
+        <div class="meta"><span><b>Famille :</b> Fabaceae</span><span><b>Type :</b> Arbre</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Savane arborée, parc agroforestier</p>
+        <p><b>À retenir terrain :</b> Graines fermentées.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="flore" data-nom="vène / palissandre africain pterocarpus erinaceus">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🌳</span><span class="photo-label">PHOTO — Vène / Palissandre africain</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Forêt claire et savane boisée</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Vène / Palissandre africain</h3>
+        <p class="sci"><i>Pterocarpus erinaceus</i></p>
+        <div class="meta"><span><b>Famille :</b> Fabaceae</span><span><b>Type :</b> Arbre</span><span class="statut-rose"><b>Statut :</b> EN • CITES II</span></div>
+        <p><b>Habitat / Milieu :</b> Forêt claire et savane boisée</p>
+        <p><b>À retenir terrain :</b> Bois précieux, TRÈS SURVEILLÉ. Photo + GPS.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="flore" data-nom="caïlcédrat khaya senegalensis">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🌳</span><span class="photo-label">PHOTO — Caïlcédrat</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Forêt galerie et savane boisée</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Caïlcédrat</h3>
+        <p class="sci"><i>Khaya senegalensis</i></p>
+        <div class="meta"><span><b>Famille :</b> Meliaceae</span><span><b>Type :</b> Arbre</span><span class="statut-orange"><b>Statut :</b> VU</span></div>
+        <p><b>Habitat / Milieu :</b> Forêt galerie et savane boisée</p>
+        <p><b>À retenir terrain :</b> Bois d’œuvre, ombrage.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="flore" data-nom="tamarinier tamarindus indica">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🌳</span><span class="photo-label">PHOTO — Tamarinier</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Savane, abords de villages</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Tamarinier</h3>
+        <p class="sci"><i>Tamarindus indica</i></p>
+        <div class="meta"><span><b>Famille :</b> Fabaceae</span><span><b>Type :</b> Arbre</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Savane, abords de villages</p>
+        <p><b>À retenir terrain :</b> Fruit comestible.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="flore" data-nom="dimb / prunier du sahel sclerocarya birrea">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🌳</span><span class="photo-label">PHOTO — Dimb / Prunier du Sahel</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Savane</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Dimb / Prunier du Sahel</h3>
+        <p class="sci"><i>Sclerocarya birrea</i></p>
+        <div class="meta"><span><b>Famille :</b> Anacardiaceae</span><span><b>Type :</b> Arbre</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Savane</p>
+        <p><b>À retenir terrain :</b> Fruit, fourrage.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="flore" data-nom="dattier du désert balanites aegyptiaca">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🌳</span><span class="photo-label">PHOTO — Dattier du désert</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Savane sèche, zones rocheuses</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Dattier du désert</h3>
+        <p class="sci"><i>Balanites aegyptiaca</i></p>
+        <div class="meta"><span><b>Famille :</b> Zygophyllaceae</span><span><b>Type :</b> Arbre</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Savane sèche, zones rocheuses</p>
+        <p><b>À retenir terrain :</b> Fruit, fourrage.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="flore" data-nom="daniellia daniellia oliveri">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🌳</span><span class="photo-label">PHOTO — Daniellia</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Savane boisée</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Daniellia</h3>
+        <p class="sci"><i>Daniellia oliveri</i></p>
+        <div class="meta"><span><b>Famille :</b> Fabaceae</span><span><b>Type :</b> Arbre</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Savane boisée</p>
+        <p><b>À retenir terrain :</b> Arbre à copal.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="flore" data-nom="cordyla cordyla pinnata">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🌳</span><span class="photo-label">PHOTO — Cordyla</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Savane boisée</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Cordyla</h3>
+        <p class="sci"><i>Cordyla pinnata</i></p>
+        <div class="meta"><span><b>Famille :</b> Fabaceae</span><span><b>Type :</b> Arbre</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Savane boisée</p>
+        <p><b>À retenir terrain :</b> Fruit comestible, bois.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="flore" data-nom="detarium detarium microcarpum">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🌳</span><span class="photo-label">PHOTO — Detarium</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Savane</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Detarium</h3>
+        <p class="sci"><i>Detarium microcarpum</i></p>
+        <div class="meta"><span><b>Famille :</b> Fabaceae</span><span><b>Type :</b> Arbre</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Savane</p>
+        <p><b>À retenir terrain :</b> Petit fruit sucré.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="flore" data-nom="afzelia / lingué afzelia africana">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🌳</span><span class="photo-label">PHOTO — Afzelia / Lingué</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Forêt claire</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Afzelia / Lingué</h3>
+        <p class="sci"><i>Afzelia africana</i></p>
+        <div class="meta"><span><b>Famille :</b> Fabaceae</span><span><b>Type :</b> Arbre</span><span class="statut-orange"><b>Statut :</b> VU</span></div>
+        <p><b>Habitat / Milieu :</b> Forêt claire</p>
+        <p><b>À retenir terrain :</b> Bois de grande valeur.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="flore" data-nom="isoberlinia isoberlinia doka">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🌳</span><span class="photo-label">PHOTO — Isoberlinia</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Forêt claire soudanienne</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Isoberlinia</h3>
+        <p class="sci"><i>Isoberlinia doka</i></p>
+        <div class="meta"><span><b>Famille :</b> Fabaceae</span><span><b>Type :</b> Arbre</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Forêt claire soudanienne</p>
+        <p><b>À retenir terrain :</b> Essence structurante.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="flore" data-nom="faux kapokier bombax costatum">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🌳</span><span class="photo-label">PHOTO — Faux kapokier</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Savane</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Faux kapokier</h3>
+        <p class="sci"><i>Bombax costatum</i></p>
+        <div class="meta"><span><b>Famille :</b> Malvaceae</span><span><b>Type :</b> Arbre</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Savane</p>
+        <p><b>À retenir terrain :</b> Fleurs rouges spectaculaires en saison sèche.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="flore" data-nom="fromager / kapokier ceiba pentandra">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🌳</span><span class="photo-label">PHOTO — Fromager / Kapokier</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Forêt galerie et abords de villages</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Fromager / Kapokier</h3>
+        <p class="sci"><i>Ceiba pentandra</i></p>
+        <div class="meta"><span><b>Famille :</b> Malvaceae</span><span><b>Type :</b> Arbre</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Forêt galerie et abords de villages</p>
+        <p><b>À retenir terrain :</b> Très grand arbre, contreforts.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="flore" data-nom="kinkéliba combretum micranthum">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🌿</span><span class="photo-label">PHOTO — Kinkéliba</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Savane sèche et rocheuse, haies</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Kinkéliba</h3>
+        <p class="sci"><i>Combretum micranthum</i></p>
+        <div class="meta"><span><b>Famille :</b> Combretaceae</span><span><b>Type :</b> Arbuste / Liane</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Savane sèche et rocheuse, haies</p>
+        <p><b>À retenir terrain :</b> Feuilles en tisane.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="flore" data-nom="combretum combretum glutinosum">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🌳</span><span class="photo-label">PHOTO — Combretum</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Savane boisée</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Combretum</h3>
+        <p class="sci"><i>Combretum glutinosum</i></p>
+        <div class="meta"><span><b>Famille :</b> Combretaceae</span><span><b>Type :</b> Arbuste / Arbre</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Savane boisée</p>
+        <p><b>À retenir terrain :</b> DOMINANT à Sabodala.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="flore" data-nom="combretum combretum nigricans">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🌿</span><span class="photo-label">PHOTO — Combretum</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Savane boisée, sols gravillonnaires</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Combretum</h3>
+        <p class="sci"><i>Combretum nigricans</i></p>
+        <div class="meta"><span><b>Famille :</b> Combretaceae</span><span><b>Type :</b> Arbuste</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Savane boisée, sols gravillonnaires</p>
+        <p><b>À retenir terrain :</b> Très fréquent sur gravillons.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="flore" data-nom="combretum combretum collinum">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🌿</span><span class="photo-label">PHOTO — Combretum</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Savane</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Combretum</h3>
+        <p class="sci"><i>Combretum collinum</i></p>
+        <div class="meta"><span><b>Famille :</b> Combretaceae</span><span><b>Type :</b> Arbuste</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Savane</p>
+        <p><b>À retenir terrain :</b> Port étalé.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="flore" data-nom="anogeissus anogeissus leiocarpus">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🌳</span><span class="photo-label">PHOTO — Anogeissus</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Savane et forêt claire</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Anogeissus</h3>
+        <p class="sci"><i>Anogeissus leiocarpus</i></p>
+        <div class="meta"><span><b>Famille :</b> Combretaceae</span><span><b>Type :</b> Arbre</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Savane et forêt claire</p>
+        <p><b>À retenir terrain :</b> Bois dur.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="flore" data-nom="burkea burkea africana">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🌳</span><span class="photo-label">PHOTO — Burkea</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Savane boisée, sol sableux</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Burkea</h3>
+        <p class="sci"><i>Burkea africana</i></p>
+        <div class="meta"><span><b>Famille :</b> Fabaceae</span><span><b>Type :</b> Arbre</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Savane boisée, sol sableux</p>
+        <p><b>À retenir terrain :</b> Sol sableux.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="flore" data-nom="crossopteryx crossopteryx febrifuga">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🌿</span><span class="photo-label">PHOTO — Crossopteryx</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Savane</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Crossopteryx</h3>
+        <p class="sci"><i>Crossopteryx febrifuga</i></p>
+        <div class="meta"><span><b>Famille :</b> Rubiaceae</span><span><b>Type :</b> Arbuste</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Savane</p>
+        <p><b>À retenir terrain :</b> Écorce claire.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="flore" data-nom="piliostigma piliostigma thonningii">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🌳</span><span class="photo-label">PHOTO — Piliostigma</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Savane</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Piliostigma</h3>
+        <p class="sci"><i>Piliostigma thonningii</i></p>
+        <div class="meta"><span><b>Famille :</b> Fabaceae</span><span><b>Type :</b> Arbuste / Arbre</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Savane</p>
+        <p><b>À retenir terrain :</b> Feuilles bilobées, fourrage.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="flore" data-nom="prosopis africain prosopis africana">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🌳</span><span class="photo-label">PHOTO — Prosopis africain</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Savane</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Prosopis africain</h3>
+        <p class="sci"><i>Prosopis africana</i></p>
+        <div class="meta"><span><b>Famille :</b> Fabaceae</span><span><b>Type :</b> Arbre</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Savane</p>
+        <p><b>À retenir terrain :</b> Bois et fourrage.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="flore" data-nom="gardenia gardenia ternifolia">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🌿</span><span class="photo-label">PHOTO — Gardenia</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Savane</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Gardenia</h3>
+        <p class="sci"><i>Gardenia ternifolia</i></p>
+        <div class="meta"><span><b>Famille :</b> Rubiaceae</span><span><b>Type :</b> Arbuste</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Savane</p>
+        <p><b>À retenir terrain :</b> Fleurs blanches parfumées.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="flore" data-nom="mimosa pigra mimosa pigra">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🌿</span><span class="photo-label">PHOTO — Mimosa pigra</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Milieux humides, bord de mare</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Mimosa pigra</h3>
+        <p class="sci"><i>Mimosa pigra</i></p>
+        <div class="meta"><span><b>Famille :</b> Fabaceae</span><span><b>Type :</b> Arbuste</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Milieux humides, bord de mare</p>
+        <p><b>À retenir terrain :</b> Fourrés denses bord de mare.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="flore" data-nom="diospyros diospyros mespiliformis">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🌳</span><span class="photo-label">PHOTO — Diospyros</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Forêt galerie</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Diospyros</h3>
+        <p class="sci"><i>Diospyros mespiliformis</i></p>
+        <div class="meta"><span><b>Famille :</b> Ebenaceae</span><span><b>Type :</b> Arbre</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Forêt galerie</p>
+        <p><b>À retenir terrain :</b> Fruit, bois sombre.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="flore" data-nom="rônier borassus aethiopum">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🌳</span><span class="photo-label">PHOTO — Rônier</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Savane et vallées</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Rônier</h3>
+        <p class="sci"><i>Borassus aethiopum</i></p>
+        <div class="meta"><span><b>Famille :</b> Arecaceae</span><span><b>Type :</b> Palmier</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Savane et vallées</p>
+        <p><b>À retenir terrain :</b> Vin de palme, fruit, bois.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="flore" data-nom="palmier à huile elaeis guineensis">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🌳</span><span class="photo-label">PHOTO — Palmier à huile</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Forêt galerie et zones humides du sud</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Palmier à huile</h3>
+        <p class="sci"><i>Elaeis guineensis</i></p>
+        <div class="meta"><span><b>Famille :</b> Arecaceae</span><span><b>Type :</b> Palmier</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Forêt galerie et zones humides du sud</p>
+        <p><b>À retenir terrain :</b> Régime de fruits.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="flore" data-nom="palmier doum hyphaene thebaica">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🌳</span><span class="photo-label">PHOTO — Palmier doum</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Vallées, bord de fleuve</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Palmier doum</h3>
+        <p class="sci"><i>Hyphaene thebaica</i></p>
+        <div class="meta"><span><b>Famille :</b> Arecaceae</span><span><b>Type :</b> Palmier</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Vallées, bord de fleuve</p>
+        <p><b>À retenir terrain :</b> Tronc ramifié.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="flore" data-nom="bambou oxytenanthera abyssinica">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🌿</span><span class="photo-label">PHOTO — Bambou</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Forêts galeries et vallons humides</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Bambou</h3>
+        <p class="sci"><i>Oxytenanthera abyssinica</i></p>
+        <div class="meta"><span><b>Famille :</b> Poaceae</span><span><b>Type :</b> Bambou</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Forêts galeries et vallons humides</p>
+        <p><b>À retenir terrain :</b> Touffes denses.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="flore" data-nom="herbe à éléphant / andropogon andropogon gayanus">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🌿</span><span class="photo-label">PHOTO — Herbe à éléphant / Andropogon</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Savane herbacée</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Herbe à éléphant / Andropogon</h3>
+        <p class="sci"><i>Andropogon gayanus</i></p>
+        <div class="meta"><span><b>Famille :</b> Poaceae</span><span><b>Type :</b> Graminée</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Savane herbacée</p>
+        <p><b>À retenir terrain :</b> CLÉ REVÉGÉTALISATION.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="flore" data-nom="vétiver chrysopogon zizanioides">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🌿</span><span class="photo-label">PHOTO — Vétiver</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Berges et sols à stabiliser</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Vétiver</h3>
+        <p class="sci"><i>Chrysopogon zizanioides</i></p>
+        <div class="meta"><span><b>Famille :</b> Poaceae</span><span><b>Type :</b> Graminée</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Berges et sols à stabiliser</p>
+        <p><b>À retenir terrain :</b> Stabilisation berges.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="flore" data-nom="paspalum paspalum spp.">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🌿</span><span class="photo-label">PHOTO — Paspalum</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Prairies inondables</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Paspalum</h3>
+        <p class="sci"><i>Paspalum spp.</i></p>
+        <div class="meta"><span><b>Famille :</b> Poaceae</span><span><b>Type :</b> Graminée</span><span class="statut-vert"><b>Statut :</b> NE</span></div>
+        <p><b>Habitat / Milieu :</b> Prairies inondables</p>
+        <p><b>À retenir terrain :</b> Prairies inondables.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="flore" data-nom="echinochloa echinochloa spp.">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🌿</span><span class="photo-label">PHOTO — Echinochloa</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Prairies humides et mares temporaires</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Echinochloa</h3>
+        <p class="sci"><i>Echinochloa spp.</i></p>
+        <div class="meta"><span><b>Famille :</b> Poaceae</span><span><b>Type :</b> Graminée</span><span class="statut-vert"><b>Statut :</b> NE</span></div>
+        <p><b>Habitat / Milieu :</b> Prairies humides et mares temporaires</p>
+        <p><b>À retenir terrain :</b> Mares temporaires.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="flore" data-nom="fonio digitaria exilis">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🌿</span><span class="photo-label">PHOTO — Fonio</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Culture de sols pauvres</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Fonio</h3>
+        <p class="sci"><i>Digitaria exilis</i></p>
+        <div class="meta"><span><b>Famille :</b> Poaceae</span><span><b>Type :</b> Graminée cultivée</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Culture de sols pauvres</p>
+        <p><b>À retenir terrain :</b> Plante signature Bassari.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+
+<h2>🐾 Fiches KORA V20 — FAUNE (48)</h2>
+
+    <article class="fiche" data-groupe="faune" data-nom="chimpanzé d’afrique de l’ouest pan troglodytes verus">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🐾</span><span class="photo-label">PHOTO — Chimpanzé d’Afrique de l’Ouest</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Galeries, collines Kédougou, Dindéfélo, Massawa</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Chimpanzé d’Afrique de l’Ouest</h3>
+        <p class="sci"><i>Pan troglodytes verus</i></p>
+        <div class="meta"><span><b>Famille :</b> Hominidae</span><span><b>Type :</b> Mammifère • Primate</span><span class="statut-rose"><b>Statut :</b> EN • CITES I</span></div>
+        <p><b>Habitat / Milieu :</b> Galeries, collines Kédougou, Dindéfélo, Massawa</p>
+        <p><b>À retenir terrain :</b> PRIORITÉ ABSOLUE. Nids, vocalises. Ne pas approcher.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="faune" data-nom="babouin de guinée papio papio">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🐾</span><span class="photo-label">PHOTO — Babouin de Guinée</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Savane, rochers, abords de villages</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Babouin de Guinée</h3>
+        <p class="sci"><i>Papio papio</i></p>
+        <div class="meta"><span><b>Famille :</b> Cercopithecidae</span><span><b>Type :</b> Mammifère • Primate</span><span class="statut-vert"><b>Statut :</b> NT</span></div>
+        <p><b>Habitat / Milieu :</b> Savane, rochers, abords de villages</p>
+        <p><b>À retenir terrain :</b> Groupes, rochers.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="faune" data-nom="singe vert / vervet chlorocebus sabaeus">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🐾</span><span class="photo-label">PHOTO — Singe vert / Vervet</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Galeries, bord de fleuve</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Singe vert / Vervet</h3>
+        <p class="sci"><i>Chlorocebus sabaeus</i></p>
+        <div class="meta"><span><b>Famille :</b> Cercopithecidae</span><span><b>Type :</b> Mammifère • Primate</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Galeries, bord de fleuve</p>
+        <p><b>À retenir terrain :</b> Fréquent galerie / Gambie.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="faune" data-nom="colobe bai piliocolobus badius">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🐾</span><span class="photo-label">PHOTO — Colobe bai</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Forêt galerie, canopée</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Colobe bai</h3>
+        <p class="sci"><i>Piliocolobus badius</i></p>
+        <div class="meta"><span><b>Famille :</b> Cercopithecidae</span><span><b>Type :</b> Mammifère • Primate</span><span class="statut-rose"><b>Statut :</b> EN</span></div>
+        <p><b>Habitat / Milieu :</b> Forêt galerie, canopée</p>
+        <p><b>À retenir terrain :</b> Canopée galerie.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="faune" data-nom="lion panthera leo">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🐾</span><span class="photo-label">PHOTO — Lion</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Savane Niokolo-Koba, mont Assirik</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Lion</h3>
+        <p class="sci"><i>Panthera leo</i></p>
+        <div class="meta"><span><b>Famille :</b> Felidae</span><span><b>Type :</b> Mammifère • Carnivore</span><span class="statut-orange"><b>Statut :</b> VU • CITES II</span></div>
+        <p><b>Habitat / Milieu :</b> Savane Niokolo-Koba, mont Assirik</p>
+        <p><b>À retenir terrain :</b> Traces, rugissement. Signaler.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="faune" data-nom="léopard panthera pardus">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🐾</span><span class="photo-label">PHOTO — Léopard</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Forêt galerie et savane boisée</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Léopard</h3>
+        <p class="sci"><i>Panthera pardus</i></p>
+        <div class="meta"><span><b>Famille :</b> Felidae</span><span><b>Type :</b> Mammifère • Carnivore</span><span class="statut-orange"><b>Statut :</b> VU • CITES I</span></div>
+        <p><b>Habitat / Milieu :</b> Forêt galerie et savane boisée</p>
+        <p><b>À retenir terrain :</b> Très discret.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="faune" data-nom="lycaon / chien sauvage lycaon pictus">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🐾</span><span class="photo-label">PHOTO — Lycaon / Chien sauvage</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Savane</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Lycaon / Chien sauvage</h3>
+        <p class="sci"><i>Lycaon pictus</i></p>
+        <div class="meta"><span><b>Famille :</b> Canidae</span><span><b>Type :</b> Mammifère • Carnivore</span><span class="statut-rose"><b>Statut :</b> EN • CITES I</span></div>
+        <p><b>Habitat / Milieu :</b> Savane</p>
+        <p><b>À retenir terrain :</b> Très rare.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="faune" data-nom="hyène tachetée crocuta crocuta">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🐾</span><span class="photo-label">PHOTO — Hyène tachetée</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Savane, zones de charogne</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Hyène tachetée</h3>
+        <p class="sci"><i>Crocuta crocuta</i></p>
+        <div class="meta"><span><b>Famille :</b> Hyaenidae</span><span><b>Type :</b> Mammifère • Carnivore</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Savane, zones de charogne</p>
+        <p><b>À retenir terrain :</b> Nocturne.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="faune" data-nom="éléphant d’afrique loxodonta africana">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🐾</span><span class="photo-label">PHOTO — Éléphant d’Afrique</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Mont Assirik, derniers individus</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Éléphant d’Afrique</h3>
+        <p class="sci"><i>Loxodonta africana</i></p>
+        <div class="meta"><span><b>Famille :</b> Elephantidae</span><span><b>Type :</b> Mammifère • Herbivore</span><span class="statut-rose"><b>Statut :</b> EN • CITES I</span></div>
+        <p><b>Habitat / Milieu :</b> Mont Assirik, derniers individus</p>
+        <p><b>À retenir terrain :</b> Derniers individus.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="faune" data-nom="hippopotame hippopotamus amphibius">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🐾</span><span class="photo-label">PHOTO — Hippopotame</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Fleuve Gambie, mares permanentes</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Hippopotame</h3>
+        <p class="sci"><i>Hippopotamus amphibius</i></p>
+        <div class="meta"><span><b>Famille :</b> Hippopotamidae</span><span><b>Type :</b> Mammifère • Herbivore</span><span class="statut-orange"><b>Statut :</b> VU • CITES II</span></div>
+        <p><b>Habitat / Milieu :</b> Fleuve Gambie, mares permanentes</p>
+        <p><b>À retenir terrain :</b> Gambie.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="faune" data-nom="buffle d’afrique syncerus caffer">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🐾</span><span class="photo-label">PHOTO — Buffle d’Afrique</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Savane et prairies humides</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Buffle d’Afrique</h3>
+        <p class="sci"><i>Syncerus caffer</i></p>
+        <div class="meta"><span><b>Famille :</b> Bovidae</span><span><b>Type :</b> Mammifère • Herbivore</span><span class="statut-vert"><b>Statut :</b> NT</span></div>
+        <p><b>Habitat / Milieu :</b> Savane et prairies humides</p>
+        <p><b>À retenir terrain :</b> Troupeaux.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="faune" data-nom="éland de derby taurotragus derbianus derbianus">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🐾</span><span class="photo-label">PHOTO — Éland de Derby</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Savane boisée, mont Assirik</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Éland de Derby</h3>
+        <p class="sci"><i>Taurotragus derbianus derbianus</i></p>
+        <div class="meta"><span><b>Famille :</b> Bovidae</span><span><b>Type :</b> Mammifère • Herbivore</span><span class="statut-rose"><b>Statut :</b> CR • Protégé</span></div>
+        <p><b>Habitat / Milieu :</b> Savane boisée, mont Assirik</p>
+        <p><b>À retenir terrain :</b> REFUGE ASSIRIK. Priorité absolue.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="faune" data-nom="hippotrague / antilope rouanne hippotragus equinus">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🐾</span><span class="photo-label">PHOTO — Hippotrague / Antilope rouanne</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Savane boisée</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Hippotrague / Antilope rouanne</h3>
+        <p class="sci"><i>Hippotragus equinus</i></p>
+        <div class="meta"><span><b>Famille :</b> Bovidae</span><span><b>Type :</b> Mammifère • Herbivore</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Savane boisée</p>
+        <p><b>À retenir terrain :</b> Grande antilope.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="faune" data-nom="cobe defassa / waterbuck kobus ellipsiprymnus defassa">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🐾</span><span class="photo-label">PHOTO — Cobe Defassa / Waterbuck</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Bord d’eau, prairies humides</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Cobe Defassa / Waterbuck</h3>
+        <p class="sci"><i>Kobus ellipsiprymnus defassa</i></p>
+        <div class="meta"><span><b>Famille :</b> Bovidae</span><span><b>Type :</b> Mammifère • Herbivore</span><span class="statut-vert"><b>Statut :</b> NT</span></div>
+        <p><b>Habitat / Milieu :</b> Bord d’eau, prairies humides</p>
+        <p><b>À retenir terrain :</b> Près de l’eau.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="faune" data-nom="cobe de buffon kobus kob">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🐾</span><span class="photo-label">PHOTO — Cobe de Buffon</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Savane herbeuse</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Cobe de Buffon</h3>
+        <p class="sci"><i>Kobus kob</i></p>
+        <div class="meta"><span><b>Famille :</b> Bovidae</span><span><b>Type :</b> Mammifère • Herbivore</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Savane herbeuse</p>
+        <p><b>À retenir terrain :</b> Savane herbeuse.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="faune" data-nom="céphalophe de grimm sylvicapra grimmia">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🐾</span><span class="photo-label">PHOTO — Céphalophe de Grimm</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Fourrés, lisières</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Céphalophe de Grimm</h3>
+        <p class="sci"><i>Sylvicapra grimmia</i></p>
+        <div class="meta"><span><b>Famille :</b> Bovidae</span><span><b>Type :</b> Mammifère • Herbivore</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Fourrés, lisières</p>
+        <p><b>À retenir terrain :</b> Petite antilope.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="faune" data-nom="phacochère phacochoerus africanus">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🐾</span><span class="photo-label">PHOTO — Phacochère</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Savane, abords de villages</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Phacochère</h3>
+        <p class="sci"><i>Phacochoerus africanus</i></p>
+        <div class="meta"><span><b>Famille :</b> Suidae</span><span><b>Type :</b> Mammifère • Herbivore</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Savane, abords de villages</p>
+        <p><b>À retenir terrain :</b> Très fréquent Sabodala.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="faune" data-nom="lièvre lepus spp.">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🐾</span><span class="photo-label">PHOTO — Lièvre</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Savane herbeuse</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Lièvre</h3>
+        <p class="sci"><i>Lepus spp.</i></p>
+        <div class="meta"><span><b>Famille :</b> Leporidae</span><span><b>Type :</b> Mammifère</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Savane herbeuse</p>
+        <p><b>À retenir terrain :</b> Crépuscule.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="faune" data-nom="serval leptailurus serval">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🐾</span><span class="photo-label">PHOTO — Serval</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Savane et lisières, nocturne</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Serval</h3>
+        <p class="sci"><i>Leptailurus serval</i></p>
+        <div class="meta"><span><b>Famille :</b> Felidae</span><span><b>Type :</b> Mammifère • Carnivore</span><span class="statut-vert"><b>Statut :</b> LC • CITES II</span></div>
+        <p><b>Habitat / Milieu :</b> Savane et lisières, nocturne</p>
+        <p><b>À retenir terrain :</b> Nocturne.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="faune" data-nom="caracal caracal caracal">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🐾</span><span class="photo-label">PHOTO — Caracal</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Savane et lisières, nocturne</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Caracal</h3>
+        <p class="sci"><i>Caracal caracal</i></p>
+        <div class="meta"><span><b>Famille :</b> Felidae</span><span><b>Type :</b> Mammifère • Carnivore</span><span class="statut-vert"><b>Statut :</b> LC • CITES I / II</span></div>
+        <p><b>Habitat / Milieu :</b> Savane et lisières, nocturne</p>
+        <p><b>À retenir terrain :</b> Nocturne.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="faune" data-nom="genette genetta spp.">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🐾</span><span class="photo-label">PHOTO — Genette</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Savane et lisières, nocturne</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Genette</h3>
+        <p class="sci"><i>Genetta spp.</i></p>
+        <div class="meta"><span><b>Famille :</b> Viverridae</span><span><b>Type :</b> Mammifère • Carnivore</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Savane et lisières, nocturne</p>
+        <p><b>À retenir terrain :</b> Nocturne.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="faune" data-nom="grande outarde ardeotis arabs">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🦅</span><span class="photo-label">PHOTO — Grande outarde</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Savane ouverte</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Grande outarde</h3>
+        <p class="sci"><i>Ardeotis arabs</i></p>
+        <div class="meta"><span><b>Famille :</b> Otididae</span><span><b>Type :</b> Oiseau</span><span class="statut-vert"><b>Statut :</b> NT • Très sensible</span></div>
+        <p><b>Habitat / Milieu :</b> Savane ouverte</p>
+        <p><b>À retenir terrain :</b> Emblématique. Distance.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="faune" data-nom="grue couronnée balearica pavonina">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🦅</span><span class="photo-label">PHOTO — Grue couronnée</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Prairies humides, mares</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Grue couronnée</h3>
+        <p class="sci"><i>Balearica pavonina</i></p>
+        <div class="meta"><span><b>Famille :</b> Gruidae</span><span><b>Type :</b> Oiseau</span><span class="statut-orange"><b>Statut :</b> VU</span></div>
+        <p><b>Habitat / Milieu :</b> Prairies humides, mares</p>
+        <p><b>À retenir terrain :</b> Mares, prairies humides.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="faune" data-nom="bucorve d’abyssinie bucorvus abyssinicus">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🦅</span><span class="photo-label">PHOTO — Bucorve d’Abyssinie</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Savane arborée</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Bucorve d’Abyssinie</h3>
+        <p class="sci"><i>Bucorvus abyssinicus</i></p>
+        <div class="meta"><span><b>Famille :</b> Bucorvidae</span><span><b>Type :</b> Oiseau</span><span class="statut-orange"><b>Statut :</b> VU</span></div>
+        <p><b>Habitat / Milieu :</b> Savane arborée</p>
+        <p><b>À retenir terrain :</b> Grand calao terrestre.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="faune" data-nom="aigle martial polemaetus bellicosus">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🦅</span><span class="photo-label">PHOTO — Aigle martial</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Savane</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Aigle martial</h3>
+        <p class="sci"><i>Polemaetus bellicosus</i></p>
+        <div class="meta"><span><b>Famille :</b> Accipitridae</span><span><b>Type :</b> Oiseau • Rapace</span><span class="statut-rose"><b>Statut :</b> EN</span></div>
+        <p><b>Habitat / Milieu :</b> Savane</p>
+        <p><b>À retenir terrain :</b> Grand rapace.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="faune" data-nom="bateleur terathopius ecaudatus">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🦅</span><span class="photo-label">PHOTO — Bateleur</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Savane</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Bateleur</h3>
+        <p class="sci"><i>Terathopius ecaudatus</i></p>
+        <div class="meta"><span><b>Famille :</b> Accipitridae</span><span><b>Type :</b> Oiseau • Rapace</span><span class="statut-rose"><b>Statut :</b> EN</span></div>
+        <p><b>Habitat / Milieu :</b> Savane</p>
+        <p><b>À retenir terrain :</b> Rapace planeur.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="faune" data-nom="dendrocygne veuf dendrocygna viduata">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🦅</span><span class="photo-label">PHOTO — Dendrocygne veuf</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Mares et bord de fleuve</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Dendrocygne veuf</h3>
+        <p class="sci"><i>Dendrocygna viduata</i></p>
+        <div class="meta"><span><b>Famille :</b> Anatidae</span><span><b>Type :</b> Oiseau • Canard</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Mares et bord de fleuve</p>
+        <p><b>À retenir terrain :</b> Mares, Gambie.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="faune" data-nom="pintade commune numida meleagris">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🦅</span><span class="photo-label">PHOTO — Pintade commune</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Savane, fourrés</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Pintade commune</h3>
+        <p class="sci"><i>Numida meleagris</i></p>
+        <div class="meta"><span><b>Famille :</b> Numididae</span><span><b>Type :</b> Oiseau</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Savane, fourrés</p>
+        <p><b>À retenir terrain :</b> Très fréquente villages.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="faune" data-nom="francolins pternistis spp.">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🦅</span><span class="photo-label">PHOTO — Francolins</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Savane et lisières</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Francolins</h3>
+        <p class="sci"><i>Pternistis spp.</i></p>
+        <div class="meta"><span><b>Famille :</b> Phasianidae</span><span><b>Type :</b> Oiseau</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Savane et lisières</p>
+        <p><b>À retenir terrain :</b> Chant matinal.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="faune" data-nom="pélicans pelecanus spp.">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🦅</span><span class="photo-label">PHOTO — Pélicans</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Fleuve Gambie, mares de Simenti</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Pélicans</h3>
+        <p class="sci"><i>Pelecanus spp.</i></p>
+        <div class="meta"><span><b>Famille :</b> Pelecanidae</span><span><b>Type :</b> Oiseau • Eau</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Fleuve Gambie, mares de Simenti</p>
+        <p><b>À retenir terrain :</b> Gambie.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="faune" data-nom="hérons, aigrettes ardea spp. / egretta spp.">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🦅</span><span class="photo-label">PHOTO — Hérons, aigrettes</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Fleuve Gambie, mares</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Hérons, aigrettes</h3>
+        <p class="sci"><i>Ardea spp. / Egretta spp.</i></p>
+        <div class="meta"><span><b>Famille :</b> Ardeidae</span><span><b>Type :</b> Oiseau • Eau</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Fleuve Gambie, mares</p>
+        <p><b>À retenir terrain :</b> Bords d’eau.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="faune" data-nom="guêpiers merops spp.">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🦅</span><span class="photo-label">PHOTO — Guêpiers</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Galeries et savane boisée</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Guêpiers</h3>
+        <p class="sci"><i>Merops spp.</i></p>
+        <div class="meta"><span><b>Famille :</b> Meropidae</span><span><b>Type :</b> Oiseau</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Galeries et savane boisée</p>
+        <p><b>À retenir terrain :</b> Couleurs vives.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="faune" data-nom="rolliers coracias abyssinicus">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🦅</span><span class="photo-label">PHOTO — Rolliers</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Savane boisée</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Rolliers</h3>
+        <p class="sci"><i>Coracias abyssinicus</i></p>
+        <div class="meta"><span><b>Famille :</b> Coraciidae</span><span><b>Type :</b> Oiseau</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Savane boisée</p>
+        <p><b>À retenir terrain :</b> Bleu vif.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="faune" data-nom="calaos tockus spp.">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🦅</span><span class="photo-label">PHOTO — Calaos</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Galeries et savane boisée</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Calaos</h3>
+        <p class="sci"><i>Tockus spp.</i></p>
+        <div class="meta"><span><b>Famille :</b> Bucerotidae</span><span><b>Type :</b> Oiseau</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Galeries et savane boisée</p>
+        <p><b>À retenir terrain :</b> Grand bec.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="faune" data-nom="touracos tauraco persa">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🦅</span><span class="photo-label">PHOTO — Touracos</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Galeries forestières</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Touracos</h3>
+        <p class="sci"><i>Tauraco persa</i></p>
+        <div class="meta"><span><b>Famille :</b> Musophagidae</span><span><b>Type :</b> Oiseau</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Galeries forestières</p>
+        <p><b>À retenir terrain :</b> Vert / rouge.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="faune" data-nom="crocodile d’afrique de l’ouest crocodylus suchus">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🦎</span><span class="photo-label">PHOTO — Crocodile d’Afrique de l’Ouest</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Fleuve Gambie, mares permanentes</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Crocodile d’Afrique de l’Ouest</h3>
+        <p class="sci"><i>Crocodylus suchus</i></p>
+        <div class="meta"><span><b>Famille :</b> Crocodylidae</span><span><b>Type :</b> Reptile</span><span class="statut-orange"><b>Statut :</b> VU • CITES II</span></div>
+        <p><b>Habitat / Milieu :</b> Fleuve Gambie, mares permanentes</p>
+        <p><b>À retenir terrain :</b> Ne pas approcher.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="faune" data-nom="varan du nil varanus niloticus">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🦎</span><span class="photo-label">PHOTO — Varan du Nil</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Berges, zones humides</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Varan du Nil</h3>
+        <p class="sci"><i>Varanus niloticus</i></p>
+        <div class="meta"><span><b>Famille :</b> Varanidae</span><span><b>Type :</b> Reptile</span><span class="statut-vert"><b>Statut :</b> LC • CITES II</span></div>
+        <p><b>Habitat / Milieu :</b> Berges, zones humides</p>
+        <p><b>À retenir terrain :</b> Berges.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="faune" data-nom="python de seba python sebae">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🦎</span><span class="photo-label">PHOTO — Python de Seba</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Galeries et savane</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Python de Seba</h3>
+        <p class="sci"><i>Python sebae</i></p>
+        <div class="meta"><span><b>Famille :</b> Pythonidae</span><span><b>Type :</b> Reptile</span><span class="statut-vert"><b>Statut :</b> NT • CITES II</span></div>
+        <p><b>Habitat / Milieu :</b> Galeries et savane</p>
+        <p><b>À retenir terrain :</b> Ne pas manipuler.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="faune" data-nom="tortues terrestres et aquatiques testudinidae spp.">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🦎</span><span class="photo-label">PHOTO — Tortues terrestres et aquatiques</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Savane, mares</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Tortues terrestres et aquatiques</h3>
+        <p class="sci"><i>Testudinidae spp.</i></p>
+        <div class="meta"><span><b>Famille :</b> Testudinidae</span><span><b>Type :</b> Reptile</span><span class="statut-orange"><b>Statut :</b> VU à LC</span></div>
+        <p><b>Habitat / Milieu :</b> Savane, mares</p>
+        <p><b>À retenir terrain :</b> Terrestre / aquatique.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="faune" data-nom="margouillats agama agama">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🦎</span><span class="photo-label">PHOTO — Margouillats</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Villages, rochers, troncs</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Margouillats</h3>
+        <p class="sci"><i>Agama agama</i></p>
+        <div class="meta"><span><b>Famille :</b> Agamidae</span><span><b>Type :</b> Reptile</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Villages, rochers, troncs</p>
+        <p><b>À retenir terrain :</b> Mâle tête orange.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="faune" data-nom="scinques scincidae spp.">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🦎</span><span class="photo-label">PHOTO — Scinques</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Savane, litière, rochers</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Scinques</h3>
+        <p class="sci"><i>Scincidae spp.</i></p>
+        <div class="meta"><span><b>Famille :</b> Scincidae</span><span><b>Type :</b> Reptile</span><span class="statut-vert"><b>Statut :</b> NE</span></div>
+        <p><b>Habitat / Milieu :</b> Savane, litière, rochers</p>
+        <p><b>À retenir terrain :</b> Petits lézards.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="faune" data-nom="geckos gekkonidae spp.">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🦎</span><span class="photo-label">PHOTO — Geckos</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Villages, rochers, troncs</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Geckos</h3>
+        <p class="sci"><i>Gekkonidae spp.</i></p>
+        <div class="meta"><span><b>Famille :</b> Gekkonidae</span><span><b>Type :</b> Reptile</span><span class="statut-vert"><b>Statut :</b> NE</span></div>
+        <p><b>Habitat / Milieu :</b> Villages, rochers, troncs</p>
+        <p><b>À retenir terrain :</b> Nocturnes.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="faune" data-nom="grenouilles et crapauds anura spp.">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🐸</span><span class="photo-label">PHOTO — Grenouilles et crapauds</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Mares, saison des pluies</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Grenouilles et crapauds</h3>
+        <p class="sci"><i>Anura spp.</i></p>
+        <div class="meta"><span><b>Famille :</b> Amphibiens</span><span><b>Type :</b> Amphibien</span><span class="statut-vert"><b>Statut :</b> LC à DD</span></div>
+        <p><b>Habitat / Milieu :</b> Mares, saison des pluies</p>
+        <p><b>À retenir terrain :</b> Saison des pluies.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="faune" data-nom="silures clarias spp.">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🐟</span><span class="photo-label">PHOTO — Silures</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Fleuve Gambie, mares</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Silures</h3>
+        <p class="sci"><i>Clarias spp.</i></p>
+        <div class="meta"><span><b>Famille :</b> Clariidae</span><span><b>Type :</b> Poisson</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Fleuve Gambie, mares</p>
+        <p><b>À retenir terrain :</b> Gambie.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="faune" data-nom="capitaine lates niloticus">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🐟</span><span class="photo-label">PHOTO — Capitaine</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Fleuve Gambie</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Capitaine</h3>
+        <p class="sci"><i>Lates niloticus</i></p>
+        <div class="meta"><span><b>Famille :</b> Latidae</span><span><b>Type :</b> Poisson</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Fleuve Gambie</p>
+        <p><b>À retenir terrain :</b> Grand prédateur.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="faune" data-nom="tilapias oreochromis niloticus">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🐟</span><span class="photo-label">PHOTO — Tilapias</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Fleuve Gambie, mares</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Tilapias</h3>
+        <p class="sci"><i>Oreochromis niloticus</i></p>
+        <div class="meta"><span><b>Famille :</b> Cichlidae</span><span><b>Type :</b> Poisson</span><span class="statut-vert"><b>Statut :</b> LC</span></div>
+        <p><b>Habitat / Milieu :</b> Fleuve Gambie, mares</p>
+        <p><b>À retenir terrain :</b> Mares, Gambie.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+    <article class="fiche" data-groupe="faune" data-nom="poissons — autres du gambie 60 espèces recensées">
+      <div class="fiche-photo">
+        <div class="photo-main"><span class="photo-emoji">🐟</span><span class="photo-label">PHOTO — Poissons — autres du Gambie</span></div>
+        <div class="photo-galerie">
+          <div class="photo-mini">📷 Vue d'ensemble</div>
+          <div class="photo-mini">📷 Détail — feuilles / tête</div>
+          <div class="photo-mini">📷 Habitat — Fleuve Gambie</div>
+        </div>
+      </div>
+      <div class="fiche-body">
+        <h3>Poissons — autres du Gambie</h3>
+        <p class="sci"><i>60 espèces recensées</i></p>
+        <div class="meta"><span><b>Famille :</b> —</span><span><b>Type :</b> Poisson</span><span class="statut-vert"><b>Statut :</b> —</span></div>
+        <p><b>Habitat / Milieu :</b> Fleuve Gambie</p>
+        <p><b>À retenir terrain :</b> À compléter avec pêcheurs.</p>
+        <p class="terrain"><b>Observation terrain :</b> ☐ Présent &nbsp; ☐ Absent &nbsp; ☐ Traces &nbsp; ☐ Entendu &nbsp; ☐ Vu &nbsp;&nbsp;|&nbsp;&nbsp; Abondance : 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ &nbsp;&nbsp;|&nbsp;&nbsp; GPS : ____________ &nbsp; Photo N° : ______</p>
+      </div>
+    </article>
+    
+
+<h2>📝 Fiche journalière — à photocopier / à remplir</h2>
+<div class="fiche-jour">
+<p><b>Date :</b> ____ / ____ / ______ &nbsp;&nbsp; <b>Équipe :</b> ______________________ &nbsp;&nbsp; <b>Zone / Transect :</b> ______________________ &nbsp;&nbsp; <b>Météo :</b> ☐ Sec ☐ Pluie ☐ Nuageux</p>
+<table class="jour"><thead><tr><th>Heure</th><th>Espèce</th><th>Nombre</th><th>Observation</th><th>GPS</th><th>Photo N°</th></tr></thead><tbody>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</tbody></table>
+<p><b>Espèces sensibles vues ?</b> ☐ Non ☐ Oui → lesquelles : ______________________________________ &nbsp; GPS : ______________________</p>
+<p><b>Signature chef d'équipe :</b> ______________________ &nbsp;&nbsp; <b>Réception Section Environnement :</b> ______________________</p>
+</div>
+<p style="margin-top:28px"><b>Statuts :</b> LC Préoccupation mineure • NT Quasi menacé • VU Vulnérable • EN En danger • CR En danger critique • NE Non évalué — Statuts indicatifs, vérifier sur la Liste rouge UICN avant diffusion externe.</p>
+</div>
+<footer>Département HSE — Section Environnement • Sabodala / Kédougou • KORA V20 — GRAND FORMAT • Fichier index.html — Ouvrir dans Edge / Chrome • Pour GitHub Pages : déposer tout le dossier tel quel</footer>
+<script>
+function filtrer(g,btn){document.querySelectorAll('.filtres button').forEach(b=>b.classList.remove('actif'));btn.classList.add('actif');document.querySelectorAll('.fiche').forEach(f=>{f.style.display=(g==='tout'||f.dataset.groupe===g)?'grid':'none'});}
+function rechercher(v){v=v.toLowerCase();document.querySelectorAll('.fiche').forEach(f=>{f.style.display=f.dataset.nom.includes(v)?'grid':'none'});}
+</script>
+</body></html>
