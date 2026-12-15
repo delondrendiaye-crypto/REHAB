@@ -355,7 +355,7 @@ Plateforme francophone de réhabilitation écologique des sites miniers
 </a>
 
 <div class="nav-links">
-<a href="#portail">Ressources</a><a href="ecomine/">EcoMine AI</a><a href="#vision">Vision</a>
+<a href="#audio">Présentation audio</a><a href="#portail">Ressources</a><a href="ecomine/">EcoMine AI</a><a href="#vision">Vision</a>
 <a href="#collection">Les Tomes</a>
 <a href="guide.html">Guide</a>
 <a href="documents.html">Documents</a>
@@ -400,7 +400,7 @@ Consulter les documents
 </div>
 
 </section>
-<section class="section portal" id="portail"><div class="shell"><div class="eyebrow">Centre de ressources numériques</div><h2 class="section-title">Apprendre. Explorer. Agir.</h2><p class="section-text">Accédez aux ouvrages, outils de terrain et supports techniques de REHAB.</p><label for="resource-search">Rechercher une ressource</label><br><input class="searchbox" id="resource-search" type="search" placeholder="KORA, biodiversité, guide, EcoMine…"><p id="resource-count" aria-live="polite"></p><div class="portal-grid">
+<section class="section" id="audio"><div class="shell"><div class="portal-card featured"><small>REHAB • PRÉSENTATION AUDIO</small><h2>Découvrez REHAB en audio</h2><p>Écoutez la présentation de la plateforme.</p><p id="audio-status" aria-live="polite">Enregistrement en attente de publication.</p><audio id="rehab-audio" controls preload="none" style="width:100%" hidden></audio><a id="audio-download" class="btn" hidden>Télécharger l’audio</a></div></div></section><section class="section portal" id="portail"><div class="shell"><div class="eyebrow">Centre de ressources numériques</div><h2 class="section-title">Apprendre. Explorer. Agir.</h2><p class="section-text">Accédez aux ouvrages, outils de terrain et supports techniques de REHAB.</p><label for="resource-search">Rechercher une ressource</label><br><input class="searchbox" id="resource-search" type="search" placeholder="KORA, biodiversité, guide, EcoMine…"><p id="resource-count" aria-live="polite"></p><div class="portal-grid">
 <article class="portal-card featured"><small>OUVRAGE • 2027</small><h3>KORA — Grand Prestige</h3><p>Conte écologique, atlas naturaliste et modules pédagogiques.</p><a class="btn" href="kora/">Découvrir KORA</a><a href="https://github.com/delondrendiaye-crypto/REHAB/releases/download/KORA-V23/KORA_V23_Grand_Prestige.pdf">Télécharger le PDF intégral</a></article>
 <article class="portal-card"><small>OUTIL • BIODIVERSITÉ</small><h3>Inventaire Flore &amp; Faune</h3><p>Explorer les espèces de Sabodala et Kédougou.</p><a class="btn" href="inventaire/">Explorer l’inventaire</a></article>
 <article class="portal-card"><small>APPLICATION • TERRAIN</small><h3>EcoMine AI</h3><p>Accéder à l’espace numérique de suivi environnemental.</p><a class="btn" href="ecomine/">Ouvrir EcoMine AI</a></article>
@@ -772,4 +772,4 @@ Plateforme scientifique et technique dédiée à la restauration durable des éc
 </div>
 
 </div>
-</footer><script>const search=document.getElementById('resource-search');const cards=[...document.querySelectorAll('.portal-card')];const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');search.addEventListener('input',()=>{let n=0;cards.forEach(c=>{c.hidden=!normalize(c.textContent).includes(normalize(search.value));if(!c.hidden)n++});document.getElementById('resource-count').textContent=n+' ressource(s) disponible(s)';});</script></body></html>
+</footer><script>const search=document.getElementById('resource-search');const cards=[...document.querySelectorAll('.portal-card')];const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');search.addEventListener('input',()=>{let n=0;cards.forEach(c=>{c.hidden=!normalize(c.textContent).includes(normalize(search.value));if(!c.hidden)n++});document.getElementById('resource-count').textContent=n+' ressource(s) disponible(s)';});</script><script>fetch('presentation-rehab.mp3',{method:'HEAD'}).then(r=>{if(!r.ok)throw Error();const a=document.getElementById('rehab-audio');a.src='presentation-rehab.mp3';a.hidden=false;const d=document.getElementById('audio-download');d.href=a.src;d.download='presentation-rehab.mp3';d.hidden=false;document.getElementById('audio-status').textContent='Enregistrement disponible.'}).catch(()=>{});</script><style>#audio-download[hidden],#rehab-audio[hidden]{display:none}</style></body></html>
