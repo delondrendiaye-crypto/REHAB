@@ -335,9 +335,12 @@ font-size:18px;
 }
 
 </style>
-</head>
 
-<body>
+<style>
+:root{--gold:#d9b775} .eyebrow{color:#52724e}.hero .eyebrow{color:#e6d39b}.hero{padding:100px 0;background-image:linear-gradient(100deg,rgba(8,29,24,.94),rgba(23,62,50,.52)),url("rehab bio.jpg")}.btn-primary{color:#173e32}.section{padding:64px 0}.nav-links a{font-size:13px;padding:8px 12px}.portal{background:#fff;border-bottom:1px solid var(--line)}.portal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:24px}.portal-card{display:flex;flex-direction:column;gap:12px;padding:26px;border:1px solid var(--line);border-radius:18px;background:#f8faf6}.portal-card h3{font-family:Georgia;font-size:25px}.portal-card p{color:var(--muted);flex:1}.portal-card .btn{background:var(--forest);color:white}.portal-card.featured{background:#173e32;color:white}.portal-card.featured p{color:#e0eadf}.portal-card.featured .btn{background:#d9b775;color:#173e32}.searchbox{width:100%;max-width:560px;padding:14px 18px;border:1px solid #a7b6a4;border-radius:12px;font:inherit;margin-top:20px;background:white;color:#173e32}a:focus-visible,input:focus-visible{outline:3px solid #c69b55;outline-offset:4px}.skip{position:absolute;left:-9999px}.skip:focus{left:10px;top:10px;z-index:2000;background:white;padding:12px}.portal-card[hidden]{display:none}@media(max-width:600px){.nav{position:relative}.nav-links{justify-content:center}.hero{padding:60px 0}.section{padding:42px 0}.stats{grid-template-columns:repeat(2,1fr)}.stat{padding:15px}.stat h3{font-size:28px}.shell{width:calc(100% - 28px)}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style></head>
+
+<body><a class="skip" href="#portail">Aller aux ressources</a>
 
 <div class="topbar">
 Plateforme francophone de réhabilitation écologique des sites miniers
@@ -352,7 +355,7 @@ Plateforme francophone de réhabilitation écologique des sites miniers
 </a>
 
 <div class="nav-links">
-<a href="#vision">Vision</a>
+<a href="#portail">Ressources</a><a href="ecomine/">EcoMine AI</a><a href="#vision">Vision</a>
 <a href="#collection">Les Tomes</a>
 <a href="guide.html">Guide</a>
 <a href="documents.html">Documents</a>
@@ -384,8 +387,8 @@ Une collection complète dédiée à la réhabilitation écologique, à la resta
 </p>
 
 <div class="actions">
-<a class="btn btn-primary" href="guide.html">
-Lire le guide complet
+<a class="btn btn-primary" href="#portail">
+Explorer les ressources
 </a>
 
 <a class="btn btn-secondary" href="documents.html">
@@ -397,7 +400,13 @@ Consulter les documents
 </div>
 
 </section>
-<section class="section">
+<section class="section portal" id="portail"><div class="shell"><div class="eyebrow">Centre de ressources numériques</div><h2 class="section-title">Apprendre. Explorer. Agir.</h2><p class="section-text">Accédez aux ouvrages, outils de terrain et supports techniques de REHAB.</p><label for="resource-search">Rechercher une ressource</label><br><input class="searchbox" id="resource-search" type="search" placeholder="KORA, biodiversité, guide, EcoMine…"><p id="resource-count" aria-live="polite"></p><div class="portal-grid">
+<article class="portal-card featured"><small>OUVRAGE • 2027</small><h3>KORA — Grand Prestige</h3><p>Conte écologique, atlas naturaliste et modules pédagogiques.</p><a class="btn" href="kora/">Découvrir KORA</a><a href="https://github.com/delondrendiaye-crypto/REHAB/releases/download/KORA-V23/KORA_V23_Grand_Prestige.pdf">Télécharger le PDF intégral</a></article>
+<article class="portal-card"><small>OUTIL • BIODIVERSITÉ</small><h3>Inventaire Flore &amp; Faune</h3><p>Explorer les espèces de Sabodala et Kédougou.</p><a class="btn" href="inventaire/">Explorer l’inventaire</a></article>
+<article class="portal-card"><small>APPLICATION • TERRAIN</small><h3>EcoMine AI</h3><p>Accéder à l’espace numérique de suivi environnemental.</p><a class="btn" href="ecomine/">Ouvrir EcoMine AI</a></article>
+<article class="portal-card"><small>FORMATION • TECHNIQUE</small><h3>Collection REHAB</h3><p>Cinq tomes spécialisés et un guide de réhabilitation écologique.</p><a class="btn" href="#collection">Voir les formations</a><a href="guide.html">Lire le guide</a></article>
+<article class="portal-card"><small>DOCUMENTATION</small><h3>Bibliothèque numérique</h3><p>Retrouver les documents et outils disponibles.</p><a class="btn" href="documents.html">Consulter la bibliothèque</a></article>
+</div></div></section><section class="section">
 
 <div class="shell">
 
@@ -485,8 +494,7 @@ REHAB propose une approche scientifique, opérationnelle et territoriale de la r
 </div>
 
 <div class="stat">
-<h3>∞</h3>
-<p>Impact écologique durable</p>
+<h3>21</h3><p>Modules pédagogiques KORA</p>
 </div>
 
 <div class="stat">
@@ -634,13 +642,7 @@ La restauration écologique en action
 </div>
 
 </div>
-<div class="gallery">
-
-<img src="rehab bio.jpg" alt="Réhabilitation écologique">
-<img src="rehab bio.jpg" alt="Biodiversité">
-<img src="rehab bio.jpg" alt="Écosystèmes restaurés">
-
-</div>
+<div class="gallery" style="grid-template-columns:1fr"><img src="rehab bio.jpg" alt="Illustration de la restauration écologique" loading="lazy"></div>
 
 </div>
 
@@ -657,15 +659,7 @@ Auteur
 Delondre Ndiaye
 </h2>
 
-<img
-src="rehab bio.jpg"
-alt="Delondre Ndiaye"
-style="
-width:220px;
-border-radius:20px;
-margin:25px 0;
-box-shadow:0 15px 35px rgba(0,0,0,.15);
-">
+
 
 <p class="section-text">
 Auteur de la collection REHAB, spécialiste de la réhabilitation écologique, de la biodiversité et des stratégies de restauration durable des écosystèmes dégradés par les activités minières.
@@ -778,3 +772,4 @@ Plateforme scientifique et technique dédiée à la restauration durable des éc
 </div>
 
 </div>
+</footer><script>const search=document.getElementById('resource-search');const cards=[...document.querySelectorAll('.portal-card')];const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');search.addEventListener('input',()=>{let n=0;cards.forEach(c=>{c.hidden=!normalize(c.textContent).includes(normalize(search.value));if(!c.hidden)n++});document.getElementById('resource-count').textContent=n+' ressource(s) disponible(s)';});</script></body></html>
