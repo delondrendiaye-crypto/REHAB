@@ -1,4 +1,4 @@
-/* Uses the authenticated Site API; local storage is the offline copy. */
+/* Uses the configured private Supabase API; local storage is the offline copy. */
 (()=>{
  const {equal,plan}=window.HSESyncCore, metaKey=storageKey+'_meta_v1';
  const baseLocalSave=save;let base={},initialized=false,lastSync='',running=false,again=false,timer=null,pendingConflict=null;
@@ -45,7 +45,7 @@
   finally{running=false;if(again)schedule(300);}
  }
  // Save locally immediately, then send the record changes in background.
- save=function(){const ok=baseLocalSave();state('pending','Modifications à synchroniser');schedule(350);return ok;};
+ save=function(){const ok=baseLocalSave();if(!ok){state('offline','Échec de sauvegarde locale');return false}if(window.HSECloud.configured()&&window.HSECloud.signedIn()){state('pending','Modifications à synchroniser');schedule(350)}else state('auth',window.HSECloud.configured()?'Connexion HSE requise · enregistré localement':'Enregistré localement · cloud non configuré');return true;};
  $('cloudSync').onclick=()=>schedule(0);$('cloudResolve').onclick=openConflicts;
  window.addEventListener('online',()=>schedule(0));window.addEventListener('offline',()=>state('offline','Hors ligne · données locales'));
  window.addEventListener('focus',()=>schedule(100));document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')schedule(0);});

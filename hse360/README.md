@@ -12,3 +12,8 @@ Le dépôt public ne contient aucune donnée HSE réelle ni aucun mot de passe. 
 6. Vérifier avec deux appareils. L'application pousse les changements et récupère les modifications toutes les 15 secondes pendant l'ouverture. Si le réseau est absent, la copie locale est conservée ; les conflits sur le même rapport ou la même action demandent un choix explicite.
 
 **Mise en garde :** le service cloud n'est pas actif tant que ces étapes ne sont pas réalisées. L'HTML autonome téléchargé reste uniquement local. Le QR code et la PWA n'exigent pas ChatGPT. L'alerte calendrier disponible dans Installer doit être importée et activée dans le calendrier de l'appareil. Éviter toute donnée médicale nominative et respecter les règles internes de sécurité.
+
+## Enregistrer et retrouver les rapports (version 4.2)
+- Sélectionner la semaine et une section. Le bouton « Enregistrer le rapport » conserve les données sur l’appareil et les inclut dans le bilan ; choisir la couverture partielle ou complète. « Enregistrer le brouillon » conserve une saisie non consolidée.
+- Dans « Rapports enregistrés », filtrer par section et statut, ouvrir/modifier un rapport ou télécharger son texte. Un rapport par section et par semaine est conservé ; une nouvelle sauvegarde met à jour ce rapport.
+- Créer régulièrement une sauvegarde complète JSON et, en cas d’erreur du stockage local, télécharger la sauvegarde de secours proposée (elle comprend la tentative d’enregistrement). Ne pas fermer l’application avant d’avoir sauvegardé. Le cloud reste indépendant et doit être configuré pour la synchronisation entre appareils.
