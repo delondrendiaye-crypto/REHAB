@@ -1,0 +1,14 @@
+# HSE 360 sur REHAB
+
+Application hebdomadaire installable à `https://delondrendiaye-crypto.github.io/REHAB/hse360/`.
+Le dépôt public ne contient aucune donnée HSE réelle ni aucun mot de passe. Les quatre sections sont initialement vides.
+
+## Activation du cloud privé Supabase
+1. Créer ou sélectionner un projet Supabase sous votre compte. Vérifier les conditions de l'organisation et les éventuels coûts avant création.
+2. Dans SQL Editor, exécuter `setup.sql` (migration idempotente). Vérifier que les tables/fonctions sont accessibles via Data API, uniquement aux rôles autorisés. Policies RLS isolent les données par identifiant Auth.
+3. Créer/inviter le compte utilisateur HSE dans Authentication > Users (désactiver les inscriptions publiques si usage interne). Utiliser une adresse et un mot de passe propres au compte HSE.
+4. Dans HSE 360 → Compte / Cloud, entrer l'URL du projet et sa clé **publishable** ou legacy **anon**, jamais la clé secrète/service_role. Se connecter. On peut aussi renseigner `cloud-config.js` uniquement avec URL et clé publique pour préconfigurer tous les appareils.
+5. Sur chaque appareil, se connecter au même compte HSE. Les données locales de l'ancienne application doivent être exportées en JSON puis restaurées dans le compte HSE, après vérification.
+6. Vérifier avec deux appareils. L'application pousse les changements et récupère les modifications toutes les 15 secondes pendant l'ouverture. Si le réseau est absent, la copie locale est conservée ; les conflits sur le même rapport ou la même action demandent un choix explicite.
+
+**Mise en garde :** le service cloud n'est pas actif tant que ces étapes ne sont pas réalisées. L'HTML autonome téléchargé reste uniquement local. Le QR code et la PWA n'exigent pas ChatGPT. L'alerte calendrier disponible dans Installer doit être importée et activée dans le calendrier de l'appareil. Éviter toute donnée médicale nominative et respecter les règles internes de sécurité.

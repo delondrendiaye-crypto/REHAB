@@ -1,0 +1,55 @@
+/* Uses the authenticated Site API; local storage is the offline copy. */
+(()=>{
+ const {equal,plan}=window.HSESyncCore, metaKey=storageKey+'_meta_v1';
+ const baseLocalSave=save;let base={},initialized=false,lastSync='',running=false,again=false,timer=null,pendingConflict=null;
+ try{const m=JSON.parse(localStorage.getItem(metaKey)||'null');if(m&&m.version===1&&m.base&&typeof m.base==='object'){base=m.base;initialized=!!m.initialized;lastSync=typeof m.lastSync==='string'?m.lastSync:'';}}catch{}
+ function mapData(d){const x=validateData(d),out={};for(const [date,day] of Object.entries(x.days))for(const s of SECTIONS)if(day[s.id])out[`report:${date}:${s.id}`]=day[s.id];for(const a of x.actions)if(/^[a-zA-Z0-9_.:-]{1,130}$/.test(a.id))out[`action:${a.id}`]=a;return out;}
+ function fromMap(map){const out={version:2,days:{},actions:[]};for(const [k,v] of Object.entries(map)){if(!v)continue;if(k.startsWith('report:')){const [,date,section]=k.split(':');(out.days[date]??={})[section]=v;}else if(k.startsWith('action:'))out.actions.push(v);}return validateData(out);}
+ const seed=mapData(initial());
+ function persistMeta(){try{localStorage.setItem(metaKey,JSON.stringify({version:1,base,initialized,lastSync}));return true;}catch{return false;}}
+ function state(kind,msg){let bar=$('cloudStatus');bar.dataset.state=kind;$('cloudLabel').textContent=msg;$('cloudDetail').textContent=lastSync?'Dernière synchronisation : '+new Date(lastSync).toLocaleString('fr-FR',{timeZone:'Africa/Dakar'}):'Cloud privé indépendant · REHAB';$('cloudResolve').hidden=kind!=='conflict';}
+ function saveData(newData){data=newData;baseLocalSave();if(!dirty)render();}
+ function label(key){if(key.startsWith('report:')){const [,date,id]=key.split(':');return `${SECTIONS.find(s=>s.id===id)?.name||id} · ${weekNo(date)}`;}return 'Action · '+key.slice(7);}
+ function describe(v){if(!v)return 'Supprimé / absent';if(v.activities){return (v.received?(v.coverage==='complete'?'Complet':'Partiel'):'Brouillon')+' · '+v.activities.length+' activité(s)\n'+v.activities.join('\n')+'\nIndicateurs : '+JSON.stringify(v.indicators)+'\nAbsences : '+JSON.stringify(v.absences)+'\nSpécifiques : '+JSON.stringify(v.extra)+'\nSite : '+v.site+'\nRédacteur : '+v.reporter+'\nPériode : '+v.coverageNote+'\nObservations : '+v.notes;}return (v.title||'Action')+'\nResponsable : '+v.owner+'\nÉchéance : '+v.due+'\nStatut : '+v.status+'\nPriorité : '+v.priority+'\n'+v.note;}
+ function openConflicts(){if(!pendingConflict){schedule(0);return;}if(dirty){toast('Enregistrez ou abandonnez le formulaire avant de résoudre le conflit.');return;}const c=pendingConflict;modal('Modifications concurrentes',`<p>Le même rapport ou la même action a été modifié sur deux appareils. Choisissez la version à conserver. Les autres données ont été rapprochées. Sauvegardez les deux versions si nécessaire.</p><form id="conflictForm">${c.plan.conflicts.map((x,i)=>`<section class="sync-conflict"><b>${esc(label(x.key))}</b><div class="sync-choices"><label><input type="radio" name="c${i}" value="local" required> Cet appareil<pre>${esc(describe(x.local))}</pre></label><label><input type="radio" name="c${i}" value="remote" required> Cloud<pre>${esc(describe(x.remote))}</pre></label></div></section>`).join('')}<div class="form-actions"><button class="btn" type="button" id="conflictBackup">Sauvegarder les deux versions</button><button class="btn primary" type="submit">Appliquer et synchroniser</button></div></form>`);$('conflictBackup').onclick=()=>download('HSE360_conflits_'+today()+'.json',JSON.stringify({local:data,cloud:fromMap(Object.fromEntries(Object.entries(c.remote).map(([k,r])=>[k,r.value])))},null,2),'application/json');$('conflictForm').onsubmit=e=>{e.preventDefault();if(!equal(mapData(data),c.localMap)){closeModal();pendingConflict=null;schedule(0);toast('Des données ont changé. Vérification des conflits.');return;}const f=new FormData(e.target),desired={...c.plan.desired};c.plan.conflicts.forEach((x,i)=>{const v=f.get('c'+i)==='remote'?x.remote:x.local;if(v===null)delete desired[x.key];else desired[x.key]=v;});base=c.remote;initialized=true;persistMeta();saveData(fromMap(desired));pendingConflict=null;closeModal();schedule(0);};}
+ function schedule(ms=500){clearTimeout(timer);timer=setTimeout(sync,ms);}
+ async function request(method,body){return window.HSECloud.request(method,body);}
+
+ async function sync(){
+  if(running){again=true;return;}
+  if(!window.HSECloud.configured()){state('auth','Cloud non configuré · mode local');return;}if(!window.HSECloud.signedIn()){state('auth','Connexion au compte HSE requise · mode local');return;}if(!navigator.onLine){state('offline','Hors ligne · données locales');return;}
+  if(dirty){state('pending','Formulaire non enregistré');return;}
+  running=true;again=false;state('syncing','Synchronisation…');
+  try{
+    const result=await request('GET');if(!Array.isArray(result.rows))throw Error('INVALID');
+    if(dirty){state('pending','Formulaire non enregistré');return;}
+    const remote={};for(const x of result.rows){if(typeof x.key==='string'&&Number.isSafeInteger(x.rev)&&x.rev>0)remote[x.key]={rev:x.rev,value:x.value??null,updatedAt:x.updatedAt};}
+    const localMap=mapData(data),p=plan(localMap,remote,base,seed,initialized);
+    if(p.conflicts.length){pendingConflict={plan:p,remote,localMap};state('conflict',p.conflicts.length+' conflit(s) · choisir une version');return;}
+    pendingConflict=null;
+    if(!equal(localMap,p.desired))saveData(fromMap(p.desired));
+    base=remote;initialized=true;persistMeta();
+    // Process bounded batches. Only acknowledge successful CAS writes; failed records are re-read.
+    let rejected=false;
+    for(let i=0;i<p.ops.length;){
+      let ops=[],bytes=0;while(i<p.ops.length&&ops.length<35){let op=p.ops[i],n=JSON.stringify(op).length;if(ops.length&&bytes+n>800000)break;ops.push(op);bytes+=n;i++;}
+      const wr=await request('PUT',{ops});if(!Array.isArray(wr.results))throw Error('INVALID');
+      for(const op of ops){let ack=wr.results.find(x=>x.key===op.key);if(ack?.applied){base[op.key]={rev:ack.rev,value:op.value,updatedAt:ack.updatedAt};}else rejected=true;}
+      persistMeta();
+    }
+    if(rejected){state('pending','Nouvelle modification distante · vérification');again=true;return;}
+    // New local changes during the request still need to be uploaded.
+    if(!equal(mapData(data),p.desired)){state('pending','Modifications à synchroniser');again=true;return;}
+    lastSync=new Date().toISOString();persistMeta();state('ok','Synchronisé');
+  }catch(e){state(['AUTH','CONFIG'].includes(e.message)?'auth':'offline',e.message==='CONFIG'?'Cloud non configuré · mode local':e.message==='AUTH'?'Connexion au compte HSE requise':'Synchronisation indisponible · données locales');}
+  finally{running=false;if(again)schedule(300);}
+ }
+ // Save locally immediately, then send the record changes in background.
+ save=function(){const ok=baseLocalSave();state('pending','Modifications à synchroniser');schedule(350);return ok;};
+ $('cloudSync').onclick=()=>schedule(0);$('cloudResolve').onclick=openConflicts;
+ window.addEventListener('online',()=>schedule(0));window.addEventListener('offline',()=>state('offline','Hors ligne · données locales'));
+ window.addEventListener('focus',()=>schedule(100));document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')schedule(0);});
+ // Keep an open second tab in the same browser aware of saved local edits.
+ window.addEventListener('storage',e=>{if(e.key===storageKey&&e.newValue&&!dirty&&!running){try{data=validateData(JSON.parse(e.newValue));render();schedule(0);}catch{}}});
+ setInterval(()=>{if(document.visibilityState==='visible')schedule(0);},15000);schedule(0);
+})();
