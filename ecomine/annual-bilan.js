@@ -90,6 +90,43 @@ function mount(root){root.classList.add("annual-2026");const view=views[root.dat
  const unlockBtn=button("Ouvrir le bilan publié",""),rememberLabel=$("label","annual-key-remember"),remember=$("input");remember.type="checkbox";remember.checked=false;rememberLabel.append(remember,document.createTextNode(" Mémoriser le bilan sur cet appareil"));
  const keyStatus=$("p");keyStatus.setAttribute("role","status");keyActions.append(keyFileLabel,unlockBtn);keyRow.append(keyField,keyActions);keyPanel.append(keyHeading,keyHelp,keyRow,rememberLabel,keyStatus);const keyToggle=button("Afficher / gérer la clé privée","annual-secondary");keyToggle.hidden=true;controls.prepend(keyToggle);keyToggle.onclick=()=>{keyPanel.hidden=!keyPanel.hidden;keyToggle.textContent=keyPanel.hidden?"Afficher / gérer la clé privée":"Masquer la gestion de la clé"};root.append(title,sub,status,keyPanel,controls,pasteBox,content,privacy);
  const pane=document.getElementById('private360');let session=0;
+async function land(k,current){
+const box=document.getElementById("land26");if(!box)return;
+try{
+const response=await fetch('./land26.txt');if(!response.ok)throw Error();
+const b=decode64(await response.text());
+const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:new TextEncoder().encode('Land2026')},k,b.subarray(12));
+const {rows,book}=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+if(!current())return;
+box.innerHTML=`<details><summary>Land Disturbance 2026 · Registre et fichier Excel</summary>
+<h3>Surfaces perturbées et pieds coupés</h3><button type="button">Télécharger le classeur Excel original</button>
+<div class="fdFilters"><select aria-label="Année du registre"></select><select aria-label="Site"><option value="">Tous les sites</option></select><input aria-label="Rechercher dans Land Disturbance" type="search" placeholder="Localité, promoteur, responsable…"></div>
+<div class="fdNumbers"></div>
+<p>Sommes des cellules numériques, comme dans Excel. Les surfaces en texte et les cases vides restent visibles dans le registre. Les lignes sont comptées dès qu’une demande ou une intervention est renseignée, même sans numéro ou date.</p>
+<h4>Superficies par année (ha) · Site et recherche appliqués</h4><div class="fdBars"></div>
+<p>En 2026, le n° 8 indique 0,18 km² (18 ha) en texte. Vérifier le recoupement avec le n° 6, également à Kawsara, blocs C et D. Le n° 30 ne précise aucune surface. Les sommes ne tiennent pas compte des éventuels chevauchements géographiques.</p>
+<details><summary>Contrôles historiques</summary><p>Les feuilles 2020, 2021 et 2022 contiennent respectivement 30, 61 et 43 lignes renseignées contre 31, 62 et 42 demandes dans le tableau de bord Excel. Plusieurs surfaces de 2022 et une de 2023 sont en texte. Les données originales sont conservées.</p></details>
+<div class="fdScroll"><table><thead><tr></tr></thead><tbody></tbody></table></div></details>`;
+const [year,site]=box.querySelectorAll('select'),q=box.querySelector('input'),bars=box.querySelector('.fdBars'),nums=box.querySelector('.fdNumbers'),body=box.querySelector('tbody');
+const years=[...new Set(rows.map(r=>r[0]))],fmt=x=>x.toLocaleString('fr-FR',{maximumFractionDigits:6}),norm=x=>String(x??'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+year.add(new Option('Toutes les années',''));for(const y of years)year.add(new Option(y,y));year.value='2026';
+for(const s of [...new Set(rows.map(r=>norm(r[6])))].filter(Boolean).sort())site.add(new Option(String(rows.find(r=>norm(r[6])===s)[6]).trim(),s));
+function add(el,t,v){const e=document.createElement(t);e.textContent=v;el.append(e);return e}
+for(const col of ['Année','Ligne','N°','Demande','Validation','Localité','Site','Surface (ha ou texte source)','Pieds coupés','Topsoil (m³)','Description','Aspects significatifs','Atténuation','Responsable','Promoteur','Suivi','Réhabilitation'])add(box.querySelector('tr'),'th',col);
+function sum(a,j){const v=a.map(r=>r[j]).filter(Number.isFinite);return v.length?v.reduce((n,x)=>n+x,0):null}
+function draw(){
+const a=rows.filter(r=>(!site.value||norm(r[6])===site.value)&&norm(r.join(' ')).includes(norm(q.value))),f=a.filter(r=>!year.value||year.value===r[0]);
+for(const el of [bars,nums,body])el.replaceChildren();
+for(const [label,n] of [['Lignes',f.length],['Superficie (ha)',sum(f,7)],['Pieds coupés',sum(f,8)],['Surfaces non chiffrées ou en texte',f.filter(r=>!Number.isFinite(r[7])).length]]){const d=add(nums,'div','');add(d,'strong',n==null?'—':fmt(n));add(d,'span',label)}
+const vals=years.map(y=>sum(a.filter(r=>r[0]===y),7));years.forEach((y,i)=>{const v=vals[i],t=add(bars,'button',v==null?'—':v.toLocaleString('fr-FR',{maximumFractionDigits:2}));t.style.minWidth='90px';t.type='button';t.setAttribute('aria-pressed',year.value===y);add(t,'i','').style.height=(v*76/Math.max(1,...vals))+'px';add(t,'span',y);t.onclick=()=>{year.value=year.value===y?'':y;draw()}});
+for(const r of f){const tr=add(body,'tr','');r.forEach((v,i)=>{const td=add(tr,'td',v==null?'—':typeof v==='number'?fmt(v):v);if(i===7&&!Number.isFinite(v))td.style.background='#ffefbf';if(i>=10)td.style.cssText='white-space:normal;min-width:240px'})}
+if(!f.length)add(add(body,'tr',''),'td','Aucune ligne pour cette sélection').colSpan=17
+}
+year.onchange=site.onchange=q.oninput=draw;draw();
+box.querySelector('button').onclick=()=>{if(!current())return;const url=URL.createObjectURL(new Blob([decode64(book)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})),a=document.createElement('a');a.href=url;a.download='Registre Land dusturbance 2026 dashboard.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000)};
+if(location.hash==='#land26'){box.querySelector('details').open=true;box.scrollIntoView()}
+}catch{if(current())box.textContent='Chargement du registre impossible. Actualisez la page et réessayez.'}
+}
 async function fauna(k,current){
 const old=document.getElementById('fd26');if(!old)return;const box=document.createElement('details');box.id='fd26';box.innerHTML='<summary>Chargement du registre…</summary>';old.replaceWith(box);
 if(!box)return;
@@ -129,7 +166,7 @@ for(let i=0;i<45;i+=5){await Promise.all(Array.from({length:5},async(_,j)=>{cons
 const raw=await decrypt(new Uint8Array(await new Blob(parts).arrayBuffer()),'xlsx');if(!current())return;
 const url=URL.createObjectURL(new Blob([raw],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})),a=document.createElement('a');a.href=url;a.download='2026 Fauna death register ameliore FINAL.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);progress.textContent='Classeur vérifié. Téléchargement lancé.';
 }catch{progress.textContent='Téléchargement interrompu. Vérifiez votre connexion puis réessayez.'}finally{dl.disabled=false}};
-box.open=true;box.scrollIntoView({block:'start'})
+if(location.hash!=='#land26'){box.open=true;box.scrollIntoView({block:'start'})}
 }catch{if(current())box.textContent='Registre indisponible. Vérifiez votre connexion puis rechargez la page.'}
 }
 if(pane){
@@ -142,7 +179,7 @@ if(pane){
  const id=++session;msg.textContent="Chargement sécurisé de la bibliothèque…";pane.scrollIntoView();op.hidden=true;close.hidden=false;
  try{
  const bytes=decode64(code.trim().slice(5).replace(/-/g,"+").replace(/_/g,"/")+"=");
- const k=await crypto.subtle.importKey("raw",bytes,"AES-GCM",false,["decrypt"]);bytes.fill(0);fauna(k,()=>id===session);
+ const k=await crypto.subtle.importKey("raw",bytes,"AES-GCM",false,["decrypt"]);bytes.fill(0);land(k,()=>id===session);fauna(k,()=>id===session);
  const parts=await Promise.all(Array.from({length:18},async(_,i)=>{const r=await fetch("./ex-"+String(i).padStart(2,"0"));if(!r.ok)throw Error();return r.text()}));
  const buf=decode64(parts.join(""));
  const raw=await crypto.subtle.decrypt({name:"AES-GCM",iv:buf.slice(0,12),additionalData:new TextEncoder().encode("EcoMineAI-Executive-v1")},k,buf.subarray(12));
@@ -160,7 +197,7 @@ async function openPublished(code){if(unlockBtn.disabled)return;unlockBtn.disabl
  finally{unlockBtn.disabled=false;keyInput.disabled=false;keyFile.disabled=false;keyInput.value=""}}
  unlockBtn.onclick=()=>openPublished(keyInput.value);keyInput.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();openPublished(keyInput.value)}});
  keyFile.addEventListener("change",async()=>{const f=keyFile.files[0];if(!f)return;try{if(f.size>1000)throw new Error("Sélectionnez uniquement le petit fichier texte de votre clé.");await openPublished(await f.text())}catch(e){keyStatus.classList.add("annual-error");keyStatus.textContent=e.message}finally{keyFile.value=""}});
- function resetDisplay(){session++;if(pane?.querySelector("iframe")||document.querySelector("details#fd26"))location.reload();pack=null;content.replaceChildren($("p","annual-placeholder","Ouvrez le bilan publié avec votre clé privée ou importez votre fichier JSON."));clearBtn.hidden=exportBtn.hidden=csvBtn.hidden=printBtn.hidden=keyToggle.hidden=true;keyPanel.hidden=false;status.textContent="Aucun bilan chargé sur cet appareil.";status.classList.remove("annual-error");keyStatus.textContent=""}
+ function resetDisplay(){session++;if(pane?.querySelector("iframe")||document.querySelector("details#fd26,#land26 details"))location.reload();pack=null;content.replaceChildren($("p","annual-placeholder","Ouvrez le bilan publié avec votre clé privée ou importez votre fichier JSON."));clearBtn.hidden=exportBtn.hidden=csvBtn.hidden=printBtn.hidden=keyToggle.hidden=true;keyPanel.hidden=false;status.textContent="Aucun bilan chargé sur cet appareil.";status.classList.remove("annual-error");keyStatus.textContent=""}
  clearBtn.onclick=()=>{try{localStorage.removeItem(KEY);resetDisplay()}catch{keyStatus.textContent="Le stockage local n’a pas pu être effacé. Utilisez les paramètres du navigateur."}};
 function display(p){pack=p;content.replaceChildren();
  const total=p.sections.reduce((a,x)=>a+x.rows.length,0),chosen=(view.sections===null?p.sections.map((_,i)=>i):view.sections).filter(i=>p.sections[i]);const currentCards=view.cards===undefined?p.cards:view.cards.map(i=>p.cards[i]).filter(Boolean);
