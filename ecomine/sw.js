@@ -1,6 +1,6 @@
-const CACHE="ecomine-ai-install-2027-r4";
+const CACHE="ecomine-ai-install-2027-r5";
 const CORE=["./accueil.html","./manifest.json","./install.html","./install.js","./icon.svg","./icon-192.png","./icon-512.png","./icon-maskable-512.png","./apple-touch-icon.png","./install-qr.png","./executive.css","./landscape.svg"];
-const OPTIONAL=["./","./index.html","./operations.html","./dashboard.html","./team.html","./documents.html","./reports.html","./intelligence.html","./cloud.html","./tools.html","./gis.html","./data.html","./compliance.html","./satellite.html","./nursery.html","./hub.html","./guide.html"];
+const OPTIONAL=["./annual-bilan.js","./","./index.html","./operations.html","./dashboard.html","./team.html","./documents.html","./reports.html","./intelligence.html","./cloud.html","./tools.html","./gis.html","./data.html","./compliance.html","./satellite.html","./nursery.html","./hub.html","./guide.html"];
 const scope=self.registration.scope, allowed=new Set([...CORE,...OPTIONAL].map(x=>new URL(x,scope).href));
 self.addEventListener("install",e=>{e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(CORE.map(f=>new Request(new URL(f,scope),{cache:"reload"})));await Promise.allSettled(OPTIONAL.map(f=>c.add(new Request(new URL(f,scope),{cache:"reload"}))));await self.skipWaiting()})())});
 self.addEventListener("activate",e=>{e.waitUntil((async()=>{await self.clients.claim();for(const k of await caches.keys())if(k.startsWith("ecomine-ai-")&&k!==CACHE)await caches.delete(k)})())});
