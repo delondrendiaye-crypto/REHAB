@@ -3,7 +3,7 @@
   "short_name": "EcoMine AI",
   "description": "Pilotage environnemental, SIG, données et outils terrain",
   "lang": "fr",
-  "start_url": "./accueil.html",
+  "start_url": "./dashboard.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f5f5ef",
