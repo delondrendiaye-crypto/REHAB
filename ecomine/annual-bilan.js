@@ -138,7 +138,7 @@ try{
 const rows=JSON.parse(new TextDecoder().decode(await decrypt(decode64(await (await get('fd26.txt')).text()),'data')));
 if(!current())return;
 box.innerHTML=`<summary>Fauna Dead 2026 · Registre et fichier Excel</summary><div class="fdBody">
-<h3>Mortalité faunique</h3><p>Source • Fauna Death 2026, lignes 4 à 58. Les synthèses mensuelles et par corridor du classeur sont partielles. Chaque ligne du registre est comptée une fois.</p>
+<h3>Mortalité faunique</h3><a href="./terrain.html?type=mortality#form" style="display:inline-block;background:#145b47;color:white;padding:12px 16px;border-radius:10px;text-decoration:none;margin:8px 6px 8px 0;font-weight:650">＋ Enregistrer un décès</a><p>Source • Fauna Death 2026, lignes 4 à 58. Les synthèses mensuelles et par corridor du classeur sont partielles. Chaque ligne du registre est comptée une fois.</p>
 <button type="button">Télécharger le classeur Excel original (28,3 Mo)</button><div role="status"></div>
 <div class="fdFilters"><select aria-label="Année"><option value="2026">2026</option><option value="">Toutes les années</option><option value="2022">2022 · à vérifier</option></select><select aria-label="Lieu"><option value="">Tous les lieux</option></select><select aria-label="Cause"><option value="">Toutes les causes</option></select><input type="search" placeholder="Espèce, lieu, responsable…" aria-label="Rechercher dans le registre"><button type="button" class="resetFauna">Réinitialiser · 2026</button></div>
 <div class="fdNumbers"></div><h4>Signalements par mois</h4><div class="fdBars"></div>
