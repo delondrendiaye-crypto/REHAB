@@ -54,3 +54,58 @@ header{background:linear-gradient(110deg,#142b30,#08785e);border-bottom:0}
 .home-page.dark .pro-summary a{background:#20483d;color:white}
 @media(max-width:720px){.home-page .cover{margin:12px;min-height:300px;padding:30px 20px}.home-page .toc{grid-template-columns:1fr}.pro-top{padding:12px}.pro-top a{padding:6px}.home-page main{padding:20px 16px}.executive-nav{box-sizing:border-box}.dashboard-page .stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 }
+
+@media screen{
+body.home-page:not(.dark),body.dashboard-page{background:#f3f5ef!important;color:#122f28}
+body.home-page,body.dashboard-page{font-family:Inter,"Segoe UI",system-ui,sans-serif;letter-spacing:-.012em}
+.home-page .pro-top{background:#092c26;padding:13px 4vw;gap:12px 24px}
+.pro-top>strong,.pro-top>div{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:14px}
+.pro-top>strong{gap:12px;font-size:21px;letter-spacing:-1px}
+.pro-top>div a,.pro-top>div button{font:600 13px system-ui;padding:9px 10px;border-radius:9px}
+.pro-top>div a:hover{background:#ffffff18}
+.home-page .pro-top #fieldHome{margin:0;padding:0;background:none;flex:0 1 auto}
+.pro-top #fieldHome .field-grid{display:flex;gap:5px;flex-wrap:wrap}
+#fieldHome .fh-detail summary{border:1px solid #ffffff22;background:#ffffff0a;color:#eef8ed;padding:8px;font-size:12px}
+#fieldHome .fh-detail[open] summary{background:#dceda5;color:#102e28}
+body.home-page .cover{isolation:isolate;overflow:hidden;position:relative;min-height:clamp(360px,31vw,500px);margin:22px 4vw 0;border-radius:28px;padding:clamp(32px,4vw,76px);background:linear-gradient(90deg,#062820 2%,#0c352bee 28%,#0c352b75 60%,transparent),linear-gradient(0deg,#082e2777,transparent 50%),url('./landscape.svg') center 46%/cover,#143f34;box-shadow:0 18px 38px -28px #0e392f88}
+.cover .contours{position:absolute;height:135%;right:0;top:-15%;opacity:.32;pointer-events:none;z-index:-1}
+.cover .kicker{display:flex;align-items:center;gap:12px;font:650 11px system-ui;letter-spacing:.18em;color:#eddfa9}
+.kicker:before{content:"";width:28px;height:2px;background:currentColor}
+body.home-page .cover h1{font-size:clamp(48px,6.6vw,106px);letter-spacing:-.066em;font-weight:650;margin:20px 0 12px;line-height:1.02}
+.cover em{font-style:normal;color:#dcef9f}
+body.home-page .cover p{max-width:470px;font-size:clamp(16px,1.4vw,20px);line-height:1.5;color:#edf4ee;margin:0 0 28px}
+.launch,.launchers a,.mapTag{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.launch a,.mapTag{border-radius:12px;text-decoration:none;color:white;background:#0b282757;border:1px solid #ffffff55;padding:13px 17px;font:600 14px system-ui;backdrop-filter:blur(12px)}
+.launch a:first-child,#private360 #exOpen{background:#dcef9f;border-color:transparent;color:#0a3027}
+.mapTag{position:absolute;right:28px;bottom:26px;font-size:12px;border-radius:40px;background:#082b27aa}
+.launchers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 4vw}
+.launchers a{background:#fff;color:#143a31;padding:20px 16px;text-decoration:none;font-weight:650;font-size:15px;border:1px solid #dfe5dc;border-radius:18px;box-shadow:0 5px 18px #18312006}
+.launchers svg{box-sizing:content-box;background:#e6f3e9;border-radius:12px;padding:10px;color:#186a51}
+.launchers a:nth-child(2) svg{background:#eff5d6;color:#617720}
+.launchers a:nth-child(3) svg{background:#e1eef4;color:#31678a}
+.launchers a:last-child svg{background:#faf0d9;color:#90642a}
+.launchers span{margin-left:auto;color:#71847d}
+.home-page main#sommaire{padding:0 4vw 60px;max-width:none}
+.home-page #private360{background:radial-gradient(ellipse at 95% 5%,#235d4c,transparent 63%),#0a3029;padding:26px 32px;margin:0 0 12px;border-radius:22px}
+.home-page #private360 p{margin:4px 0 10px}
+#exMsg{font-size:14px;color:#c2d8d0}
+.home-page #private360 button{margin:16px 8px 0 0;border-radius:12px;font-size:14px;padding:13px 19px}
+#annualFold{margin-bottom:40px;border:1px solid #cedbd2;border-radius:16px;background:#fff;padding:16px 22px}
+#annualFold summary{font-weight:650;cursor:pointer}
+.home-page.dark #annualFold,.home-page.dark .launchers a{background:#153b31;color:white;border-color:#ffffff24}
+.home-page .module,.launchers a,.launch a,.dashboard-page .stat{transition:transform .2s,box-shadow .2s}
+.home-page .module:hover,.launchers a:hover,.launch a:hover,.dashboard-page .stat:hover{transform:translateY(-3px);box-shadow:0 12px 32px #08271f1c}
+.home-page .module{border-radius:20px;box-shadow:0 6px 16px #17352706}
+.dashboard-page nav.executive-nav{background:#082c26}
+.dashboard-page nav.executive-nav a[aria-current=page]{background:#dcef9f;color:#10352b}
+.dashboard-page header{background:linear-gradient(95deg,#092e27 10%,#124538e8 52%,#092e2755),url('./landscape.svg') center 48%/cover;padding-block:36px}
+.dashboard-page header h1{font-size:clamp(26px,3.3vw,50px);letter-spacing:-.045em;line-height:1.12}
+.dashboard-page .panel,.dashboard-page .stat{border:1px solid #dae5dd;border-radius:19px;box-shadow:0 7px 24px #213a3008}
+.dashboard-page .stat{background:linear-gradient(135deg,white,#f3faf4)}
+.dashboard-page .stat strong{font-size:clamp(24px,2.4vw,38px);letter-spacing:-.04em;color:#0e6850}
+.dashboard-page .track,.dashboard-page .fill{border-radius:99px}
+.dashboard-page .fill{background:linear-gradient(90deg,#12644e,#87b95b)}
+@media(max-width:1120px){.launchers{grid-template-columns:repeat(2,minmax(0,1fr))}.mapTag{display:none}.pro-top #fieldHome .fh-detail article{position:fixed;left:50%;transform:translateX(-50%);top:130px}}
+@media(max-width:720px){.home-page .pro-top{gap:8px;padding:12px 4vw}.pro-top>div{gap:3px}.pro-top>div a,.pro-top>div button{font-size:12px;padding:7px}.home-page .pro-top #fieldHome{width:100%}body.home-page .cover{padding:28px 20px;min-height:330px;margin-top:14px;border-radius:20px;background-position:65% center}.cover .kicker{font-size:9px;letter-spacing:.11em}.cover .contours{opacity:.14}.launch a{padding:11px;font-size:13px}.launchers{gap:9px;margin-block:12px}.launchers a{padding:13px;display:grid;grid-template-columns:1fr;font-size:13px;gap:9px}.launchers span{display:none}.launchers svg{padding:7px}.home-page #private360,#annualFold{padding:18px}.home-page #private360:has(iframe){padding:6px}#annualFold{overflow-wrap:anywhere}.home-page .toc{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.home-page *,.dashboard-page *{transition:none!important;animation:none!important}}
+}
