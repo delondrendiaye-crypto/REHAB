@@ -90,6 +90,48 @@ function mount(root){root.classList.add("annual-2026");const view=views[root.dat
  const unlockBtn=button("Ouvrir le bilan publié",""),rememberLabel=$("label","annual-key-remember"),remember=$("input");remember.type="checkbox";remember.checked=false;rememberLabel.append(remember,document.createTextNode(" Mémoriser le bilan sur cet appareil"));
  const keyStatus=$("p");keyStatus.setAttribute("role","status");keyActions.append(keyFileLabel,unlockBtn);keyRow.append(keyField,keyActions);keyPanel.append(keyHeading,keyHelp,keyRow,rememberLabel,keyStatus);const keyToggle=button("Afficher / gérer la clé privée","annual-secondary");keyToggle.hidden=true;controls.prepend(keyToggle);keyToggle.onclick=()=>{keyPanel.hidden=!keyPanel.hidden;keyToggle.textContent=keyPanel.hidden?"Afficher / gérer la clé privée":"Masquer la gestion de la clé"};root.append(title,sub,status,keyPanel,controls,pasteBox,content,privacy);
  const pane=document.getElementById('private360');let session=0;
+async function fauna(k,current){
+const old=document.getElementById('fd26');if(!old)return;const box=document.createElement('details');box.id='fd26';box.innerHTML='<summary>Chargement du registre…</summary>';old.replaceWith(box);
+if(!box)return;
+const get=async p=>{const r=await fetch('./'+p);if(!r.ok)throw Error();return r};
+const decrypt=(b,tag)=>crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:new TextEncoder().encode('Fauna2026-'+tag)},k,b.subarray(12));
+try{
+const rows=JSON.parse(new TextDecoder().decode(await decrypt(decode64(await (await get('fd26.txt')).text()),'data')));
+if(!current())return;
+box.innerHTML=`<summary>Fauna Dead 2026 · Registre et fichier Excel</summary><div class="fdBody">
+<h3>Mortalité faunique</h3><p>Source • Fauna Death 2026, lignes 4 à 58. Les synthèses mensuelles et par corridor du classeur sont partielles. Chaque ligne du registre est comptée une fois.</p>
+<button type="button">Télécharger le classeur Excel original (28,3 Mo)</button><div role="status"></div>
+<div class="fdFilters"><select aria-label="Année"><option value="2026">2026</option><option value="">Toutes les années</option><option value="2022">2022 · à vérifier</option></select><select aria-label="Lieu"><option value="">Tous les lieux</option></select><select aria-label="Cause"><option value="">Toutes les causes</option></select><input type="search" placeholder="Espèce, lieu, responsable…" aria-label="Rechercher dans le registre"></div>
+<div class="fdNumbers"></div><h4>Signalements par mois</h4><div class="fdBars"></div>
+<p>Le tiret indique l’absence de ligne pour la sélection. Cliquez sur un mois pour le filtrer ou recliquez pour l’effacer.</p>
+<details><summary>Qualité des données · 55 lignes sources</summary><p>Le n° 22 est daté du 29/03/2022 et exclu de la sélection 2026. Le n° 50 figure sur deux lignes distinctes, les 4 et 9 septembre. La date « 21-sertembre-26 » est interprétée comme le 21 septembre pour le graphique. Les variantes de libellés des causes sont regroupées. Les lieux conservent leur orthographe source. Le statut de protection est celui déclaré.</p></details>
+<div class="fdScroll"><table><thead><tr></tr></thead><tbody></tbody></table></div></div>`;
+const [yr,loc,cause]=box.querySelectorAll('select'),q=box.querySelector('input'),dl=box.querySelector('button'),progress=box.querySelector('[role=status]');
+for(const [el,i] of [[loc,5],[cause,6]])for(const x of [...new Set(rows.map(r=>r[i]))].sort((a,b)=>a.localeCompare(b,'fr')))el.add(new Option(x,x));
+const add=(el,t,v)=>{const n=document.createElement(t);n.textContent=v;el.append(n);return n};
+for(const h of ['Ligne','N°','Date source','Faune','Lieu','Cause','Libellé initial','Protégée','Action','Correction','Responsable','Observation'])add(box.querySelector('tr'),'th',h);
+let month=0;
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function draw(){
+const a=rows.filter(r=>r[2].startsWith(yr.value)&&(!loc.value||r[5]===loc.value)&&(!cause.value||r[6]===cause.value)&&norm(r.join(' ')).includes(norm(q.value.trim())));
+const mm=r=>+r[2].slice(5,7),b=a.filter(r=>!month||mm(r)===month);
+const bars=box.querySelector('.fdBars'),num=box.querySelector('.fdNumbers'),body=box.querySelector('tbody');[bars,num,body].forEach(n=>n.replaceChildren());
+for(const [label,n] of [['Signalements',b.length],['Collisions',b.filter(r=>r[6]==='Collision routière').length],['Morts naturelles',b.filter(r=>r[6]==='Mort naturelle').length],['Capture au filet',b.filter(r=>r[6]==='Capture au filet').length]]){const tile=add(num,'div','');add(tile,'strong',n);add(tile,'span',label)}
+const counts=Array.from({length:12},(_,i)=>a.filter(r=>mm(r)===i+1).length);
+counts.forEach((n,i)=>{const t=add(bars,'button',n||'–');t.type='button';t.setAttribute('aria-pressed',month===i+1);add(t,'i','').style.height=(n*76/Math.max(1,...counts))+'px';add(t,'span','Jan Fév Mar Avr Mai Juin Juil Août Sep Oct Nov Déc'.split(' ')[i]);t.onclick=()=>{month=month===i+1?0:i+1;draw()}});
+for(const r of b){const tr=add(body,'tr','');for(const v of [r[0],r[1],...r.slice(3)])add(tr,'td',v||'—')}
+if(!b.length)add(add(body,'tr',''),'td','Aucune ligne pour cette sélection.').colSpan=12
+}
+for(const el of [yr,loc,cause,q])el.oninput=()=>{month=0;draw()};draw();
+dl.onclick=async()=>{dl.disabled=true;try{
+const parts=[];let done=0;
+for(let i=0;i<45;i+=5){await Promise.all(Array.from({length:5},async(_,j)=>{const res=await get('fauna26/part-'+(i+j)+'.bin');parts[i+j]=await res.arrayBuffer();progress.textContent='Chargement du classeur • '+(++done)+' / 45'}))}
+const raw=await decrypt(new Uint8Array(await new Blob(parts).arrayBuffer()),'xlsx');if(!current())return;
+const url=URL.createObjectURL(new Blob([raw],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})),a=document.createElement('a');a.href=url;a.download='2026 Fauna death register ameliore FINAL.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);progress.textContent='Classeur vérifié. Téléchargement lancé.';
+}catch{progress.textContent='Téléchargement interrompu. Vérifiez votre connexion puis réessayez.'}finally{dl.disabled=false}};
+box.open=true;box.scrollIntoView({block:'start'})
+}catch{if(current())box.textContent='Registre indisponible. Vérifiez votre connexion puis rechargez la page.'}
+}
 if(pane){
  const op=document.getElementById('exOpen'),msg=document.getElementById('exMsg'),close=document.getElementById('exClose'),full=document.getElementById('exFull');
  unlockBtn.textContent="Ouvrir les deux espaces";
@@ -100,13 +142,13 @@ if(pane){
  const id=++session;msg.textContent="Chargement sécurisé de la bibliothèque…";pane.scrollIntoView();op.hidden=true;close.hidden=false;
  try{
  const bytes=decode64(code.trim().slice(5).replace(/-/g,"+").replace(/_/g,"/")+"=");
- const k=await crypto.subtle.importKey("raw",bytes,"AES-GCM",false,["decrypt"]);bytes.fill(0);
+ const k=await crypto.subtle.importKey("raw",bytes,"AES-GCM",false,["decrypt"]);bytes.fill(0);fauna(k,()=>id===session);
  const parts=await Promise.all(Array.from({length:18},async(_,i)=>{const r=await fetch("./ex-"+String(i).padStart(2,"0"));if(!r.ok)throw Error();return r.text()}));
  const buf=decode64(parts.join(""));
  const raw=await crypto.subtle.decrypt({name:"AES-GCM",iv:buf.slice(0,12),additionalData:new TextEncoder().encode("EcoMineAI-Executive-v1")},k,buf.subarray(12));
  const html=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
  if(id!==session)return;
- const frame=document.createElement("iframe");frame.title="Executive 360°";frame.srcdoc=html.replace("</style>","body{background:#f3f5ef;font-family:system-ui,sans-serif}aside{background:linear-gradient(155deg,#082c26,#174f40)}aside h2{color:#dcef9f;letter-spacing:-1px}aside button{border-radius:12px}main h1{letter-spacing:-.045em}main .card,main article{border-radius:19px;box-shadow:0 8px 28px #122e240a}main button{border-radius:11px}@media(max-width:760px){aside{position:static!important;width:100%!important}main{margin:0!important;padding:12px!important}section{overflow:auto}img{max-width:100%}}</style>");pane.querySelector("iframe")?.remove();pane.append(frame);full.hidden=!document.fullscreenEnabled;msg.textContent="Espace ouvert • Les modifications du PTA sont enregistrées localement sur demande.";frame.scrollIntoView({block:"nearest"});
+ const frame=document.createElement("iframe");frame.title="Executive 360°";frame.srcdoc=html.replace("</style>","body{background:#f3f5ef;font-family:system-ui,sans-serif}aside{background:linear-gradient(155deg,#082c26,#174f40)}aside h2{color:#dcef9f;letter-spacing:-1px}aside button{border-radius:12px}main h1{letter-spacing:-.045em}main .card,main article{border-radius:19px;box-shadow:0 8px 28px #122e240a}main button{border-radius:11px}@media(max-width:760px){aside{position:static!important;width:100%!important}main{margin:0!important;padding:12px!important}section{overflow:auto}img{max-width:100%}}</style>");pane.querySelector("iframe")?.remove();pane.append(frame);full.hidden=!document.fullscreenEnabled;msg.textContent="Espace ouvert • Les modifications du PTA sont enregistrées localement sur demande.";if(!document.querySelector("details#fd26"))frame.scrollIntoView({block:"nearest"});
  }catch{msg.textContent="Bilan ouvert. Pour charger Executive 360°, vérifiez la connexion et réessayez avec un navigateur récent.";op.hidden=false}
  };
 }
@@ -118,7 +160,7 @@ async function openPublished(code){if(unlockBtn.disabled)return;unlockBtn.disabl
  finally{unlockBtn.disabled=false;keyInput.disabled=false;keyFile.disabled=false;keyInput.value=""}}
  unlockBtn.onclick=()=>openPublished(keyInput.value);keyInput.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();openPublished(keyInput.value)}});
  keyFile.addEventListener("change",async()=>{const f=keyFile.files[0];if(!f)return;try{if(f.size>1000)throw new Error("Sélectionnez uniquement le petit fichier texte de votre clé.");await openPublished(await f.text())}catch(e){keyStatus.classList.add("annual-error");keyStatus.textContent=e.message}finally{keyFile.value=""}});
- function resetDisplay(){session++;if(pane?.querySelector("iframe"))location.reload();pack=null;content.replaceChildren($("p","annual-placeholder","Ouvrez le bilan publié avec votre clé privée ou importez votre fichier JSON."));clearBtn.hidden=exportBtn.hidden=csvBtn.hidden=printBtn.hidden=keyToggle.hidden=true;keyPanel.hidden=false;status.textContent="Aucun bilan chargé sur cet appareil.";status.classList.remove("annual-error");keyStatus.textContent=""}
+ function resetDisplay(){session++;if(pane?.querySelector("iframe")||document.querySelector("details#fd26"))location.reload();pack=null;content.replaceChildren($("p","annual-placeholder","Ouvrez le bilan publié avec votre clé privée ou importez votre fichier JSON."));clearBtn.hidden=exportBtn.hidden=csvBtn.hidden=printBtn.hidden=keyToggle.hidden=true;keyPanel.hidden=false;status.textContent="Aucun bilan chargé sur cet appareil.";status.classList.remove("annual-error");keyStatus.textContent=""}
  clearBtn.onclick=()=>{try{localStorage.removeItem(KEY);resetDisplay()}catch{keyStatus.textContent="Le stockage local n’a pas pu être effacé. Utilisez les paramètres du navigateur."}};
 function display(p){pack=p;content.replaceChildren();
  const total=p.sections.reduce((a,x)=>a+x.rows.length,0),chosen=(view.sections===null?p.sections.map((_,i)=>i):view.sections).filter(i=>p.sections[i]);const currentCards=view.cards===undefined?p.cards:view.cards.map(i=>p.cards[i]).filter(Boolean);
