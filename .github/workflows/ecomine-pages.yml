@@ -23,7 +23,8 @@ jobs:
           root = pathlib.Path('ecomine')
           for name in ['accueil.html','index.html','dashboard.html','executive.css','sw.js','manifest.json','hub.html','install.js']:
               assert (root/name).is_file(), name
-          assert 'V26' in (root/'accueil.html').read_text()
+          assert 'EcoMine' in (root/'accueil.html').read_text()
+          assert 'xlTrend' in (root/'dashboard.html').read_text()
           json.loads((root/'manifest.json').read_text())
           class Links(HTMLParser):
               def handle_starttag(self, tag, attrs):
@@ -34,6 +35,7 @@ jobs:
           Links().feed((root/'accueil.html').read_text())
           print('EcoMine entry files and module links OK')
           PY
+          node --check ecomine/annual-bilan.js
           node --check ecomine/sw.js
           node --check ecomine/install.js
       - name: Prepare static site
@@ -60,14 +62,25 @@ jobs:
         uses: actions/deploy-pages@v4
         with:
           timeout: 1800000
-      - name: Verify public V26
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify published EcoMine assets against this commit
         run: |
+          base="https://delondrendiaye-crypto.github.io/REHAB/ecomine"
           for attempt in $(seq 1 12); do
-            if curl -fsSL --max-time 30 "https://delondrendiaye-crypto.github.io/REHAB/ecomine/accueil.html?verify=$GITHUB_RUN_ID-$attempt" -o /tmp/ecomine.html && grep -q 'ULTRA PREMIUM · V26' /tmp/ecomine.html && curl -fsSL --max-time 30 "https://delondrendiaye-crypto.github.io/REHAB/ecomine/executive.css?verify=$GITHUB_RUN_ID-$attempt" -o /tmp/ecomine.css && grep -q 'V26 professional visual layer' /tmp/ecomine.css; then
-              echo "Public V26 verified"
+            ok=true
+            for name in accueil.html executive.css dashboard.html annual-bilan.js bilan-2026-chiffre.json; do
+              if ! curl -fsSL --max-time 30 "$base/$name?verify=$GITHUB_RUN_ID-$attempt" -o "$RUNNER_TEMP/$name" || ! cmp -s "ecomine/$name" "$RUNNER_TEMP/$name"; then
+                echo "Waiting for $name"
+                ok=false
+                break
+              fi
+            done
+            if [ "$ok" = true ]; then
+              echo "Verified EcoMine $GITHUB_SHA"
               exit 0
             fi
             sleep 15
           done
-          echo "Public V26 not verified"
           exit 1
