@@ -17,6 +17,15 @@
 #excelStats label{display:grid;gap:5px;font-weight:600;font-size:13px;min-width:0;flex:1 1 175px}
 #excelStats :is(input,select){width:100%;min-width:0;max-width:100%;box-sizing:border-box;border:1px solid #bcd5cb;border-radius:10px;padding:10px;color:#173e36;background:white;min-height:44px;font-size:15px}
 #excelStats button{min-height:44px;border-radius:10px;background:#115440;color:white;padding:10px 16px;border:none;cursor:pointer}
+#xlTrend{padding:16px;background:#f3f8f6;border-radius:16px;color:#123e35;margin:14px 0}
+#xlTrend h3{margin:0;color:#123e35}#xlTrend p{font-size:14px;color:#34574f;margin:8px 0}
+#xlTrend .quarterGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#excelStats #xlTrend button{display:block;text-align:left;padding:12px;background:white;color:#173f36;border:1px solid #bdd7cf;border-radius:12px;white-space:normal;width:100%;font-size:13px;line-height:1.45;cursor:pointer}
+#excelStats #xlTrend button:hover,#excelStats #xlTrend button[aria-pressed=true]{outline:2px solid #13745a;background:#e1f3ec}
+#xlTrend button b{display:block;font-size:17px}#xlTrend button span{display:block;margin:5px 0}
+#xlTrend button i{display:block;border-radius:3px;height:6px;background:#16795b}#xlTrend button i:last-child{background:#bc8035}
+@media(max-width:900px){#xlTrend .quarterGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){#excelStats .xlTiles{grid-template-columns:minmax(0,1fr)!important}#xlTrend .quarterGrid{grid-template-columns:1fr}}
 #excelStats .xlPair,#excelStats .xlTiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
 #excelStats article{padding:18px;border-radius:16px;border:1px solid #d7e4dd;border-top:4px solid #117d62;min-width:0;scroll-margin-top:72px}
 #excelStats #xlLand{border-top-color:#bc8741}
@@ -32,13 +41,13 @@
 </style></head><body class="dashboard-page"><button type="button" id="mobile-nav-toggle" class="mobile-nav-toggle" aria-expanded="false" aria-controls="dashboard-main-nav">☰ Menu EcoMine AI</button><nav id="dashboard-main-nav" class="executive-nav" aria-label="Navigation principale"><div class="executive-brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="#dcef9f"/><path d="M10 35 22 13l8 14 5-8 5 16H10Z" fill="#102e28"/><path d="M18 32c2-10 10-15 18-15-1 10-7 15-18 15Z" fill="#f4f5e9"/><path d="m18 35 12-12" stroke="#102e28" stroke-width="2" fill="none"/></svg><div><b>EcoMine AI</b><small>Environnement</small></div></div><a href="./accueil.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3z"/></svg><span>Accueil & sommaire</span></a><div class="nav-caption">Pilotage</div><a href="./dashboard.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg><span>Vue d’ensemble</span></a><a href="./terrain.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-5-3-8-6-8-11V5l8-3 8 3v5c0 5-3 8-8 11z M12 8v5 M12 16h.01"/></svg><span>Incidents fauniques</span></a><a href="./operations.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C8 3 3 9 6 16c7 5 15-1 14-12z M4 21 16 9"/></svg><span>Opérations & biodiversité</span></a><a href="./reports.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4 M4 20h17 M8 16v-5 M13 16V7 M18 16V4"/></svg><span>Rapports & performance</span></a><a href="./intelligence.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v4 M12 18v4 M2 12h4 M18 12h4 M7 7h10v10H7z M10 10h4v4h-4z"/></svg><span>EcoMine Intelligence</span></a><div class="nav-caption">Administration</div><a href="./documents.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5z M14 3v5h5 M8 12h8 M8 16h8"/></svg><span>Documents</span></a><a href="./team.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-3c0-3-2-4-5-4s-5 1-5 4v3 M11 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M17 4a4 4 0 0 1 0 7 M18 15c3 0 4 2 4 5"/></svg><span>Équipe & accès</span></a><a href="./cloud.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18h12a4 4 0 0 0 0-8 6 6 0 0 0-11-2 5 5 0 0 0-1 10z"/></svg><span>Cloud & sécurité</span></a><a href="./tools.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M12 6v6l4 2"/></svg><span>Outils terrain</span></a><a href="./gis.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2z M9 3v16 M15 5v16"/></svg><span>EcoMine GIS Pro</span></a><a href="./data.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3z M3 9h18 M9 9v12 M15 9v12"/></svg><span>Import / Export Data Studio</span></a><div class="executive-footer"><b>Professional Edition · V33</b><br>Données locales · Cloud à configurer</div></nav>
 <header><div class="wrap"><div><small style="color:#e5c98e;font-weight:650">ECOMINE AI &nbsp; / &nbsp; PILOTAGE</small><h1>Tableau de bord environnemental</h1><p>Réhabilitation, biodiversité et performance opérationnelle</p></div><a class="head-link" href="./data.html">Importer / Exporter</a></div></header>
 <div class="wrap">
-<section id="dashboard-navigation" aria-label="Navigation du tableau de bord"><nav class="nav" aria-label="Rubriques du tableau de bord"><a href="#annual-2026">Bilan 2026</a><a href="#excelStats">Fauna Dead &amp; Land Disturbance</a><a href="#local-records">Registres terrain</a><a href="#dashboard-map">Carte & SIG</a><a href="#planning-simulator">Planification 2027</a><a href="#dashboard-pta">PTA saisi</a><a href="#dashboard-charts">Analyses</a><a href="#dashboard-recent">Activités</a><a href="#dashboard-modules">Tous les modules</a></nav></section><div class="actions"><button class="soft" id="refresh">Actualiser les données</button><button id="exportAll">Exporter les saisies locales CSV</button><span class="pill" id="updated">Chargement…</span></div>
+<section id="dashboard-navigation" aria-label="Navigation du tableau de bord"><nav class="nav" aria-label="Rubriques du tableau de bord"><a href="#annual-2026">Bilan 2026</a><a href="#excelStats">Mortalité faunique et défrichement</a><a href="#local-records">Registres terrain</a><a href="#dashboard-map">Carte & SIG</a><a href="#planning-simulator">Planification 2027</a><a href="#dashboard-pta">PTA saisi</a><a href="#dashboard-charts">Analyses</a><a href="#dashboard-recent">Activités</a><a href="#dashboard-modules">Tous les modules</a></nav></section><div class="actions"><button class="soft" id="refresh">Actualiser les données</button><button id="exportAll">Exporter les saisies locales CSV</button><span class="pill" id="updated">Chargement…</span></div>
 <section id="excelStats" class="panel" aria-labelledby="xlTitle">
-<div class="xlHead"><div><small>REGISTRES EXCEL PRIVÉS</small><h2 id="xlTitle">Fauna Dead &amp; Land Disturbance</h2></div><button id="xlLock" hidden>Verrouiller les statistiques</button></div>
+<div class="xlHead"><div><small>REGISTRES EXCEL PRIVÉS</small><h2 id="xlTitle">Mortalité faunique et défrichement</h2></div><button id="xlLock" hidden>Verrouiller les statistiques</button></div>
 <form id="xlGate"><label>Clé privée 2026<input id="xlKey" type="password" autocomplete="off" placeholder="EM26-…" spellcheck="false"></label><label>Ou fichier de clé<input id="xlFile" type="file" accept=".txt"></label><button id="xlGo">Afficher les statistiques</button></form>
 <p id="xlState" role="status">Utilisez votre clé EcoMine AI pour consulter les deux classeurs. Les saisies locales sont affichées séparément.</p>
 <div id="xlView" hidden><div class="xlFilters"><label>Année<select id="xlYear"></select></label><label>Période<select id="xlPeriod"></select></label><button class="soft" id="xlReset">Réinitialiser · 2026</button></div>
-<div class="xlPair"><article id="xlFauna"><h3>Fauna Dead</h3><label>Lieu du signalement<select id="xlPlace"></select></label><div id="xlF"></div><a href="./accueil.html?v=fdentry#fd26">Consulter le registre faunique →</a></article>
+<section id="xlTrend" aria-label="Comparaison trimestrielle"></section><div class="xlPair"><article id="xlFauna"><h3>Fauna Dead</h3><label>Lieu du signalement<select id="xlPlace"></select></label><div id="xlF"></div><a href="./accueil.html?v=fdentry#fd26">Consulter le registre faunique →</a></article>
 <article id="xlLand"><h3>Land Disturbance</h3><label>Site de la demande<select id="xlSite"></select></label><div id="xlL"></div><a href="./accueil.html?v=fdentry#land26">Consulter le registre foncier →</a></article></div>
 <p class="muted">Les périodes suivent la date du signalement ou de la demande. Les lignes sans date ne figurent que dans « Toutes les années ». Les tirets indiquent une valeur indisponible. Les totaux Excel et les saisies locales ne sont pas additionnés.</p></div></section><section id="annual-2026" data-annual-bilan data-annual-view="dashboard" aria-label="Bilan documentaire 2026"></section><section class="panel" id="local-records" style="margin:22px 0 12px;border-left:4px solid #a49b76"><h2>Registres opérationnels — données de terrain saisies</h2><p class="muted">Les indicateurs et cartes ci-dessous reflètent les fiches saisies sur cet appareil ; ils sont distincts du bilan annuel documentaire affiché au-dessus. Un compteur à zéro signifie qu’aucune fiche locale correspondante n’est enregistrée.</p></section><section id="scope-filter" aria-labelledby="scope-title"><h2 id="scope-title">Filtrer les registres de terrain</h2><div class="scope-fields"><label>Année<select id="scope-year"><option value="">Toutes les années</option></select></label><label>Période<select id="scope-period" disabled><option value="0">Année entière</option><option value="T1">Trimestre 1</option><option value="T2">Trimestre 2</option><option value="T3">Trimestre 3</option><option value="T4">Trimestre 4</option></select></label><label class="scope-site">Site / secteur<select id="scope-site"><option value="">Tous les sites</option></select></label><button id="scope-reset" class="soft" type="button">Réinitialiser</button><a id="scope-report" href="./reports.html">Rapport détaillé →</a></div><p id="scope-summary" role="status">Chargement des registres…</p></section><div class="dashboard-heading"><h2>Indicateurs des registres locaux</h2><p class="muted">Fiches saisies sur cet appareil, hors bilan documentaire 2026</p></div><div id="data-note" class="data-note" role="status" hidden></div><section class="stats" id="dashboard-kpis">
 <div class="stat"><small>Incidents fauniques locaux</small><strong id="kInc">—</strong></div>
@@ -101,20 +110,46 @@ return {f:JSON.parse(new TextDecoder().decode(f)).map(r=>({r,d:date(r[2]),s:r[5]
 const total=(a,i)=>a.some(x=>Number.isFinite(x.r[i]))?a.reduce((n,x)=>n+(Number.isFinite(x.r[i])?x.r[i]:0),0):null;
 function select(a,y,p,s){return a.filter(({d,s:label})=>(!s||norm(label)===s)&&(!y||d&&d[0]===+y&&(!p||(p.startsWith('T')?Math.ceil(d[1]/3)===+p[1]:d[1]===+p))))}
 function stats(a,fauna){if(fauna){const road=a.filter(x=>x.r[6]==='Collision routière').length;return [['Signalements',a.length],['Collisions routières',road],['Part des collisions',a.length?fmt(+((100*road/a.length).toFixed(1)))+' %':'—'],['Lieux renseignés',new Set(a.map(x=>norm(x.s)).filter(Boolean)).size]]}
-return [['Demandes',a.length],['Superficie (ha)',total(a,7)],['Pieds coupés renseignés',total(a,8)],['Sites renseignés',new Set(a.map(x=>norm(x.s)).filter(Boolean)).size]]}
+return [['Demandes',a.length],['Surface demandée (ha)',total(a,7)],['Pieds coupés renseignés',total(a,8)],['Sites renseignés',new Set(a.map(x=>norm(x.s)).filter(Boolean)).size]]}
 function add(parent,t,v='',cls=''){let n=document.createElement(t);n.textContent=v;n.className=cls;parent.append(n);return n}
 function chart(parent,title,a,key,value){
 const groups=new Map;for(const x of a){const k=key(x)||'Non renseigné';if(!groups.has(k))groups.set(k,[]);groups.get(k).push(x)}
 const entries=[...groups].map(([k,g])=>[k,value(g)]).filter(x=>x[1]!=null).sort((a,b)=>b[1]-a[1]).slice(0,5);if(!entries.length)return;
 add(parent,'h4',title);const max=entries[0][1]||1;for(const [k,v] of entries){const row=add(parent,'div','','xlBar');add(row,'div',k);add(add(row,'span'),'i').style.width=v*100/max+'%';add(row,'b',fmt(v))}
 }
+function quarters(){
+const panel=el('Trend');panel.replaceChildren();if(!year.value)return;
+const y=year.value, parts=['T1','T2','T3','T4'].map(q=>{
+const f=select(data.f,y,q,place.value),l=select(data.l,y,q,site.value);
+return {q,f:f.length,l:l.length,ha:total(l,7),road:f.filter(x=>x.r[6]==='Collision routière').length}
+});
+add(panel,'h3','Comparaison trimestrielle • '+y);
+add(panel,'p','Les filtres de lieu et de site s’appliquent aux quatre trimestres. Choisissez un trimestre pour voir le détail ou cliquez à nouveau pour revenir à l’année.');
+const grid=add(panel,'div','','quarterGrid');
+const maxF=Math.max(1,...parts.map(x=>x.f)),maxL=Math.max(1,...parts.map(x=>x.ha));
+for(const {q,f,l,ha,road} of parts){
+ const btn=add(grid,'button');btn.type='button';btn.setAttribute('aria-pressed',String(period.value===q));add(btn,'b',q);
+ add(btn,'span',f?f+' signalement'+(f>1?'s':'')+' · '+road+' collision'+(road>1?'s':''):'Faune · ND');
+ add(btn,'i').style.width=100*f/maxF+'%';
+ add(btn,'span',l?l+' demande'+(l>1?'s':'')+' · '+(ha===null?'ND':fmt(ha)+' ha'):'Défrichement · ND');
+ add(btn,'i').style.width=100*(ha||0)/maxL+'%';
+ btn.onclick=()=>{period.value=period.value===q?'':q;draw();el('Trend').querySelectorAll('button')[+q[1]-1].focus({preventScroll:true})}
+}
+add(panel,'p','Vert • signalements de mortalité. Ocre • hectares demandés. Chaque série est rapportée à son maximum. ND indique une donnée indisponible pour la sélection.');
+if(y==='2026'){
+const dates=[...data.f,...data.l].filter(x=>x.d?.[0]===2026).map(x=>Date.UTC(...[2026,x.d[1]-1,x.d[2]]));
+if(dates.length)add(panel,'p','Dernière date des deux registres confondus • '+new Date(Math.max(...dates)).toLocaleDateString('fr-FR',{timeZone:'UTC'})+'. La couverture de fin d’année reste à confirmer.','xlWarn')
+}}
 function draw(){
 if(!data)return;
+quarters();
 for(const fauna of [true,false]){
 const box=el(fauna?'F':'L'),a=select(fauna?data.f:data.l,year.value,period.value,(fauna?place:site).value);
-box.replaceChildren();const tiles=add(box,'div','','xlTiles');
+box.replaceChildren();
+if(!a.length){add(box,'p','Aucune fiche pour cette sélection. Résultat non disponible.','xlWarn');continue}
+const tiles=add(box,'div','','xlTiles');
 for(const [name,n] of stats(a,fauna)){let tile=add(tiles,'div');add(tile,'strong',typeof n==='string'?n:fmt(n));add(tile,'span',name)}
-if(!a.length){add(box,'p','Aucune ligne pour cette sélection.');continue}
+
 if(fauna){
 chart(box,'Causes de mortalité',a,x=>x.r[6],g=>g.length);
 chart(box,'Lieux les plus signalés',a,x=>norm(x.s),g=>g.length);
@@ -123,7 +158,9 @@ if(a.some(x=>x.r[1]===50))add(box,'p','Le n° 50 est utilisé pour deux observat
 }else{
 chart(box,'Principales superficies par site (ha)',a,x=>norm(x.s),g=>total(g,7));
 chart(box,'Pieds coupés par site',a,x=>norm(x.s),g=>total(g,8));
+if(year.value==='2026'&&a.some(x=>+x.r[2]===35))add(box,'p','La demande n° 35 de Golouma est incluse une seule fois au T3. La date a été lue au format jour/mois/année.','xlWarn');
 const gaps=i=>a.filter(x=>!Number.isFinite(x.r[i])).length;
+add(box,'p','Fiches renseignées • surfaces '+(a.length-gaps(7))+'/'+a.length+' · pieds coupés '+(a.length-gaps(8))+'/'+a.length+'.');
 add(box,'p','Lignes sans valeur numérique • Superficie : '+gaps(7)+' · Pieds coupés : '+gaps(8)+'. Seules les cellules numériques sont additionnées.');
 if(a.some(x=>x.r[0]==='2026'&&x.r[2]===8))add(box,'p','Kawsara n° 8 • 0,18 km² en texte, exclus du cumul. Vérifier le recoupement avec le n° 6.','xlWarn')
 }
@@ -138,7 +175,7 @@ for(const [input,a] of [[place,data.f],[site,data.l]]){input.replaceChildren(new
 reset()
 }
 year.onchange=()=>{period.value='';period.disabled=!year.value;draw()};period.onchange=site.onchange=place.onchange=draw;el('Reset').onclick=reset;
-function lock(){token++;data=null;for(const n of ['F','L','Site','Place','Year','Period'])el(n).replaceChildren();gate.reset();gate.hidden=false;el('Go').disabled=false;el('View').hidden=el('Lock').hidden=true;state.textContent='Statistiques Excel verrouillées.'}
+function lock(){token++;data=null;for(const n of ['F','L','Site','Place','Year','Period','Trend'])el(n).replaceChildren();gate.reset();gate.hidden=false;el('Go').disabled=false;el('View').hidden=el('Lock').hidden=true;state.textContent='Statistiques Excel verrouillées.'}
 el('Lock').onclick=lock;window.addEventListener('pagehide',lock);
 gate.onsubmit=async e=>{e.preventDefault();const id=++token;el('Go').disabled=true;state.textContent='Chargement des registres privés…';try{const file=el('File').files[0];if(file&&file.size>1000)throw Error();const code=(file?await file.text():el('Key').value).trim();gate.reset();const rows=await unlock(code);if(id!==token)return;data=rows;populate();gate.hidden=true;el('View').hidden=el('Lock').hidden=false}catch{if(id===token){lock();state.textContent='Ouverture impossible. Vérifiez la clé, la connexion et la version du navigateur.'}}finally{if(id===token)el('Go').disabled=false}};
 el('File').onchange=()=>{if(el('File').files.length)gate.requestSubmit()}
