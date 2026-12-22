@@ -84,6 +84,169 @@ function chartData(p){const sec=i=>p.sections[i]?.rows||[];const cards=p.cards,r
 function renderViz(data){if(!data||!data.rows.length)return null;const el=$("section","annual-viz"),h=$("h3","",data.title);el.append(h);const max=Math.max(...data.rows.map(r=>r[1]),data.unit==="%"?100:0,1);data.rows.forEach((row,i)=>{const box=$("div","annual-bar-row"),label=$("span","annual-bar-label",row[0]),track=$("div","annual-bar-track"),seg=$("span","annual-bar-segment"),value=$("strong","annual-bar-value",fmt(row[1])+" "+data.unit);track.setAttribute("aria-hidden","true");seg.style.width=Math.max(0,Math.min(100,row[1]/max*100))+"%";if(i%3===1)seg.style.background="#c09a46";if(i%3===2)seg.style.background="#4b7990";track.append(seg);box.append(label,track,value);el.append(box)});if(data.note)el.append($("p","annual-chart-note",data.note));return el}
 function sectionId(i){return "annual-section-"+String(i+1).padStart(2,"0")}
 function makeLink(text,href){const a=$("a","annual-module-link",text);a.href=href;return a}
+function installPtaCalibration(){
+ "use strict";
+ const section=document.getElementById("pta"),body=document.getElementById("rows"),compare=document.getElementById("ptaBudgetCompare");
+ if(!section||!body||!compare||typeof rows==="undefined"||section.dataset.calibration==="1")return;
+ section.dataset.calibration="1";
+ const key=PTA_KEY+"_calibration_v1",lim=Number.MAX_SAFE_INTEGER,finite=(n)=>typeof n==="number"&&Number.isFinite(n)&&Math.abs(n)<=lim;
+ const money=n=>finite(n)?Math.round(n):null;
+ const num=(n,d=2)=>finite(n)?n.toLocaleString("fr-FR",{maximumFractionDigits:d}):"—";
+ const pct=n=>finite(n)?num(n,1)+" %":"—";
+ const fcfa=n=>finite(n)?num(n,0)+" FCFA":"—";
+ const ratio=(a,b)=>b>0&&finite(a)&&finite(b)?a/b*100:null;
+ const parseFr=t=>{const m=String(t??"").match(/[-+]?\s*\d[\d\s\u00a0\u202f]*(?:,\d+)?/);return m?Number(m[0].replace(/[\s\u00a0\u202f]/g,"").replace(",",".")):null};
+ const make=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
+ const originalBase=parseFr(compare.querySelector(".ptaCompare .metric")?.textContent);
+ const originalGrowth=parseFr(compare.querySelector("h2")?.textContent?.split("%")[0].split(":").pop());
+ const fxMatch=compare.textContent.match(/1 USD\s*=\s*([\d\s\u00a0\u202f,]+)\s*FCFA/i);
+ const defaults={base:originalBase,growth:originalGrowth,fx:fxMatch?parseFr(fxMatch[1]):null};
+ let saved={};try{saved=JSON.parse(localStorage.getItem(key)||"{}")||{}}catch{}
+ const validBase=(id,n)=>finite(n)&&(id==="growth"?n>=-100:n>=0)&&(id!=="fx"||n>0);
+ const params={};for(const id of ["base","growth","fx"])params[id]=saved.params?.[id]===null?null:validBase(id,saved.params?.[id])?saved.params[id]:validBase(id,defaults[id])?defaults[id]:null;
+ const states=rows.map((r,i)=>{
+  const qty=Number(r[2]),budget=Number(r[4]),prior=saved.lines?.[i],same=prior?.name===r[0];
+  const mode=same&&["auto","fixed"].includes(prior.mode)?prior.mode:(qty>0&&String(r[1]).trim()?"auto":"fixed");
+  let unit=qty>0?budget/qty:null;
+  if(same&&finite(prior.unit)&&prior.unit>=0&&(mode==="fixed"||money(qty*prior.unit)===budget))unit=prior.unit;
+  return {name:r[0],mode,unit};
+ });
+ const ref=()=>Object.values(params).every(n=>n!==null&&finite(n))?money(params.base*params.fx*(1+params.growth/100)):null;
+ const cells=[],pinputs={},tiles={};
+ const style=make("style");style.textContent="#pta .cal-params{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}#pta .cal-params label{display:grid;gap:5px;font-weight:650;color:#29483d}#pta .cal-params input{width:100%}#pta .cal-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin:14px 0}#pta .cal-tile{border:1px solid #d7e5d9;background:#f7faf7;padding:12px;border-radius:10px}#pta .cal-tile strong{display:block;font-size:clamp(18px,2.1vw,26px);color:#145b47;margin-top:7px;overflow-wrap:anywhere}#pta .cal-tile.warn strong,#pta .cal-negative{color:#9b3b28}#pta .cal-table{min-width:1520px}#pta .cal-table td,#pta .cal-table th{vertical-align:middle;padding:9px}#pta .cal-table td:first-child{font-weight:650;min-width:135px}#pta .cal-table input{width:116px;background:#fff}#pta .cal-table select{font:inherit;padding:8px;background:#fff;border:1px solid #bacbc0;border-radius:6px;width:115px}#pta .cal-table input:disabled{background:#f2f4ef;color:#436459}#pta .cal-out{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;background:#f0f6f0}#pta .cal-table tfoot .cal-out{background:#103b34;color:white}#pta .cal-note{font-size:13px;color:#50695b;line-height:1.5}#pta .cal-actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}#pta .cal-actions button{min-height:44px}#pta [aria-invalid=true]{border:2px solid #a9382c!important}#pta .cal-scroll{max-width:100%;overflow:auto;border:1px solid #d9e5dc;border-radius:12px}#pta .cal-scroll:focus{outline:2px solid #b79a5b}#pta .cal-table th:first-child,#pta .cal-table td:first-child{position:sticky;left:0;z-index:1}#pta .cal-table td:first-child{background:#fff}#pta .cal-table th:first-child{background:#103b34}#pta details.cal-history{border-top:1px solid #d7e5d9;margin-top:12px;padding-top:10px}#pta details.cal-history summary{cursor:pointer;font-weight:650}@media(max-width:720px){#pta .cal-params,#pta .cal-kpis{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}#pta .cal-table th:first-child,#pta .cal-table td:first-child{position:static}}";
+ document.head.append(style);
+ const historical=make("details",undefined,"cal-history");historical.append(make("summary","Hypothèse initiale du PTA — historique"));
+ while(compare.firstChild)historical.append(compare.firstChild);
+ compare.append(make("h2","Enveloppe et recalibrage 2027"));
+ compare.append(make("p","Les paramètres modifient l’enveloppe de référence. Les budgets par programme restent ajustables séparément.","cal-note"));
+ const paramBox=make("div",undefined,"cal-params");
+ const saveStatus=document.getElementById("status");
+ const showStatus=(t)=>{saveStatus.textContent=t};
+ function persist(){
+  try{localStorage.setItem(PTA_KEY,JSON.stringify(rows));localStorage.setItem(key,JSON.stringify({version:1,params,lines:states}));showStatus("Modifications enregistrées sur cet appareil.")}
+  catch{showStatus("Stockage local indisponible : exportez les données avant de fermer le PTA.")}
+ }
+ function inputNumber(label,value,step="any",min=0){
+  const input=make("input");input.type="number";input.min=String(min);input.step=step;input.setAttribute("aria-label",label);input.value=value===null?"":String(value);return input;
+ }
+ for(const [id,label,min] of [["base","Budget de référence 2026 (USD)",0],["growth","Variation 2027 (%)",-100],["fx","Taux de conversion (FCFA / USD)",0.000001]]){
+  const l=make("label",label),inp=inputNumber(label,params[id],"any",min);
+  inp.id="cal-"+id;pinputs[id]=inp;l.append(inp);paramBox.append(l);
+  inp.addEventListener("input",()=>{
+   const v=inp.valueAsNumber;if(inp.value===""&&!inp.validity.badInput){params[id]=null;inp.removeAttribute("aria-invalid");refresh();persist();return}
+   if(!validBase(id,v)||!inp.checkValidity()){inp.setAttribute("aria-invalid","true");showStatus("Valeur invalide : vérifiez "+label+".");return}
+   inp.removeAttribute("aria-invalid");params[id]=v;refresh();persist();
+  });
+  inp.addEventListener("change",()=>{inp.value=params[id]===null?"":String(params[id]);inp.removeAttribute("aria-invalid")});
+ }
+ compare.append(paramBox);
+ const kpis=make("div",undefined,"cal-kpis");kpis.setAttribute("aria-label","Indicateurs financiers calculés");
+ for(const [id,label] of [["base","Référence 2026 (FCFA)"],["increase","Variation (FCFA)"],["envelope","Enveloppe cible 2027"],["usd","Équivalent prévisionnel (USD)"],["planned","Budget planifié"],["variance","Écart à l’enveloppe"],["spent","Dépenses réelles saisies"],["balance","Solde disponible"],["execution","Exécution financière"],["estimate","Coût estimé des réalisations"]]){
+  const t=make("div",undefined,"cal-tile"),v=make("strong","—");v.id="cal-kpi-"+id;t.append(make("small",label),v);tiles[id]=v;kpis.append(t);
+ }
+ compare.append(kpis);
+ const actions=make("div",undefined,"cal-actions"),rebalance=make("button","Recalibrer les postes calculés");rebalance.type="button";rebalance.id="cal-rebalance";actions.append(rebalance);compare.append(actions,make("p","Le recalibrage répartit l’enveloppe disponible entre les lignes en mode Quantité × PU, au prorata de leurs budgets actuels. Les postes forfaitaires restent inchangés.","cal-note"),historical);
+ const help=compare.nextElementSibling;if(help?.tagName==="P")help.textContent="Saisissez les cibles, les coûts unitaires (PU) et les réalisations. Les cellules vert pâle sont calculées. Le coût estimé des réalisations n’est pas une dépense réelle ; les dépenses engagées restent saisies manuellement.";
+ const table=body.closest("table");table.classList.add("cal-table");const scroll=table.parentElement;scroll.classList.add("cal-scroll");scroll.tabIndex=0;scroll.setAttribute("aria-label","Tableau détaillé du PTA 2027, défilement horizontal");
+ const heads=["Programme","Unité","Cible","Réalisé","Mode budget","PU (FCFA)","Budget (FCFA)","Dépensé réel (FCFA)","Coût réalisé estimé (FCFA)","Reste à faire","Réalisation (%)","Solde (FCFA)","Exécution (%)"];
+ const head=make("tr");for(const h of heads)head.append(make("th",h));table.tHead.replaceChildren(head);body.replaceChildren();
+ function stats(i){
+  const r=rows[i],s=states[i],target=Number(r[2]),actual=Number(r[3]),budget=Number(r[4]),spent=Number(r[5]);
+  return {target,actual,budget,spent,estimate:s.unit!==null&&s.mode==="auto"?money(actual*s.unit):null,remain:target>0?Math.max(0,target-actual):null,progress:ratio(actual,target),balance:budget-spent,execution:ratio(spent,budget)};
+ }
+ function updateMode(i){const s=states[i],el=cells[i];el.pu.disabled=s.mode==="fixed";el.pu.value=s.unit===null?"":String(s.unit);el.mode.value=s.mode;}
+ function render(){
+  for(let i=0;i<rows.length;i++){
+   const x=stats(i),el=cells[i];el.est.textContent=num(x.estimate,0);el.remain.textContent=num(x.remain,3);el.progress.textContent=pct(x.progress);el.balance.textContent=num(x.balance,0);el.balance.classList.toggle("cal-negative",x.balance<0);el.execution.textContent=pct(x.execution);
+  }
+ }
+ function totals(){
+  const x=rows.map((_,i)=>stats(i)),sum=k=>x.reduce((a,v)=>a+v[k],0);
+  const planned=sum("budget"),spent=sum("spent"),envelope=ref(),base=finite(params.base)&&finite(params.fx)?money(params.base*params.fx):null;
+  const known=x.filter(v=>v.estimate!==null),est=known.length?known.reduce((a,v)=>a+v.estimate,0):null;
+  const values={base:fcfa(base),increase:base!==null&&envelope!==null?fcfa(envelope-base):"—",envelope:fcfa(envelope),usd:envelope!==null&&params.fx>0?num(envelope/params.fx,2)+" USD":"—",planned:fcfa(planned),variance:envelope===null?"—":fcfa(envelope-planned),spent:fcfa(spent),balance:fcfa(planned-spent),execution:pct(ratio(spent,planned)),estimate:fcfa(est)};
+  for(const [k,v] of Object.entries(values))tiles[k].textContent=v;
+  tiles.variance.parentElement.classList.toggle("warn",envelope!==null&&planned>envelope);tiles.balance.parentElement.classList.toggle("warn",spent>planned);
+  document.getElementById("ptaTotalFCFA").textContent=num(planned,0);document.getElementById("ptaSpentFCFA").textContent=num(spent,0);
+  document.getElementById("cal-foot-est").textContent=num(est,0);document.getElementById("cal-foot-balance").textContent=num(planned-spent,0);document.getElementById("cal-foot-exec").textContent=pct(ratio(spent,planned));
+  const text="Budget total saisi : "+fcfa(planned)+" · "+(envelope===null?"Enveloppe de référence non renseignée.":planned===envelope?"Conforme à l’enveloppe de référence.":(planned>envelope?"Dépassement de ":"Disponible à répartir : ")+fcfa(Math.abs(envelope-planned)))+" · "+known.length+"/"+rows.length+" postes avec coût réalisé estimable.";
+  const notice=document.getElementById("ptaBudgetTotal");notice.textContent=text;notice.style.borderLeft="5px solid "+(envelope!==null&&planned>envelope?"#a9382c":"#17654d");
+ }
+ function refresh(){render();totals();metrics()}
+ function onEdit(inp,i,field,apply){
+  const get=()=>field==="pu"?states[i].unit:rows[i][field];
+  inp.addEventListener("input",()=>{
+   const blank=inp.value===""&&!inp.validity.badInput;
+   // Empty numeric cells are treated as zero; an empty PU is unspecified.
+   const n=blank?(field==="pu"?null:0):inp.valueAsNumber;
+   if((n!==null&&(!finite(n)||n<0))||(!blank&&!inp.checkValidity())||!apply(n)){
+    inp.setAttribute("aria-invalid","true");showStatus("Valeur invalide ou hors limites. La dernière valeur valide est conservée.");return
+   }
+   inp.removeAttribute("aria-invalid");refresh();persist();
+  });
+  inp.addEventListener("change",()=>{let v=get();inp.value=v===null?"":String(v);inp.removeAttribute("aria-invalid")});
+ }
+ rows.forEach((r,i)=>{
+  const s=states[i],tr=make("tr"),label=String(r[0]),el={};cells.push(el);
+  tr.append(make("td",label),make("td",r[1]||"—"));
+  function numeric(k,id,desc,step){const td=make("td"),input=inputNumber(label+" — "+desc,r[k],step);input.id="cal-"+id+"-"+i;td.append(input);tr.append(td);el[id]=input;return input}
+  const target=numeric(2,"target","Cible","any"),actual=numeric(3,"actual","Réalisé","any");
+  const md=make("td"),mode=make("select");mode.id="cal-mode-"+i;mode.setAttribute("aria-label",label+" — Mode budget");
+  mode.add(new Option("Quantité × PU","auto"));mode.add(new Option("Forfait","fixed"));md.append(mode);tr.append(md);el.mode=mode;
+  const pd=make("td"),pu=inputNumber(label+" — Prix unitaire",s.unit);pu.id="cal-pu-"+i;pd.append(pu);tr.append(pd);el.pu=pu;
+  const budget=numeric(4,"budget","Budget prévisionnel (FCFA)","1"),spent=numeric(5,"spent","Dépenses réelles (FCFA)","1");
+  for(const name of ["est","remain","progress","balance","execution"]){const td=make("td","—","cal-out");td.id="cal-"+name+"-"+i;tr.append(td);el[name]=td}
+  body.append(tr);updateMode(i);
+  onEdit(target,i,2,n=>{
+   if(s.mode==="auto"&&s.unit!==null){const b=money(n*s.unit);if(b===null)return false;r[4]=b;budget.value=String(b)}
+   r[2]=n;return true
+  });
+  onEdit(actual,i,3,n=>{if(s.mode==="auto"&&s.unit!==null&&money(n*s.unit)===null)return false;r[3]=n;return true});
+  onEdit(pu,i,"pu",n=>{
+   const b=n===null?null:money(Number(r[2])*n);if(n!==null&&(b===null||money(Number(r[3])*n)===null))return false;
+   s.unit=n;if(n!==null){r[4]=b;budget.value=String(b)}return true
+  });
+  onEdit(budget,i,4,n=>{
+   const b=money(n);if(b===null)return false;
+   if(s.mode==="auto"&&Number(r[2])>0){s.unit=b/Number(r[2]);pu.value=String(s.unit)}
+   else if(s.mode==="auto"&&Number(r[2])===0){s.mode="fixed";s.unit=null;updateMode(i)}
+   r[4]=b;return true
+  });
+  onEdit(spent,i,5,n=>{const a=money(n);if(a===null)return false;r[5]=a;return true});
+  mode.addEventListener("change",()=>{
+   s.mode=mode.value;
+   if(s.mode==="auto"){s.unit=Number(r[2])>0?Number(r[4])/Number(r[2]):null}
+   updateMode(i);refresh();persist();
+  });
+ });
+ const foot=make("tr"),lab=make("th","TOTAL FINANCIER");lab.colSpan=6;foot.append(lab);
+ for(const id of ["ptaTotalFCFA","ptaSpentFCFA","cal-foot-est",null,null,"cal-foot-balance","cal-foot-exec"]){const th=make("th","—","cal-out");if(id)th.id=id;foot.append(th)}
+ table.tFoot.replaceChildren(foot);
+ rebalance.onclick=()=>{
+  const envelope=ref();if(envelope===null){showStatus("Renseignez les paramètres de l’enveloppe de référence.");return}
+  const indices=states.map((s,i)=>s.mode==="auto"&&Number(rows[i][2])>0&&Number(rows[i][4])>0?i:-1).filter(i=>i>=0);
+  const fixed=rows.reduce((a,r,i)=>a+(indices.includes(i)?0:Number(r[4])),0),available=envelope-fixed,base=indices.reduce((a,i)=>a+Number(rows[i][4]),0);
+  if(available<0||!base){showStatus("Recalibrage impossible : l’enveloppe est insuffisante ou aucun poste calculé positif.");return}
+  // Allocation by largest remainder guarantees that the integer FCFA total matches the envelope exactly.
+  const alloc=indices.map(i=>{const raw=available*Number(rows[i][4])/base;return {i,b:Math.floor(raw),frac:raw-Math.floor(raw)}});
+  let rest=available-alloc.reduce((a,x)=>a+x.b,0);alloc.sort((a,b)=>b.frac-a.frac||a.i-b.i);for(let j=0;j<rest;j++)alloc[j%alloc.length].b++;
+  if(alloc.some(({i,b})=>money(Number(rows[i][3])*b/Number(rows[i][2]))===null)){showStatus("Recalibrage hors limites : vérifiez les quantités.");return}
+  alloc.forEach(({i,b})=>{rows[i][4]=b;states[i].unit=b/Number(rows[i][2]);cells[i].budget.value=String(b);updateMode(i)});
+  refresh();persist();showStatus("Budgets recalibrés sur l’enveloppe de référence et enregistrés sur cet appareil.");
+ };
+ document.getElementById("save").onclick=persist;
+ // Preserve the existing six-column JSON for compatibility; a separate export includes all calculations.
+ const full=make("button","Exporter JSON complet");full.type="button";document.getElementById("export").after(full);
+ full.onclick=()=>download("PTA2027_calibre.json",JSON.stringify({format:"EcoMineAI-PTA2027",version:1,params,referenceFCFA:ref(),lines:rows.map((r,i)=>({programme:r[0],unite:r[1],...states[i],...stats(i)}))},null,2),"application/json");
+ document.getElementById("csv").onclick=()=>{
+  const csvCell=v=>{let t=v===null||v===undefined?"":typeof v==="number"?String(v).replace(".",","):String(v);if(typeof v==="string"&&/^[=+@\-\t\r]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'};
+  const data=[heads,...rows.map((r,i)=>{let v=stats(i),s=states[i];return [r[0],r[1],v.target,v.actual,s.mode==="auto"?"Quantité × PU":"Forfait",s.mode==="auto"?s.unit:null,v.budget,v.spent,v.estimate,v.remain,v.progress,v.balance,v.execution]})];
+  download("PTA2027_calibre.csv","\uFEFF"+data.map(r=>r.map(csvCell).join(";")).join("\r\n"),"text/csv;charset=utf-8");
+ };
+ // Original page navigation can still call the totals routine, now using the calibrated reference.
+ ptaTotals=totals;
+ refresh();
+}
 function mount(root){root.classList.add("annual-2026");const view=views[root.dataset.annualView]||views.dashboard;let pack=null;const title=$("h2","",view.name),sub=$("p","annual-sub","Réhabilitation, pépinières, biodiversité, Bushfire, PTA et exécution financière — indépendant des registres terrain et de leurs filtres."),status=$("p","annual-status","Bilan 2026 publié et protégé — ouvrez-le avec votre clé.");status.setAttribute("role","status");const controls=$("div","annual-controls"),file=$("input","annual-file");file.type="file";file.accept=".json,application/json";file.id=root.id+"-file";const fileLabel=$("label","annual-file-label","Importer le bilan 2026");fileLabel.htmlFor=file.id;fileLabel.append(file);const paste=button("Coller le bilan","annual-secondary"),exportBtn=button("Exporter le bilan JSON","annual-secondary"),csvBtn=button("Exporter toutes les données CSV","annual-secondary"),printBtn=button("Imprimer le bilan / PDF","annual-secondary");const clearBtn=button("Retirer de cet appareil","annual-secondary");exportBtn.hidden=csvBtn.hidden=printBtn.hidden=clearBtn.hidden=true;controls.append(fileLabel,paste,exportBtn,csvBtn,printBtn,clearBtn);const pasteBox=$("div","annual-paste");pasteBox.hidden=true;const label=$("label","","Contenu JSON du bilan privé");const input=$("textarea");input.id=root.id+"-json";input.placeholder="Collez ici le contenu du fichier JSON";input.spellcheck=false;label.htmlFor=input.id;const load=button("Importer les données","");pasteBox.append(label,input,load);const content=$("div","annual-body");const privacy=$("p","annual-privacy","Le bilan en ligne est chiffré. La clé est utilisée uniquement dans votre navigateur ; si vous mémorisez le bilan, les résultats sont conservés localement en clair dans ce navigateur. Évitez cette option sur un appareil partagé. Les registres terrain ne sont pas modifiés.");const keyPanel=$("section","annual-key-panel");const keyHeading=$("h3","","Bilan documentaire publié — accès privé"),keyHelp=$("p","","Ouvrez la publication avec votre clé EcoMine AI 2026. Choisissez son fichier texte ou collez votre code privé.");
  const keyRow=$("div","annual-key-row"),keyField=$("label","annual-key-field","Clé privée 2026"),keyInput=$("input");keyInput.type="password";keyInput.autocomplete="off";keyInput.spellcheck=false;keyInput.placeholder="EM26-…";keyField.append(keyInput);
  const keyActions=$("div","annual-controls"),keyFile=$("input","annual-file");keyFile.type="file";keyFile.accept=".txt,text/plain";keyFile.id=root.id+"-keyfile";const keyFileLabel=$("label","annual-file-label","Choisir le fichier de clé");keyFileLabel.htmlFor=keyFile.id;keyFileLabel.append(keyFile);
@@ -195,7 +358,7 @@ try{
  const raw=await crypto.subtle.decrypt({name:"AES-GCM",iv:buf.slice(0,12),additionalData:new TextEncoder().encode("EcoMineAI-Executive-v1")},k,buf.subarray(12));
  const html=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
  if(id!==session)return;
- const frame=document.createElement("iframe");frame.title="Executive 360°";frame.srcdoc=html.replace("</style>","body{background:#f3f5ef;font-family:system-ui,sans-serif}aside{background:linear-gradient(155deg,#082c26,#174f40)}aside h2{color:#dcef9f;letter-spacing:-1px}aside button{border-radius:12px}main h1{letter-spacing:-.045em}main .card,main article{border-radius:19px;box-shadow:0 8px 28px #122e240a}main button{border-radius:11px}@media(max-width:760px){aside{position:static!important;width:100%!important}main{margin:0!important;padding:12px!important}section{overflow:auto}img{max-width:100%}}</style>");pane.querySelector("iframe")?.remove();pane.append(frame);full.hidden=!document.fullscreenEnabled;msg.textContent="Espace ouvert • Le verrouillage conserve le bilan mémorisé et les modifications du PTA enregistrées sur cet appareil.";library.hidden=true;
+ const frame=document.createElement("iframe");frame.title="Executive 360°";frame.srcdoc=html.replace("</style>","body{background:#f3f5ef;font-family:system-ui,sans-serif}aside{background:linear-gradient(155deg,#082c26,#174f40)}aside h2{color:#dcef9f;letter-spacing:-1px}aside button{border-radius:12px}main h1{letter-spacing:-.045em}main .card,main article{border-radius:19px;box-shadow:0 8px 28px #122e240a}main button{border-radius:11px}@media(max-width:760px){aside{position:static!important;width:100%!important}main{margin:0!important;padding:12px!important}section{overflow:auto}img{max-width:100%}}</style>");const ptaDirect=new URLSearchParams(location.search).get("module")==="pta2027";if(ptaDirect)frame.addEventListener("load",()=>{if(id===session){frame.contentDocument?.querySelector('[data-page="pta"]')?.click();pane.scrollIntoView({block:"start"})}},{once:true});frame.srcdoc=frame.srcdoc.replace(/<\/html>\s*$/i,()=>"<script>("+installPtaCalibration.toString()+")();<"+"/script></html>");pane.querySelector("iframe")?.remove();pane.append(frame);full.hidden=!document.fullscreenEnabled;msg.textContent="Espace ouvert • Le verrouillage conserve le bilan mémorisé et les modifications du PTA enregistrées sur cet appareil.";library.hidden=true;
 }catch{if(id===session){msg.textContent="Bibliothèque indisponible. Les registres restent accessibles.";library.hidden=false}}
 finally{library.disabled=false}
 };
