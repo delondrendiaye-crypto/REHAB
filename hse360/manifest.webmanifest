@@ -1,6 +1,6 @@
 {
   "id": "./",
-  "name": "HSE 360 – REHAB Weekly Performance",
+  "name": "HSE 360 – Weekly Performance Tracker",
   "short_name": "HSE 360",
   "lang": "fr",
   "start_url": "./",
@@ -27,5 +27,6 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "description": "Application indépendante de reporting hebdomadaire HSE : Environment, ERT, Safety et Clinic."
 }
