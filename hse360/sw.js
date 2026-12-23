@@ -1,6 +1,6 @@
 'use strict';
-const CACHE='rehab-hse360-pwa-v7',scope=new URL(self.registration.scope);
-const required=['','index.html','manifest.webmanifest','icon-192.png','icon-512.png','cloud-config.js','cloud-client.js','cloud-ui.js','sync-core.js','sync-app.js'];
+const CACHE='rehab-hse360-pwa-v8',scope=new URL(self.registration.scope);
+const required=['','index.html','manifest.webmanifest','hse360-shield.svg','icon-192.png','icon-512.png','cloud-config.js','cloud-client.js','cloud-ui.js','sync-core.js','sync-app.js'];
 const optional=['icon.svg','qr.svg','icon-maskable.png','qr.png','hse360-hors-ligne.html','rappel-hse.ics','HSE360-REHAB.url','setup.sql'];
 const canonical=x=>new URL(x,scope).href;
 const urls=new Set([...required,...optional].map(canonical));
