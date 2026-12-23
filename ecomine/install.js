@@ -20,6 +20,7 @@ function render(){
  if(status)status.textContent=standalone()?"EcoMine AI est ouvert en mode application.":message||(promptEvent?"Prêt à installer avec votre navigateur.":"Si aucune fenêtre d’installation n’apparaît, suivez les étapes de votre appareil.");
  const worker=$("ecomineWorkerStatus");
  if(worker)worker.textContent=swState;
+ const direct=$("ecomineDirectInstall");if(direct)direct.textContent=promptEvent?"Installer EcoMine AI":"Installer / télécharger →";
  const compact=$("ecomineCompactInstall");
  if(compact){compact.hidden=installed;compact.style.display=installed?"none":"flex";}
 }
@@ -39,7 +40,7 @@ async function install(){
 }
 async function register(){
  if(!("serviceWorker" in navigator)||!window.isSecureContext){swState="Cache hors connexion indisponible dans ce navigateur.";render();return}
- try{let reg=await navigator.serviceWorker.register(new URL("sw.js",root).href,{scope:root.pathname});swState=reg.active?"Service worker actif.":"Préparation des ressources locales…";render();navigator.serviceWorker.ready.then(()=>{swState="Service worker actif. Les ressources locales déjà mises en cache sont réutilisables hors connexion.";render()}).catch(()=>{});}
+ try{let reg=await navigator.serviceWorker.register(new URL("sw.js",root).href,{scope:root.pathname,updateViaCache:"none"});swState=reg.active?"Service worker actif.":"Préparation des ressources locales…";render();navigator.serviceWorker.ready.then(()=>{swState="Service worker actif. Les ressources locales déjà mises en cache sont réutilisables hors connexion.";render()}).catch(()=>{});}
  catch(e){swState="Cache hors connexion indisponible. L’utilisation en ligne reste possible.";render()}
 }
 async function copyLink(){
@@ -58,7 +59,7 @@ function init(){
   const target=document.querySelector("main")||document.body;
   const box=document.createElement("div");box.id="ecomineCompactInstall";box.style.cssText="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 20px;padding:14px 16px;border:1px solid #c4d6ca;background:#f5faf5;border-radius:12px;color:#103b34";
   const text=document.createElement("span");text.textContent="EcoMine AI sur ordinateur, tablette et smartphone";
-  const a=document.createElement("a");a.href=installURL.href;a.textContent="Installer / télécharger →";a.style.cssText="display:inline-block;background:#17654d;color:#fff;padding:10px 14px;border-radius:8px;text-decoration:none;font-weight:700";box.append(text,a);target.prepend(box);
+  const a=document.createElement("a");a.href=installURL.href;a.textContent=promptEvent?"Installer EcoMine AI":"Installer / télécharger →";a.id="ecomineDirectInstall";a.addEventListener("click",async e=>{if(!promptEvent)return;e.preventDefault();await install()});a.style.cssText="display:inline-block;background:#17654d;color:#fff;padding:10px 14px;border-radius:8px;text-decoration:none;font-weight:700";box.append(text,a);target.prepend(box);
  }
  render();register();
 }if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
