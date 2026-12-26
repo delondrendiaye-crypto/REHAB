@@ -43,3 +43,6 @@ Le dépôt public ne contient aucune donnée HSE réelle ni aucun mot de passe. 
 
 ## Version 5.5 — Clinic / Malaria
 Import automatique du bulletin Malaria (Daily, Viga, Non resident, Resident, WTD, MTD, YTD et ventilations Operations/Exploration ; `:` ou `=`). Les valeurs à date ne sont pas additionnées ; chaque semaine conserve le dernier bulletin daté. Les corrections de la même date sont possibles, les bulletins antérieurs ne remplacent pas un bulletin plus récent. Contrôle des ventilations et date ambiguë à confirmer. Date du dernier bulletin dans le formulaire, la lecture, les exports TXT/CSV et la sauvegarde JSON. Aucune donnée nominative.
+
+## Version 5.6 — Historique Malaria journalier
+Chaque bulletin est stocké par date dans la semaine ISO, y compris les imports hors ordre chronologique. Un bulletin de la même date corrige seulement ce jour. Le plus récent alimente les cartes de synthèse, les cumuls ne sont pas additionnés. Les anciens bulletins V5.5 datés migrent automatiquement en première entrée. Historique consultable dans le formulaire, l’aperçu, les rapports et exports CSV/TXT (PDF : tableau récapitulatif). Aucun changement de clé de stockage.
