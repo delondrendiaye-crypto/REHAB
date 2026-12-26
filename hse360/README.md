@@ -46,3 +46,6 @@ Import automatique du bulletin Malaria (Daily, Viga, Non resident, Resident, WTD
 
 ## Version 5.6 — Historique Malaria journalier
 Chaque bulletin est stocké par date dans la semaine ISO, y compris les imports hors ordre chronologique. Un bulletin de la même date corrige seulement ce jour. Le plus récent alimente les cartes de synthèse, les cumuls ne sont pas additionnés. Les anciens bulletins V5.5 datés migrent automatiquement en première entrée. Historique consultable dans le formulaire, l’aperçu, les rapports et exports CSV/TXT (PDF : tableau récapitulatif). Aucun changement de clé de stockage.
+
+## Version 5.7 — Clinic catégories et qualité des cumuls
+HME HV et MDS en plus de Viga dans le bulletin journalier. Contrôles non bloquants de la ventilation journalière, des baisses de cumul sur une même période et du MTD supérieur au WTD lorsque le mois commence pendant la semaine ISO. Valeurs d'origine conservées ; alertes dans la lecture et les exports CSV/TXT. Les données manquantes ne sont pas converties en zéros.
