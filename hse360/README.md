@@ -34,3 +34,9 @@ Le dépôt public ne contient aucune donnée HSE réelle ni aucun mot de passe. 
 - Les nouveaux rapports construits à partir de messages journaliers conservent le détail des contributions par date. La correction d’une journée recalcule les activités, Leading Indicators et absences, sans doubler les autres jours. Si un ancien rapport ne possède pas ce détail ou a été corrigé manuellement, la correction automatique n’est pas proposée comme sûre : conserver les chiffres et les corriger manuellement. Les indicateurs spécifiques restent actualisés sans addition.
 - Vérifier l’application affiche l’état du stockage, du réseau, de l’import, du cache et du compte cloud. Vérifier la mise à jour recharge l’application en ligne après confirmation si une saisie est en cours. Le service worker ne met en cache que les ressources statiques et conserve l’ancienne version tant qu’une nouvelle version complète n’a pas été téléchargée.
 - Les erreurs de stockage ne sont plus signalées comme des succès lors de la restauration, de la suppression ou de l’enregistrement d’une action. La configuration du cloud privé reste indispensable pour synchroniser les appareils.
+
+## Version 5.4 — tableau de pilotage hebdomadaire
+- Historique interactif de huit semaines (transmis complet/partiel, brouillon, en attente). Les semaines sans données restent distinctes de valeurs nulles.
+- Matrice de complétude des champs explicitement renseignés, avec accès direct aux quatre rapports ; le statut complet reste une validation déclarative.
+- Actions ouvertes et échéances dépassées à la fin de la semaine sélectionnée, selon les statuts actuels et la date de création.
+- Accès directs à WhatsApp, PDF, sauvegarde et diagnostic, bouton semaine actuelle ; design responsive pour l’interface web et le fichier autonome hors ligne. Aucun changement du stockage ou du schéma des rapports.
