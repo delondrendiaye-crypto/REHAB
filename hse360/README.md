@@ -40,3 +40,6 @@ Le dépôt public ne contient aucune donnée HSE réelle ni aucun mot de passe. 
 - Matrice de complétude des champs explicitement renseignés, avec accès direct aux quatre rapports ; le statut complet reste une validation déclarative.
 - Actions ouvertes et échéances dépassées à la fin de la semaine sélectionnée, selon les statuts actuels et la date de création.
 - Accès directs à WhatsApp, PDF, sauvegarde et diagnostic, bouton semaine actuelle ; design responsive pour l’interface web et le fichier autonome hors ligne. Aucun changement du stockage ou du schéma des rapports.
+
+## Version 5.5 — Clinic / Malaria
+Import automatique du bulletin Malaria (Daily, Viga, Non resident, Resident, WTD, MTD, YTD et ventilations Operations/Exploration ; `:` ou `=`). Les valeurs à date ne sont pas additionnées ; chaque semaine conserve le dernier bulletin daté. Les corrections de la même date sont possibles, les bulletins antérieurs ne remplacent pas un bulletin plus récent. Contrôle des ventilations et date ambiguë à confirmer. Date du dernier bulletin dans le formulaire, la lecture, les exports TXT/CSV et la sauvegarde JSON. Aucune donnée nominative.
