@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102f28"><title>Lire Le Portrait Vivant — REHAB</title><script src="edition.js" defer></script><style>body{margin:0;background:#102f28;color:#faf6eb;font:16px/1.5 system-ui,sans-serif;min-height:100vh;display:grid;place-items:center}main{text-align:center;width:min(520px,88%);padding:24px}img{width:min(180px,50%);height:auto;border:1px solid #d9b879}h1{font:700 36px Georgia,serif;color:#f6e4bb}progress{display:block;width:100%;accent-color:#d9b879}a,button{color:#102f28;background:#d9b879;padding:11px 18px;border:0;border-radius:5px;font:700 14px system-ui;text-decoration:none;display:inline-block;margin:12px 5px;cursor:pointer}button[hidden]{display:none}</style></head>
+<body><main><img src="couverture.jpg" width="1191" height="1684" alt=""><h1>Le Portrait Vivant</h1><p id="status" role="status" aria-live="polite">Ouverture du livre…</p><progress id="bar" max="1" value="0" aria-label="Chargement"></progress><button id="retry" hidden>Réessayer</button><a href="./">Retour à la présentation</a></main>
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+ const status=document.getElementById("status"),bar=document.getElementById("bar"),retry=document.getElementById("retry");
+ async function openBook(){retry.hidden=true;bar.value=0;status.textContent="Chargement de l’édition complète…";
+ try{
+  const {data}=await Edition.load("html",p=>{bar.value=p;status.textContent="Chargement : "+Math.floor(p*100)+" %"});
+  const html=new TextDecoder("utf-8",{fatal:true}).decode(data);
+  if(!/^<!DOCTYPE html>/i.test(html))throw Error("Le document est invalide.");
+  document.open();document.write(html);document.close();
+ }catch(e){status.textContent="Le livre n’a pas pu être chargé. Vérifiez votre connexion.";retry.hidden=false;}
+ }
+ retry.onclick=openBook;openBook();
+});
+</script></body></html>

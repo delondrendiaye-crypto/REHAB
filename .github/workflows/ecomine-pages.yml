@@ -44,6 +44,8 @@ jobs:
           git archive HEAD | tar -x -C _site
           rm -rf _site/.github
           touch _site/.nojekyll
+          python3 portrait-vivant/assemble.py _site/portrait-vivant
+          rm -rf _site/portrait-vivant/edition
           du -sh _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

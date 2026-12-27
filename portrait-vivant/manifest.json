@@ -1,0 +1,98 @@
+{
+  "pdf": {
+    "name": "Le_Portrait_Vivant_Edition_Finale.pdf",
+    "mime": "application/pdf",
+    "size": 28819355,
+    "sha256": "bb1ff6b3ed53b27099a3279d41ad38fb8ce49a8968fd2676196463926e5ab9de",
+    "parts": [
+      {
+        "path": "edition/pdf-00.part",
+        "size": 3000000
+      },
+      {
+        "path": "edition/pdf-01.part",
+        "size": 3000000
+      },
+      {
+        "path": "edition/pdf-02.part",
+        "size": 3000000
+      },
+      {
+        "path": "edition/pdf-03.part",
+        "size": 3000000
+      },
+      {
+        "path": "edition/pdf-04.part",
+        "size": 3000000
+      },
+      {
+        "path": "edition/pdf-05.part",
+        "size": 3000000
+      },
+      {
+        "path": "edition/pdf-06.part",
+        "size": 3000000
+      },
+      {
+        "path": "edition/pdf-07.part",
+        "size": 3000000
+      },
+      {
+        "path": "edition/pdf-08.part",
+        "size": 3000000
+      },
+      {
+        "path": "edition/pdf-09.part",
+        "size": 1819355
+      }
+    ]
+  },
+  "html": {
+    "name": "Le_Portrait_Vivant_Edition_Finale.html",
+    "mime": "text/html;charset=utf-8",
+    "size": 27470591,
+    "sha256": "b6672e4c6c31034944056b3cefa46ab10822ea9499b23409cdedd3cd222fa23f",
+    "parts": [
+      {
+        "path": "edition/html-00.part",
+        "size": 3000000
+      },
+      {
+        "path": "edition/html-01.part",
+        "size": 3000000
+      },
+      {
+        "path": "edition/html-02.part",
+        "size": 3000000
+      },
+      {
+        "path": "edition/html-03.part",
+        "size": 3000000
+      },
+      {
+        "path": "edition/html-04.part",
+        "size": 3000000
+      },
+      {
+        "path": "edition/html-05.part",
+        "size": 3000000
+      },
+      {
+        "path": "edition/html-06.part",
+        "size": 3000000
+      },
+      {
+        "path": "edition/html-07.part",
+        "size": 3000000
+      },
+      {
+        "path": "edition/html-08.part",
+        "size": 3000000
+      },
+      {
+        "path": "edition/html-09.part",
+        "size": 470591
+      }
+    ]
+  }
+}
