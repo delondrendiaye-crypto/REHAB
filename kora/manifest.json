@@ -1,0 +1,86 @@
+{
+  "pdf": {
+    "name": "KORA_V25_Grand_Prestige.pdf",
+    "mime": "application/pdf",
+    "size": 56022046,
+    "sha256": "366023036f7f6682f1b6e3ac06c0ec6299437b66379172b5e4fc3605ffd327cd",
+    "parts": [
+      {
+        "path": "edition/pdf-00.part",
+        "size": 3000000
+      },
+      {
+        "path": "edition/pdf-01.part",
+        "size": 3000000
+      },
+      {
+        "path": "edition/pdf-02.part",
+        "size": 3000000
+      },
+      {
+        "path": "edition/pdf-03.part",
+        "size": 3000000
+      },
+      {
+        "path": "edition/pdf-04.part",
+        "size": 3000000
+      },
+      {
+        "path": "edition/pdf-05.part",
+        "size": 3000000
+      },
+      {
+        "path": "edition/pdf-06.part",
+        "size": 3000000
+      },
+      {
+        "path": "edition/pdf-07.part",
+        "size": 3000000
+      },
+      {
+        "path": "edition/pdf-08.part",
+        "size": 3000000
+      },
+      {
+        "path": "edition/pdf-09.part",
+        "size": 3000000
+      },
+      {
+        "path": "edition/pdf-10.part",
+        "size": 3000000
+      },
+      {
+        "path": "edition/pdf-11.part",
+        "size": 3000000
+      },
+      {
+        "path": "edition/pdf-12.part",
+        "size": 3000000
+      },
+      {
+        "path": "edition/pdf-13.part",
+        "size": 3000000
+      },
+      {
+        "path": "edition/pdf-14.part",
+        "size": 3000000
+      },
+      {
+        "path": "edition/pdf-15.part",
+        "size": 3000000
+      },
+      {
+        "path": "edition/pdf-16.part",
+        "size": 3000000
+      },
+      {
+        "path": "edition/pdf-17.part",
+        "size": 3000000
+      },
+      {
+        "path": "edition/pdf-18.part",
+        "size": 2022046
+      }
+    ]
+  }
+}

@@ -46,6 +46,8 @@ jobs:
           touch _site/.nojekyll
           python3 portrait-vivant/assemble.py _site/portrait-vivant
           rm -rf _site/portrait-vivant/edition
+          python3 kora/assemble.py _site/kora
+          rm -rf _site/kora/edition
           du -sh _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
