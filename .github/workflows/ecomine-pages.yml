@@ -47,10 +47,8 @@ jobs:
           python3 portrait-vivant/assemble.py _site/portrait-vivant
           rm -rf _site/portrait-vivant/edition
           python3 kora/assemble.py _site/kora
-          python3 -m zipfile -e _site/kora/reader.zip _site/kora
           test "$(find _site/kora/pages -maxdepth 1 -type f -name '*.jpg' | wc -l)" -eq 244
           test -s _site/kora/pages/001.jpg && test -s _site/kora/pages/244.jpg
-          rm -f _site/kora/reader.zip
           rm -rf _site/kora/edition
           du -sh _site
       - uses: actions/configure-pages@v5
