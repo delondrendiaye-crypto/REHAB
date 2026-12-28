@@ -50,6 +50,9 @@ jobs:
           test "$(find _site/kora/pages -maxdepth 1 -type f -name '*.jpg' | wc -l)" -eq 244
           test -s _site/kora/pages/001.jpg && test -s _site/kora/pages/244.jpg
           rm -rf _site/kora/edition
+          cat _site/sofia-2026/pdf-parts/*.part > _site/sofia-2026/REHA_Sofia_2026.pdf
+          echo "4d72453691b544290fbc64e98ad67546c738151f900d7c721e9575d3c6d354f3  _site/sofia-2026/REHA_Sofia_2026.pdf" | sha256sum -c -
+          rm -rf _site/sofia-2026/pdf-parts
           du -sh _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
@@ -88,5 +91,16 @@ jobs:
               exit 0
             fi
             sleep 15
+          done
+          exit 1
+      - name: Verify published Sofia PDF
+        run: |
+          base="https://delondrendiaye-crypto.github.io/REHAB/sofia-2026"
+          for attempt in $(seq 1 10); do
+            if curl -fsSL --max-time 30 "$base/REHA_Sofia_2026.pdf?verify=$GITHUB_RUN_ID-$attempt" -o "$RUNNER_TEMP/REHA_Sofia_2026.pdf" && echo "4d72453691b544290fbc64e98ad67546c738151f900d7c721e9575d3c6d354f3  $RUNNER_TEMP/REHA_Sofia_2026.pdf" | sha256sum -c -; then
+              echo "Verified downloadable Sofia PDF"
+              exit 0
+            fi
+            sleep 10
           done
           exit 1
