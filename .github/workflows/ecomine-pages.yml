@@ -53,9 +53,8 @@ jobs:
           test "$(find _site/sofia-2026/pages -maxdepth 1 -type f -name '*.jpg' | wc -l)" -eq 23
           test -s _site/sofia-2026/pages/23.jpg
           node --check _site/sofia-2026/reader-data.js
-          cat _site/sofia-2026/pdf-parts/*.part > _site/sofia-2026/REHA_Sofia_2026.pdf
+          test -s _site/sofia-2026/REHA_Sofia_2026.pdf
           echo "efcc9363b6348ba213ea0aceec9f0e653af8255b591d0311f2efa2bd03d9b131  _site/sofia-2026/REHA_Sofia_2026.pdf" | sha256sum -c -
-          rm -rf _site/sofia-2026/pdf-parts
           du -sh _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
