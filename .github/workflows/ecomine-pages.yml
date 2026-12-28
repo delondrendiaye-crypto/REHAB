@@ -53,8 +53,9 @@ jobs:
           test "$(find _site/sofia-2026/pages -maxdepth 1 -type f -name '*.jpg' | wc -l)" -eq 23
           test -s _site/sofia-2026/pages/23.jpg
           node --check _site/sofia-2026/reader-data.js
-          test -s _site/sofia-2026/REHA_Sofia_2026.pdf
-          echo "8dc581dd4e9b6acb378ae65184bf9ee410b00a14ab9c3a82b8b0400142782684  _site/sofia-2026/REHA_Sofia_2026.pdf" | sha256sum -c -
+          test -s _site/sofia-2026/Rapport_Rehabilitation_Biodiversite_Bilan_Annuel_2026.pdf
+          echo "48adf024e7c5ac619f852a2e6f9762fd44adc4a6d0bf695f3067772c552cb5fc  _site/sofia-2026/Rapport_Rehabilitation_Biodiversite_Bilan_Annuel_2026.pdf" | sha256sum -c -
+          cmp _site/sofia-2026/Rapport_Rehabilitation_Biodiversite_Bilan_Annuel_2026.pdf _site/sofia-2026/REHA_Sofia_2026.pdf
           du -sh _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
@@ -95,12 +96,12 @@ jobs:
             sleep 15
           done
           exit 1
-      - name: Verify published Sofia PDF
+      - name: Verify published annual rehabilitation and biodiversity report
         run: |
           base="https://delondrendiaye-crypto.github.io/REHAB/sofia-2026"
           for attempt in $(seq 1 10); do
-            if curl -fsSL --max-time 30 "$base/REHA_Sofia_2026.pdf?verify=$GITHUB_RUN_ID-$attempt" -o "$RUNNER_TEMP/REHA_Sofia_2026.pdf" && echo "8dc581dd4e9b6acb378ae65184bf9ee410b00a14ab9c3a82b8b0400142782684  $RUNNER_TEMP/REHA_Sofia_2026.pdf" | sha256sum -c -; then
-              for name in index.html reader-data.js reader.js pages/03.jpg pages/11.jpg pages/23.jpg; do
+            if curl -fsSL --max-time 30 "$base/Rapport_Rehabilitation_Biodiversite_Bilan_Annuel_2026.pdf?verify=$GITHUB_RUN_ID-$attempt" -o "$RUNNER_TEMP/Rapport_Rehabilitation_Biodiversite_Bilan_Annuel_2026.pdf" && echo "48adf024e7c5ac619f852a2e6f9762fd44adc4a6d0bf695f3067772c552cb5fc  $RUNNER_TEMP/Rapport_Rehabilitation_Biodiversite_Bilan_Annuel_2026.pdf" | sha256sum -c -; then
+              for name in index.html reader-data.js reader.js pages/01.jpg pages/02.jpg pages/03.jpg pages/11.jpg pages/23.jpg; do
                 mkdir -p "$RUNNER_TEMP/sofia/$(dirname "$name")"
                 curl -fsSL --max-time 30 "$base/$name?verify=$GITHUB_RUN_ID-$attempt" -o "$RUNNER_TEMP/sofia/$name" && cmp -s "sofia-2026/$name" "$RUNNER_TEMP/sofia/$name" || continue 2
               done
