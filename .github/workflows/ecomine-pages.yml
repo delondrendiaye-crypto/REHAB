@@ -54,7 +54,7 @@ jobs:
           test -s _site/sofia-2026/pages/23.jpg
           node --check _site/sofia-2026/reader-data.js
           test -s _site/sofia-2026/REHA_Sofia_2026.pdf
-          echo "efcc9363b6348ba213ea0aceec9f0e653af8255b591d0311f2efa2bd03d9b131  _site/sofia-2026/REHA_Sofia_2026.pdf" | sha256sum -c -
+          echo "1b50d6b1b5b5e4e70162904f3eeed6cd72279b654cee16267ffb0710dc44fbac  _site/sofia-2026/REHA_Sofia_2026.pdf" | sha256sum -c -
           du -sh _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
@@ -99,8 +99,8 @@ jobs:
         run: |
           base="https://delondrendiaye-crypto.github.io/REHAB/sofia-2026"
           for attempt in $(seq 1 10); do
-            if curl -fsSL --max-time 30 "$base/REHA_Sofia_2026.pdf?verify=$GITHUB_RUN_ID-$attempt" -o "$RUNNER_TEMP/REHA_Sofia_2026.pdf" && echo "efcc9363b6348ba213ea0aceec9f0e653af8255b591d0311f2efa2bd03d9b131  $RUNNER_TEMP/REHA_Sofia_2026.pdf" | sha256sum -c -; then
-              for name in index.html reader-data.js reader.js pages/03.jpg pages/23.jpg; do
+            if curl -fsSL --max-time 30 "$base/REHA_Sofia_2026.pdf?verify=$GITHUB_RUN_ID-$attempt" -o "$RUNNER_TEMP/REHA_Sofia_2026.pdf" && echo "1b50d6b1b5b5e4e70162904f3eeed6cd72279b654cee16267ffb0710dc44fbac  $RUNNER_TEMP/REHA_Sofia_2026.pdf" | sha256sum -c -; then
+              for name in index.html reader-data.js reader.js pages/03.jpg pages/11.jpg pages/23.jpg; do
                 mkdir -p "$RUNNER_TEMP/sofia/$(dirname "$name")"
                 curl -fsSL --max-time 30 "$base/$name?verify=$GITHUB_RUN_ID-$attempt" -o "$RUNNER_TEMP/sofia/$name" && cmp -s "sofia-2026/$name" "$RUNNER_TEMP/sofia/$name" || continue 2
               done
