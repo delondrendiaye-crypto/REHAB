@@ -18,7 +18,7 @@ current=n;const p=pages[n-1],ticket=++revision;
 $('counter').textContent='Double page '+n+' / '+total;
 $('prev').disabled=n===1;$('next').disabled=n===total;
 $('spread').width=p.width;$('spread').height=p.height;$('spread').alt=p.title;
-$('spread').src='pages/'+String(n).padStart(2,'0')+'.jpg?v=20261228-5';
+$('spread').src='pages/'+String(n).padStart(2,'0')+'.jpg?v=20261228-6';
 $('hotspots').replaceChildren(...p.buttons.map(b=>chapterLink(b,p)));
 $('texttitle').textContent=p.title;$('textcontent').textContent=p.text;
 $('chapterlinks').replaceChildren(...p.buttons.map(b=>{const a=document.createElement('a');a.href=href(b.target);a.textContent=b.label;a.onclick=e=>{e.preventDefault();show(b.target)};return a}));
@@ -27,7 +27,7 @@ setBookmark();$('status').textContent='';
 $('spread').onerror=()=>{if(ticket===revision)$('status').textContent='Impossible de charger cette page. Actualisez la lecture.'};
 if(historyMode==='push'&&new URLSearchParams(location.search).get('page')!==String(n))history.pushState({page:n},'',href(n));else if(historyMode==='replace')history.replaceState({page:n},'',href(n));
 if(scroll){window.scrollTo({top:0,behavior:'instant'});$('viewport').scrollLeft=0}
-for(const k of [n-1,n+1])if(valid(k)){const img=new Image();img.src='pages/'+String(k).padStart(2,'0')+'.jpg?v=20261228-5'}
+for(const k of [n-1,n+1])if(valid(k)){const img=new Image();img.src='pages/'+String(k).padStart(2,'0')+'.jpg?v=20261228-6'}
 }
 for(const p of pages){const d=document.createElement('button');d.type='button';d.className='dot';d.dataset.page=p.n;d.title='Double page '+p.n+' — '+p.title;d.setAttribute('aria-label',d.title);d.onclick=()=>show(p.n);$('dots').append(d)}
 $('prev').onclick=()=>show(current-1);$('next').onclick=()=>show(current+1);
