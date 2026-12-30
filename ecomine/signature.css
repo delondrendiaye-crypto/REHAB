@@ -104,3 +104,19 @@ body.dashboard-page>header h1{font-size:30px}
 }
 @media(prefers-reduced-motion:reduce){body.home-page #modules .entry .module{transition:none;transform:none}}
 }
+@media screen{
+body.dashboard-page>header .wrap a.head-link[href="./data.html"]{background:#0b382ef5!important;color:#fff!important;border:1px solid #ffffff99}
+body.dashboard-page>header .wrap a.head-link[href="./data.html"]:hover{background:white!important;color:#103429!important}
+body.dashboard-page>header :is(p,h1,small){text-shadow:0 2px 6px #001c16}
+}
+@media screen and (max-width:660px){
+body.home-page #modules .category-nav{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px}
+body.home-page #modules .category-nav button{grid-column:span 3;padding:0 2px;font-size:clamp(11px,3.3vw,13px);letter-spacing:-.02em}
+body.home-page #modules .category-nav button:nth-child(1),body.home-page #modules .category-nav button:nth-child(2),body.home-page #modules .category-nav button:nth-child(3){grid-column:span 4}
+body.home-page #modules .category-nav button:nth-child(5){grid-column:span 4}
+body.home-page #modules .category-nav button:nth-child(4){grid-column:span 2}
+}
+@media screen and (max-width:350px){
+body.home-page #modules .category-nav{display:flex}
+body.home-page #modules .category-nav button{padding:0 9px}
+}
