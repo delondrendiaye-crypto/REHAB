@@ -1,0 +1,22 @@
+body.fauna23{font:15px/1.5 system-ui,sans-serif;background:#f2f6f3;color:#16382e}
+body.fauna23>header{background:linear-gradient(105deg,#082d28 10%,#0c4137d9 54%,#16352240),url('./panorama.webp') center 56%/cover;color:white;padding:clamp(24px,4vw,52px) 20px}
+.fauna23 header .logo{padding:0;display:flex;border:0;border-radius:14px;overflow:hidden}
+.fauna23 header h1{color:white;letter-spacing:-.04em;line-height:1.12}.fauna23 header p{color:#efffda}
+.fauna23 main{max-width:1220px}.fauna23 .panel,.fauna23 .stat{border-radius:20px;min-width:0;box-shadow:0 8px 24px #0c383509}
+.fauna23 :is(.panel,#form,#annual-2026){scroll-margin-top:84px}
+.fauna-links,.fauna-results{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:15px 0}
+.fauna-links a{background:white;color:#123f33;border:1px solid #c9dfd5;padding:11px 15px;border-radius:13px;font-weight:650;text-decoration:none}
+.fauna-links a:first-child,.fauna-links a:hover{background:#104837;color:white}
+.fauna23 .stat{border-top:4px solid #258368}.fauna23 .stat:nth-child(2){border-color:#d88749}.fauna23 .stat:last-child{border-color:#4793a2}
+.fauna23 .panel :is(input,select,textarea){min-width:0;font-size:16px;border-radius:12px;min-height:46px}
+.fauna23 .grid2>*,.fauna23 .layout>*,.fauna23 .toolbar>*{min-width:0}
+.fauna23 .toolbar{flex-wrap:wrap}.fauna23 .toolbar input{flex:1 1 210px}
+.fauna23 button{min-height:44px;cursor:pointer;white-space:normal}.fauna23 button:disabled{opacity:.58;cursor:default}
+.fauna-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:8px}
+.fauna-results{justify-content:space-between;font-size:14px;color:#365349}
+.fauna23 .incident{border-radius:16px;border-left:4px solid #559378;overflow-wrap:anywhere}
+.fauna23 .incident[data-risk="Critique"]{border-left-color:#a83230}.fauna23 .incident[data-risk="Élevée"]{border-left-color:#c97621}
+.fauna23 :focus-visible{outline:3px solid #b77613;outline-offset:2px}
+@media(max-width:800px){.fauna23 .layout{grid-template-columns:minmax(0,1fr)}.fauna-links{display:grid;grid-template-columns:1fr 1fr;text-align:center}.fauna23 .toolbar input{flex:auto}.fauna23 main{padding-inline:12px}.fauna23 .panel{padding:15px}.fauna23 .stats{gap:8px}.fauna23 .stat{padding:12px}}
+@media print{.fauna23 :is(nav,#entryForm,#backup,#annual-2026,#eco-quick-access,.toolbar,.fauna-filters,button,main>a){display:none!important}.fauna23 .layout{display:block}.fauna23 .incident{break-inside:avoid}.fauna23 header :is(h1,p){color:black}}
+@media print{.fauna23 .stats,.fauna23 .executive-nav{display:none!important}.fauna23 #registry{box-shadow:none;border:none}.fauna23 #list{max-height:none!important;overflow:visible!important}.fauna23 #list img{max-height:160px;object-fit:contain}}

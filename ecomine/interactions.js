@@ -58,6 +58,14 @@ const launch=document.querySelector(home?".cover .launch":"body.dashboard-page>h
 if(!launch)return;
 launch.prepend(launcher);
 document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"&&!e.altKey&&!dialog.open&&!document.querySelector("dialog[open]")&&!e.target.closest("input,textarea,select,[contenteditable]")){e.preventDefault();commands()}});
+const dock=make("div","eco-dock"),jump=btn("","↑"),access=btn("","☰  Navigation");
+jump.setAttribute("aria-label","Retour en haut");jump.onclick=()=>{window.scrollTo(0,0);launcher.focus({preventScroll:true})};
+access.onclick=()=>{open("Navigation");const links=make("div","eco-jumps");
+ const sections=home?[["#modules","Modules"],["#fieldCenter","Centre opérationnel"],["#private360","Registres et indicateurs"],["#annualFold","Bilan documentaire"]]:[...document.querySelectorAll("#dashboard-navigation a")].map(a=>[a.hash,a.textContent]);
+ for(const [hash,title] of sections){const dest=$(hash.slice(1));if(!dest)continue;const a=make("a","",title);a.href=hash;a.onclick=()=>{dialog.close();if(dest.tagName==="DETAILS")dest.open=true;dest.tabIndex=-1;dest.focus({preventScroll:true});dest.scrollIntoView({block:"start"})};links.append(a)}
+ const quick=btn("eco-add","＋ Nouvelle saisie");quick.onclick=commands;content.append(quick,links);quick.focus()};
+dock.append(access,jump);document.body.append(dock);
+const onScroll=()=>{dock.hidden=scrollY<500};window.addEventListener("scroll",onScroll,{passive:true});onScroll();
 let selected=new Date(),draft="",refreshEvents=null;dialog.addEventListener("close",()=>{refreshEvents=null;draft=""});window.addEventListener("storage",e=>{if(e.key===calendar)refreshEvents?.()});
 const week=make("aside","eco-week");
 function days(date,place,cb){
@@ -76,7 +84,7 @@ function weekView(){
  week.replaceChildren();
  const title=btn("eco-week-title","Mon agenda");title.append(make("span","",fmt(selected,{month:"short",year:"numeric"})+" ↗"));title.onclick=()=>agenda(selected);week.append(title);
  days(selected,week,agenda);
- const rows=read()?.filter(e=>e.date===dateKey(selected)),b=btn("eco-summary",rows?.length?rows.length+" · "+rows[0].title:"＋  Planifier une activité");b.onclick=()=>agenda(selected);week.append(b)
+ const rows=read()?.filter(e=>e.date===dateKey(selected)),b=btn("eco-summary",rows?.length?(rows.every(r=>r.done)?"✓ Journée terminée":rows.filter(r=>!r.done).length+" à faire · "+rows.find(r=>!r.done).title):"＋  Planifier une activité");b.onclick=()=>agenda(selected);week.append(b)
 }
 function agenda(d){
  selected=day(d,0);weekView();open("Agenda terrain");
@@ -90,7 +98,14 @@ function agenda(d){
  const items=make("div","eco-events"),all=make("a","eco-all","Voir tout le calendrier →");all.href="./tools.html#tool-4";
  const render=()=>{items.replaceChildren();const rows=read()?.filter(x=>x.date===date.value);if(!rows){info.textContent="Agenda inaccessible. Vérifiez le stockage du navigateur.";add.disabled=true;return}
  if(!rows.length)items.append(make("p","eco-empty","Aucune activité prévue pour cette date."));
- rows.forEach(e=>items.append(make("p","eco-event",e.title)))};
+ rows.forEach(e=>{
+ const line=make("div","eco-event"),toggle=btn("eco-check",e.done?"✓":"○"),label=make("span","",e.title);
+ toggle.setAttribute("aria-label","Activité terminée · "+e.title);toggle.setAttribute("aria-pressed",String(!!e.done));
+ toggle.onclick=()=>{const data=read(),found=data?.filter(r=>r.date===e.date&&r.title===e.title);if(found?.length!==1){info.textContent="Activité modifiée ou en double. Vérifiez le calendrier.";render();return}
+ try{found[0].done=!e.done;localStorage.setItem(calendar,JSON.stringify(data))}catch{info.textContent="Stockage indisponible.";return}
+ render();weekView();info.textContent=e.done?"Activité à faire.":"Activité terminée.";items.querySelectorAll("button")[rows.indexOf(e)]?.focus()};
+ line.append(toggle,label);items.append(line)
+ })};
  form.append(date,name,add);content.append(make("h3","",fmt(d,{dateStyle:"full"})),items,form,info,all,make("small","eco-local","Agenda partagé avec Outils terrain sur ce navigateur uniquement."));
  form.onsubmit=e=>{e.preventDefault();const title=name.value.trim(),rows=read();if(!title||!rows){info.textContent=rows?"Saisissez une activité.":"Stockage local indisponible.";return}
  if(rows.some(x=>x.date===date.value&&clean(x.title)===clean(title))){info.textContent="Cette activité existe déjà pour cette date.";return}

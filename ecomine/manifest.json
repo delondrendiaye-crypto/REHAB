@@ -35,6 +35,10 @@
       "url": "./dashboard.html"
     },
     {
+      "name": "Saisir un incident",
+      "url": "./terrain.html#form"
+    },
+    {
       "name": "Outils terrain",
       "url": "./tools.html"
     },

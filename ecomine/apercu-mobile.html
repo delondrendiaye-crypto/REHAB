@@ -14,7 +14,7 @@ const el=id=>document.getElementById(id),frame=el('view'),device=el('device'),pa
 let wide=false;
 const params=new URLSearchParams(location.search);
 if(params.get('format')==='tablette')device.selectedIndex=2;
-if(params.get('page')==='dashboard')page.selectedIndex=1;
+const screenName=params.get('page');if([...page.options].some(o=>o.value===screenName+'.html'))page.value=screenName+'.html';
 function resize(){
  let [w,h]=device.value.split(',').map(Number);
  if(wide)[w,h]=[h,w];
@@ -24,6 +24,6 @@ function resize(){
  el('rotate').textContent=wide?'Passer en portrait':'Passer en paysage';
  el('status').textContent=w+' × '+h+' px · '+(wide?'Paysage':'Portrait')+' · '+Math.round(scale*100)+' %';
 }
-function show(){frame.src='./'+page.value+'?v=20';el('open').href=frame.src}
+function show(){frame.src='./'+page.value+'?v=23';el('open').href=frame.src}
 el('rotate').onclick=()=>{wide=!wide;resize()};device.onchange=resize;page.onchange=show;window.onresize=resize;resize();show()
 </script></html>
