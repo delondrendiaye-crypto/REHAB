@@ -8,7 +8,18 @@ const monthNames=["Jan","Fév","Mar","Avr","Mai","Juin","Juil","Aoû","Sep","Oct
 const fmt=(n,d=2)=>Number(n).toLocaleString("fr-FR",{maximumFractionDigits:d});
 function read(key){try{const v=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(v)?v:null}catch{return null}}
 function validDate(v){return typeof v==="string"&&/^\d{4}-\d{2}-\d{2}/.test(v)}
-function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open("ecomine_operations_db");r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains("records"))r.result.createObjectStore("records",{keyPath:"id",autoIncrement:true})};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.onblocked=()=>reject(Error("Base de données bloquée"))})}
+function openDB(){return new Promise((ok,no)=>{
+ const name="ecomine_operations_db",store="records";
+ function connect(v){
+ const req=v?indexedDB.open(name,v):indexedDB.open(name);
+ req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains(store))d.createObjectStore(store,{keyPath:"id",autoIncrement:true})};
+ req.onerror=()=>{if(v&&req.error?.name==="VersionError")connect();else no(req.error)};
+ req.onblocked=()=>{no(Error("Fermez les autres onglets EcoMine AI et rechargez cette page."));req.onsuccess=()=>req.result.close()};
+ req.onsuccess=()=>{const d=req.result;if(!d.objectStoreNames.contains(store)){const next=d.version+1;d.close();if(v)return no(Error("Registre indisponible."));connect(next);return}
+ d.onversionchange=()=>d.close();ok(d)}
+ }
+ connect()
+})}
 function readOperations(){return new Promise((resolve,reject)=>{const r=indexedDB.open("ecomine_operations_db");r.onupgradeneeded=()=>r.transaction.abort();r.onerror=()=>r.error?.name==="AbortError"?resolve([]):reject(r.error);r.onblocked=()=>reject(Error("Base de données bloquée"));r.onsuccess=()=>{const db=r.result;if(!db.objectStoreNames.contains("records")){db.close();resolve([]);return}const tx=db.transaction("records","readonly"),q=tx.objectStore("records").getAll();q.onsuccess=()=>{resolve(q.result||[]);db.close()};q.onerror=()=>{db.close();reject(q.error)};tx.onabort=()=>{db.close();reject(tx.error||Error("Lecture interrompue"))}}})}
 async function operation(mode,action){const db=await openDB();try{return await new Promise((resolve,reject)=>{const t=db.transaction("records",mode);const q=action(t.objectStore("records"));t.oncomplete=()=>resolve(q.result);t.onabort=t.onerror=()=>reject(t.error||Error("Transaction interrompue"))})}finally{db.close()}}
 let leafletPromise;

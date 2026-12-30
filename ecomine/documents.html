@@ -23,7 +23,18 @@
 <script>
 (()=>{"use strict";const $=id=>document.getElementById(id),DB="ecomine_documents_db",STORE="documents";let db,editId=null,newFile=null;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function open(){return new Promise((ok,no)=>{let r=indexedDB.open(DB,1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains(STORE))r.result.createObjectStore(STORE,{keyPath:"id",autoIncrement:true})};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+function open(){return new Promise((ok,no)=>{
+ const name=DB,store=STORE;
+ function connect(v){
+ const req=v?indexedDB.open(name,v):indexedDB.open(name);
+ req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains(store))d.createObjectStore(store,{keyPath:"id",autoIncrement:true})};
+ req.onerror=()=>{if(v&&req.error?.name==="VersionError")connect();else no(req.error)};
+ req.onblocked=()=>{no(Error("Fermez les autres onglets EcoMine AI et rechargez cette page."));req.onsuccess=()=>req.result.close()};
+ req.onsuccess=()=>{const d=req.result;if(!d.objectStoreNames.contains(store)){const next=d.version+1;d.close();if(v)return no(Error("Registre indisponible."));connect(next);return}
+ d.onversionchange=()=>d.close();ok(d)}
+ }
+ connect()
+})}
 function all(){return new Promise((ok,no)=>{let r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>ok(r.result||[]);r.onerror=()=>no(r.error)})}
 function write(fn){return new Promise((ok,no)=>{let t=db.transaction(STORE,"readwrite");fn(t.objectStore(STORE));t.oncomplete=ok;t.onerror=()=>no(t.error)})}
 function say(s,bad=false){$("msg").textContent=s;$("msg").style.color=bad?"#a52620":"#176b45"}
