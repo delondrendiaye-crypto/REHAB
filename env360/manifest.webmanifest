@@ -1,0 +1,23 @@
+{
+  "id": "/REHAB/env360/",
+  "name": "ENV 360 | REHAB – Environment Weekly Tracker",
+  "short_name": "ENV 360",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#154e43",
+  "background_color": "#f1f4f7",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
