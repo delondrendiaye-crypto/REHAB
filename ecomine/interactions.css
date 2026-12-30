@@ -1,0 +1,66 @@
+@media screen{
+.eco-sheet,.eco-week,.eco-sheet *,.eco-week *,.eco-views *{box-sizing:border-box}
+body .eco-new,body .eco-open{background:#d9ff94;color:#0c3527;display:inline-flex;justify-content:center;align-items:center;gap:7px;padding:11px 16px;min-height:46px;border:none;border-radius:12px;font:680 14px system-ui;cursor:pointer}
+.eco-new:before{content:"+";font-size:22px;line-height:1}body .eco-open{color:#fff;background:#0c342de8;border:1px solid #fff7}
+body .eco-new:hover{background:#edffcd}body .eco-open:hover{background:#104936}
+body.home-page .cover .launch a[hidden]{display:none!important}
+body.home-page .cover{justify-content:space-between;gap:22px;align-items:center}
+body.home-page .cover .intro{flex:1;min-width:0;width:auto}
+.eco-week{position:relative;z-index:1;flex:0 0 326px;padding:15px 17px 12px;background:linear-gradient(140deg,#0c302cef,#092b26ba);backdrop-filter:blur(15px);border-radius:21px;box-shadow:0 16px 40px #001a1529,inset 0 1px #ffffff1a;border:1px solid #ffffff45;color:white}
+.eco-week button,.eco-sheet button{cursor:pointer;background:transparent;color:inherit;font:inherit;border:0;padding:0;margin:0}
+.eco-week .eco-week-title,.eco-week .eco-summary{width:100%;text-align:left;min-height:42px;font-size:16px;font-weight:660;display:flex;align-items:center;justify-content:space-between}
+.eco-week-title span{font-size:13px;font-weight:500;color:#dafaab}
+.eco-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin:7px 0}
+.eco-days button.eco-day{display:grid;place-items:center;border-radius:13px;position:relative;padding:8px 0 14px;gap:4px;font-size:15px;line-height:1.25;min-width:0}
+.eco-days .eco-day small{font-size:11px;text-transform:uppercase;color:inherit;opacity:.85}
+.eco-days .eco-day[aria-current]{box-shadow:inset 0 0 0 1px #8db998}
+.eco-days .eco-day:hover{background:#81bf9150}
+.eco-days .eco-day[aria-pressed=true]{background:#d9ff94;color:#0b3729}
+.eco-days .eco-day.has-task:after{content:"";position:absolute;bottom:6px;height:5px;width:5px;background:currentColor;border-radius:50%}
+.eco-week .eco-summary{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-top:1px solid #ffffff3b;border-radius:0;font-size:13px;font-weight:550;color:#e5f9dd;margin-top:12px;padding-top:5px}
+.eco-week .eco-summary:hover,.eco-week .eco-week-title:hover{color:#d9ff94}
+.eco-sheet{position:fixed;inset:0;width:min(570px,94vw);max-width:94vw;max-height:88vh;max-height:88dvh;border:1px solid var(--line);padding:0;border-radius:23px;box-shadow:0 26px 100px #041a1766;background:var(--card);color:var(--text);overflow:auto;margin:auto;overscroll-behavior:contain;font:15px/1.45 system-ui}
+.eco-sheet::backdrop{background:#03211ed1;backdrop-filter:blur(5px)}
+body:has(.eco-sheet[open]){overflow:hidden}
+body .eco-sheet .eco-top{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:2;padding:20px 22px;background:#103e34;border:none;gap:8px;color:white}
+.eco-sheet .eco-top:after{display:none}
+.eco-sheet .eco-top small{color:#d9ff94;font-size:10px;font-weight:700;letter-spacing:.16em}
+body .eco-sheet h2{font-size:clamp(19px,4vw,25px);line-height:1.2;color:white;margin:4px 0;letter-spacing:-.04em}
+.eco-sheet .eco-close{color:white;border-radius:50%;background:#ffffff20;flex:0 0 44px;height:44px;font-size:24px}
+.eco-body{padding:18px 22px 24px}
+body .eco-sheet input{display:block;padding:12px;min-width:0;width:100%;min-height:48px;font:16px system-ui;background:var(--paper);color:var(--text);border:1px solid var(--line);border-radius:11px}
+.eco-sheet input::placeholder{color:var(--sub)}
+.eco-sheet .eco-results{margin-top:12px}
+.eco-results .eco-item{display:grid;grid-template-columns:39px 1fr 21px;align-items:center;gap:12px;padding:11px 5px;border-bottom:1px solid var(--line);color:var(--text);text-decoration:none}
+.eco-results .eco-item:is(:hover,:focus-visible){background:var(--paper);border-radius:10px}
+.eco-item small,.eco-local,.eco-empty{display:block;color:var(--sub);font-size:13px}
+.eco-symbol{display:grid;place-items:center;background:var(--soft);color:var(--green);height:39px;border-radius:11px;font-size:21px}
+.eco-sheet .eco-plan,.eco-sheet .eco-add,.eco-dates button{background:var(--soft);color:var(--green);border-radius:12px;min-height:44px;font-weight:650;padding:8px 13px}
+.eco-sheet .eco-plan{width:100%;text-align:left;margin-bottom:6px}
+.eco-sheet .eco-add{background:var(--green);color:var(--card)}
+.eco-dates{display:flex;align-items:center;justify-content:space-between}
+.eco-dates button:not(:nth-child(2)){width:44px;font-size:22px;line-height:1}
+.eco-events{max-height:190px;overflow:auto;margin-bottom:14px}
+.eco-events p{margin:4px 0;padding:9px;overflow-wrap:anywhere}
+.eco-events .eco-event{border-left:3px solid #5a9e55;background:var(--paper);border-radius:7px}
+.eco-sheet h3{color:var(--text);font-size:17px;text-transform:capitalize;margin:18px 0 6px}
+.eco-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px}
+.eco-form input[type=date]{grid-column:1/-1}
+.eco-info{font-weight:600;color:var(--green);font-size:14px}
+.eco-all{display:inline-block;color:var(--green);padding:9px 0;font-weight:650}
+.eco-modebar{display:flex;align-items:center;gap:10px;justify-content:space-between;margin:10px 0}
+.eco-views{display:flex;gap:3px;background:var(--soft);border-radius:12px;padding:3px}
+body.home-page #modules .eco-views button{padding:5px 11px;background:none;color:var(--sub);border:0;font-size:13px;min-height:36px;border-radius:10px;display:flex;align-items:center;gap:6px}
+.eco-views button:before{content:"⊞";font-size:18px}.eco-views button+button:before{content:"☰";font-size:15px}
+body.home-page #modules .eco-views button[aria-pressed=true]{background:var(--card);color:var(--green);font-weight:700;box-shadow:0 2px 5px #132a2212}
+body.home-page #modules.eco-list .toc{grid-template-columns:minmax(0,1fr);gap:6px}
+body.home-page #modules.eco-list .entry .module{display:grid;grid-template-columns:40px minmax(0,1fr);padding:12px 65px 12px 14px;gap:3px 12px;border-radius:14px;align-items:center}
+body.home-page #modules.eco-list .entry .num svg{width:40px;height:40px;padding:8px}
+body.home-page #modules.eco-list .entry b{margin:0;font-size:16px}
+body.home-page #modules.eco-list .entry button.pin{top:calc(50% - 22px);right:8px}
+.eco-list .entry i{display:none}
+@media(min-width:950px){body.home-page #modules.eco-list .entry .module{grid-template-columns:42px minmax(200px,33%) minmax(0,1fr)}body.home-page #modules.eco-list .entry .num{grid-row:auto}}
+@media(max-width:1120px){body.home-page .cover{padding:30px 3% 38px}.eco-week{flex-basis:290px;padding:10px}.home-page .cover .intro .launch>a,body.home-page .eco-new{font-size:13px;padding:8px}}
+@media(max-width:960px){body.home-page .cover{display:block;padding-bottom:20px}.eco-week{margin-top:20px;display:grid;grid-template-columns:minmax(150px,1fr) minmax(270px,1.4fr);gap:0 20px;align-items:center;padding:10px 18px}.eco-week .eco-days{grid-column:2;grid-row:1/3;margin:0}.eco-week .eco-summary{margin-top:0}.cover .credit{bottom:auto;top:8px;right:12px}}
+@media(max-width:660px){body.home-page .cover{padding:55px 15px 16px}.eco-week{display:block;margin-top:13px;padding:0 7px;background:#072f2e9e;border-radius:14px}.eco-week .eco-days{display:none}.eco-week .eco-week-title{width:100%;padding:0 6px;font-size:14px}.eco-week .eco-summary{margin:0;padding:0 5px;font-size:13px}.eco-sheet .eco-body{padding:12px}.eco-form{grid-template-columns:minmax(0,1fr)}.eco-modebar #searchCount{font-size:12px}body.home-page #modules .eco-views button{padding:4px 7px;min-height:41px}.eco-days{gap:1px}body.home-page .cover .launch{grid-template-columns:1fr 1fr}body.home-page .cover .launch a,body.home-page .eco-new{font-size:12px;gap:4px;padding:6px}.eco-week .eco-week-title span{font-size:12px}}
+}
