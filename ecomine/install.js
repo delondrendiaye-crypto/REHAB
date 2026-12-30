@@ -55,7 +55,7 @@ function init(){
   $("installLink").value=installURL.href;
   $("copyInstallLink").onclick=copyLink;
   if(navigator.share){$("shareInstallLink").hidden=false;$("shareInstallLink").onclick=async()=>{try{await navigator.share({title:"Installer EcoMine AI",url:installURL.href})}catch(e){if(e.name!=="AbortError")$("copyStatus").textContent="Partage indisponible ; copiez le lien."}}}
- }else{
+ }else if(!document.querySelector(".pro-top a[href='./install.html']")){
   const target=document.querySelector("main")||document.body;
   const box=document.createElement("div");box.id="ecomineCompactInstall";box.style.cssText="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 20px;padding:14px 16px;border:1px solid #c4d6ca;background:#f5faf5;border-radius:12px;color:#103b34";
   const text=document.createElement("span");text.textContent="EcoMine AI sur ordinateur, tablette et smartphone";
