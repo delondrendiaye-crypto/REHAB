@@ -1,4 +1,4 @@
-const CACHE="ecomine-ai-install-2027-r23";
+const CACHE="ecomine-ai-install-2027-r23-1";
 const CORE=["./terrain.html","./fauna.css","./apercu-mobile.html","./interactions.js","./interactions.css","./dashboard.html","./command-center.js","./accueil.html","./manifest.json","./install.html","./install.js","./icon.svg","./icon-192.png","./icon-512.png","./icon-maskable-512.png","./apple-touch-icon.png","./install-qr.png","./executive.css","./landscape.svg"];
 const OPTIONAL=["./panorama.webp","./signature.css","./eco-research.html","./eco-files.js","./report-layout.json","./annual-bilan.js","./bilan-2026-chiffre.json","./","./index.html","./operations.html","./team.html","./documents.html","./reports.html","./intelligence.html","./cloud.html","./tools.html","./gis.html","./data.html","./compliance.html","./satellite.html","./nursery.html","./hub.html","./guide.html"];
 const scope=self.registration.scope, allowed=new Set([...CORE,...OPTIONAL].map(x=>new URL(x,scope).href));
