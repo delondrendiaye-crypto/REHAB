@@ -1,0 +1,139 @@
+name: "REHAB – Rapport annuel 2026 Word"
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rehab-annual-word.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish-word:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Export haute définition (23 planches)
+        run: |
+          python -m pip install --disable-pip-version-check 'PyMuPDF==1.26.6' 'python-docx==1.2.0'
+          python - <<'PY'
+          from pathlib import Path
+          import fitz
+          from docx import Document
+          from docx.shared import Pt
+          from docx.enum.section import WD_SECTION, WD_ORIENT
+          from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_LINE_SPACING
+          from docx.oxml import OxmlElement
+          from docx.oxml.ns import qn
+          from copy import deepcopy
+          from io import BytesIO
+          
+          root=Path.cwd()
+          src=root/'sofia-2026/Rapport_Rehabilitation_Biodiversite_Bilan_Annuel_2026.pdf'
+          out=root/'sofia-2026/Rapport_Rehabilitation_Biodiversite_Bilan_Annuel_2026_Format_PDF.docx'
+          import hashlib
+          assert hashlib.sha256(src.read_bytes()).hexdigest() == '48adf024e7c5ac619f852a2e6f9762fd44adc4a6d0bf695f3067772c552cb5fc', 'PDF source changed: stop to avoid publishing a different report'
+          pdf=fitz.open(src)
+          assert len(pdf)==23
+          doc=Document()
+          titles=[
+          "Page de garde avant","Ouverture","Sommaire et introduction","Diagnostic et reprofilage",
+          "Génie écologique et zones SIG","Maki-Madina WRD","Sofia North et Sofia Main WRD",
+          "Planification, budget et pépinières","Plantations et communautés","Protection et indicateurs",
+          "Annexes cartographiques et photographiques","Programme global et pépinières",
+          "Distribution et biodiversité","Poissons","Oiseaux d’eau","Espèces envahissantes et feux",
+          "Mortalité faunique","Perturbations des terres et partenariat forestier","Dindéfelo et Ninéfécha",
+          "Budget et évaluation","Perspectives et références","Conclusion et synthèse","Quatrième de couverture"]
+          def tag(name, **kw):
+              e=OxmlElement(name)
+              for k,v in kw.items(): e.set(k,str(v))
+              return e
+          def size_section(sec,page):
+              sec.orientation=WD_ORIENT.LANDSCAPE if page.rect.width>page.rect.height else WD_ORIENT.PORTRAIT
+              sec.page_width=Pt(page.rect.width)
+              sec.page_height=Pt(page.rect.height)
+              sec.top_margin=sec.bottom_margin=sec.left_margin=sec.right_margin=Pt(0)
+              sec.header_distance=sec.footer_distance=Pt(0)
+              sec.gutter=Pt(0)
+          def anchor_full_page(inline, page):
+              anchor=tag('wp:anchor',simplePos=0,relativeHeight=251658240,behindDoc=0,locked=0,layoutInCell=1,allowOverlap=1,distT=0,distB=0,distL=0,distR=0)
+              anchor.append(tag('wp:simplePos',x=0,y=0))
+              for axis in ('H','V'):
+                  pos=tag('wp:position'+axis,relativeFrom='page')
+                  off=tag('wp:posOffset'); off.text='0';pos.append(off);anchor.append(pos)
+              for child in inline:
+                  if child.tag==qn('wp:extent'):anchor.append(deepcopy(child))
+              anchor.append(tag('wp:effectExtent',l=0,t=0,r=0,b=0))
+              anchor.append(tag('wp:wrapNone'))
+              for child in inline:
+                  if child.tag in [qn('wp:docPr'),qn('wp:cNvGraphicFramePr'),qn('a:graphic')]:anchor.append(deepcopy(child))
+              inline.getparent().replace(inline,anchor)
+          def tiny(p):
+              f=p.paragraph_format
+              f.space_before=f.space_after=Pt(0)
+              f.line_spacing_rule=WD_LINE_SPACING.EXACTLY
+              f.line_spacing=Pt(1)
+              f.keep_with_next=False
+              f.keep_together=False
+              p.alignment=WD_ALIGN_PARAGRAPH.LEFT
+          
+          normal=doc.styles['Normal']
+          normal.font.size=Pt(1)
+          normal.paragraph_format.space_before=normal.paragraph_format.space_after=Pt(0)
+          normal.paragraph_format.line_spacing=Pt(1)
+          normal.paragraph_format.line_spacing_rule=WD_LINE_SPACING.EXACTLY
+          # All page visuals are reproduced directly from the reference PDF, not recreated.
+          for i,page in enumerate(pdf):
+              if i==0:sec=doc.sections[0]
+              else:
+                  sec=doc.add_section(WD_SECTION.NEW_PAGE)
+                  tiny(doc.paragraphs[-1])
+              size_section(sec,page)
+              pix=page.get_pixmap(matrix=fitz.Matrix(2.5,2.5), alpha=False)
+              # PNG retains the exact rendered colors and textual detail.
+              im=BytesIO(pix.tobytes('png'))
+              p=doc.add_paragraph()
+              tiny(p)
+              start=OxmlElement('w:bookmarkStart');start.set(qn('w:id'),str(i+1));start.set(qn('w:name'),f'Page_{i+1:02d}');p._p.append(start)
+              shape=p.add_run().add_picture(im,width=Pt(page.rect.width),height=Pt(page.rect.height))
+              shape._inline.docPr.set('name',f'Double page {i+1:02d} – {titles[i]}')
+              shape._inline.docPr.set('descr',f'Planche {i+1} du rapport annuel 2026 : {titles[i]}.')
+              anchor_full_page(shape._inline,page)
+              end=OxmlElement('w:bookmarkEnd');end.set(qn('w:id'),str(i+1));p._p.append(end)
+              print(i+1, pix.width,pix.height,flush=True)
+          
+          settings=doc.settings.element
+          for elname in ['w:doNotAutoCompressPictures','w:doNotExpandShiftReturn']:
+              e=OxmlElement(elname)
+              if elname=='w:doNotAutoCompressPictures': settings.append(e)
+          doc.core_properties.title='Rapport Réhabilitation & Biodiversité — Bilan annuel 2026'
+          doc.core_properties.subject='Reproduction fidèle de la mise en page PDF'
+          doc.core_properties.author='SMGO — Département HSE / Environnement'
+          doc.save(out)
+          print(out, out.stat().st_size)
+          PY
+      - name: Vérifier le document
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          from docx import Document
+          p=Path('sofia-2026/Rapport_Rehabilitation_Biodiversite_Bilan_Annuel_2026_Format_PDF.docx')
+          d=Document(p)
+          assert len(d.sections)==23
+          assert len(d.element.xpath('.//wp:anchor'))==23
+          with ZipFile(p) as z:
+              assert z.testzip() is None
+              assert len([n for n in z.namelist() if n.startswith('word/media/')])==23
+          print('Document validé:',p.stat().st_size,'octets')
+          PY
+      - name: Déposer le Word dans REHAB
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sofia-2026/Rapport_Rehabilitation_Biodiversite_Bilan_Annuel_2026_Format_PDF.docx
+          git diff --cached --quiet && exit 0
+          git commit -m "Rapport annuel 2026 — ajouter la version Word fidèle au PDF"
+          git pull --rebase origin main
+          git push origin HEAD:main
