@@ -3,7 +3,7 @@ const c=window.HSECloud;
 if(!c?.join){$('cloudConnect').onclick=()=>location.reload();return}
 const t=(a,b)=>$('hseLanguage')?.value==='en'?b:a;
 const err=e=>({CODE:t('Code incorrect ou renouvelé. Demandez le code actuel au responsable.','Invalid or replaced code. Ask for the current code.'),AUTH:t('Connexion refusée. Vérifiez vos identifiants.','Sign-in failed. Check your credentials.'),MEMBER:t('Compte responsable requis.','Owner account required.'),LOCAL_STORAGE:t('Activez le stockage sur cet appareil.','Enable storage on this device.'),CONFIG:t('Configuration ENV indisponible. Rechargez l’application.','Reload ENV 360.'),'HTTP 429':t('Veuillez patienter avant de réessayer.','Please wait before retrying.')})[e.message]||t('Vérifiez la connexion Internet puis réessayez.','Check your connection and retry.');
-function restart(){dirty=false;location.replace(location.pathname+location.search)}
+function restart(){dirty=false;history.replaceState(null,'',location.pathname+location.search);location.reload()}
 function bind(id,action){
  const b=$(id);if(!b)return;
  const form=b.tagName==='FORM';
@@ -16,7 +16,7 @@ function bind(id,action){
 }
 function panel(){
  const join=`<form id="teamJoin"><label class="field">${t('Code commun de l’équipe','Team access code')}<input type="password" autocomplete="off" required id="envJoinCode" placeholder="XXXXX-XXXXX-XXXXX-XXXXX" maxlength="40" style="font-size:17px;letter-spacing:1px"></label>
- <p>${t('Saisissez le code une seule fois sur cet appareil. Les rapports, brouillons et actions de l’équipe seront partagés.','Enter the code once on this device. Team reports, drafts and actions are shared.')}</p>
+ <p>${t('Saisissez le code une fois sur cet appareil. Vous pourrez saisir et modifier les rapports, brouillons, absences et actions partagés.','Enter the code once on this device. Team reports, drafts and actions are shared.')}</p>
  <button class="btn primary">${t('Rejoindre et synchroniser','Join and sync')}</button></form>
  <p class="note">${t('Les anciennes saisies locales restent sur cet appareil. Pour travailler sans partage, fermez cette fenêtre.','Local entries stay on this device. Close to work locally.')}</p>
  <details ${location.hash==='#gestion'?'open':''}><summary>${t('Accès du responsable','Owner sign-in')}</summary>
@@ -25,9 +25,9 @@ function panel(){
  <button type="button" class="btn" id="mailOwner">${t('Recevoir un lien sur mon Gmail','Email me a sign-in link')}</button></details>`;
  const owner=`<p>${esc(c.account())}</p><button class="btn primary" id="envShow">${t('Afficher le code équipe','Show team code')}</button><div id="envSecret" hidden style="padding:14px 0"><b id="envCode" style="font-size:19px;overflow-wrap:anywhere"></b><p id="deviceCount"></p><button class="btn" id="envCopy">${t('Copier le code','Copy code')}</button> <button class="btn" id="envRotate">${t('Renouveler le code','Rotate code')}</button></div><p class="note">${t('Communiquez uniquement le code aux membres de votre équipe.','Share the code only with your team.')}</p>
  <button class="btn" id="envSwitch">${c.team?t('Espace privé','Private workspace'):t('Équipe ENV','ENV team')}</button>`;
- const signed=(c.guest?'<p>'+t('Appareil associé à l’équipe. La synchronisation est automatique lorsque l’application est ouverte et connectée.','Device linked. Sync runs automatically while open and online.')+'</p>':owner)+` <button class="btn" id="envLeave">${t('Déconnecter cet appareil','Disconnect device')}</button>`;
+ const signed=(c.guest?'<p>'+t('Vous pouvez saisir et modifier les rapports, absences et actions. Chaque enregistrement est transmis automatiquement aux autres appareils de l’équipe.','You can edit reports, absences and actions. Saved changes sync automatically with other team devices.')+'</p>':owner)+` <button class="btn" id="envLeave">${t('Déconnecter cet appareil','Disconnect device')}</button>`;
  modal(t('ENV 360 · Accès équipe','ENV 360 · Team access'),(c.signedIn()?signed:join)+'<p role="status" id="envMsg" style="line-height:1.5"></p>');
- bind('teamJoin',async()=>{if(!confirmDiscard())return;await c.join($('envJoinCode').value.trim());restart()});
+ bind('teamJoin',async()=>{if(!confirmDiscard())return;await c.join($('envJoinCode').value.trim().replace(/[\s\u2010-\u2015\u2212]/g,''));restart()});
  bind('ownerLogin',async()=>{if(!confirmDiscard())return;await c.login($('envOwnerMail').value.trim(),$('ownerPass').value,false);
  try{if(await c.request('MEMBER')!==true)throw Error('MEMBER');c.chooseScope('team')}catch(e){await c.logout();throw e}restart()});
  bind('mailOwner',async()=>{if(!$('envOwnerMail').reportValidity())return;await c.requestMail($('envOwnerMail').value,false);return t('Consultez votre Gmail.','Check your Gmail.')});
@@ -44,5 +44,5 @@ $('cloudConnect').onclick=panel;
 $('cloudConnect').textContent=c.signedIn()?t('Mon équipe','My team'):t('Code équipe','Team code');
 if(!c.signedIn())$('cloudSync').onclick=panel;
 if(c.returning&&!c.signedIn())c.completeMail().then(restart).catch(e=>{panel();$('envMsg').textContent=err(e)});
-else if(['#equipe','#gestion'].includes(location.hash))panel();
+else if(location.hash==='#gestion'||(location.hash==='#equipe'&&!c.team))panel();
 })();
