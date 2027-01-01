@@ -19,7 +19,7 @@
 
  async function sync(){
   if(running){again=true;return;}
-  if(!window.HSECloud.configured()){state('auth','Cloud non configuré · mode local');return;}if(!window.HSECloud.signedIn()){state('auth','Connexion au compte ENV requise · mode local');return;}if(!navigator.onLine){state('offline','Hors ligne · données locales');return;}
+  if(!window.HSECloud.configured()){state('auth','Cloud non configuré · mode local');return;}if(!window.HSECloud.signedIn()){state('auth','Mode local · Rejoindre l’équipe avec le code');return;}if(!navigator.onLine){state('offline','Hors ligne · données locales');return;}
   if(dirty){state('pending','Formulaire non enregistré');return;}
   running=true;again=false;state('syncing','Synchronisation…');
   try{
@@ -52,15 +52,15 @@
     // New local changes during the request still need to be uploaded.
     if(!equal(mapData(data),p.desired)){state('pending','Modifications à synchroniser');again=true;return;}
     lastSync=new Date().toISOString();if(!persistMeta()){state('offline','Cloud mis à jour · métadonnées locales non sauvegardées');return}state('ok','Synchronisation automatique active');
-  }catch(e){state(['AUTH','CONFIG'].includes(e.message)?'auth':'offline',e.message==='CONFIG'?'Cloud non configuré · mode local':e.message==='AUTH'?'Connexion au compte ENV requise':e.message==='LOCAL_STORAGE'?'Échec de sauvegarde locale · données conservées':'Synchronisation indisponible · données locales');}
+  }catch(e){if(e.message==='REVOKED'){state('auth','Accès désactivé · déconnectez cet appareil et saisissez le nouveau code');return}state(['AUTH','CONFIG'].includes(e.message)?'auth':'offline',e.message==='CONFIG'?'Cloud non configuré · mode local':e.message==='AUTH'?'Connexion au compte ENV requise':e.message==='LOCAL_STORAGE'?'Échec de sauvegarde locale · données conservées':'Synchronisation indisponible · données locales');}
   finally{running=false;if(again)schedule(300);}
  }
  // Save locally immediately, then send the record changes in background.
- save=function(){const ok=baseLocalSave();if(!ok){state('offline','Échec de sauvegarde locale');return false}if(window.HSECloud.configured()&&window.HSECloud.signedIn()){state('pending','Modifications à synchroniser');schedule(350)}else state('auth',window.HSECloud.configured()?'Connexion ENV requise · enregistré localement':'Enregistré localement · cloud non configuré');return true;};
+ save=function(){const ok=baseLocalSave();if(!ok){state('offline','Échec de sauvegarde locale');return false}if(window.HSECloud.configured()&&window.HSECloud.signedIn()){state('pending','Modifications à synchroniser');schedule(350)}else state('auth',window.HSECloud.configured()?'Enregistré localement · saisissez le code pour rejoindre l’équipe':'Enregistré localement · cloud non configuré');return true;};
  $('cloudSync').onclick=()=>schedule(0);$('cloudResolve').onclick=openConflicts;
  window.addEventListener('online',()=>schedule(0));window.addEventListener('offline',()=>state('offline','Hors ligne · données locales'));
  window.addEventListener('pageshow',()=>schedule(0));window.addEventListener('focus',()=>schedule(100));document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')schedule(0);});
  // Keep an open second tab in the same browser aware of saved local edits.
- window.addEventListener('storage',e=>{if(e.key===storageKey&&e.newValue&&!dirty&&!running){try{data=validateData(JSON.parse(e.newValue));render();schedule(0);}catch{}}});
+ window.addEventListener('storage',e=>{if(e.key==='env360_device_v1'&&!dirty){location.reload();return}if(e.key===storageKey&&e.newValue&&!dirty&&!running){try{data=validateData(JSON.parse(e.newValue));render();schedule(0);}catch{}}});
  setInterval(()=>{if(document.visibilityState==='visible'&&!$('conflictForm')&&!running)schedule(0);},8000);schedule(0);
 })();
