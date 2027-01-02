@@ -1,5 +1,5 @@
 'use strict';
-const CACHE='rehab-env360-pwa-v1-20',scope=new URL(self.registration.scope);
+const CACHE='rehab-env360-pwa-v1-21',scope=new URL(self.registration.scope);
 const required=['','index.html','manifest.webmanifest','icon-192.png','icon-512.png','cloud-config.js','cloud-client.js','cloud-ui.js','sync-core.js','sync-app.js'];
 const optional=['qr.png','env360-hors-ligne.html','rappel-env.ics','ENV360-REHAB.url','setup.sql'];
 const canonical=x=>new URL(x,scope).href;
